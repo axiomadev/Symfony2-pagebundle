@@ -4,6 +4,6 @@ parameters:
 services:
     axioma.admin.pages:
         class: Axioma\PageBundle\Admin\PageAdmin
-        arguments: [null, Axioma\Entity\Page, SonataAdminBundle:CRUD]
+        arguments: [null, Axioma\PageBundle\Entity\Page, SonataAdminBundle:CRUD]
         tags:
           - { name: sonata.admin, manager_type: orm, group: Контент, label: Текстовые страницы }
