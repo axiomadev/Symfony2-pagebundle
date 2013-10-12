@@ -1,6 +1,6 @@
 <?php
 
-namespace Axioma\Entity;
+namespace Axioma\PageBundle\Entity;
 
 use Doctrine\ORM\Mapping AS ORM;
 use Symfony\Component\Validator\Constraints as Assert;
