@@ -20,7 +20,7 @@ class PageAdmin extends Admin
 
     public function getIcon()
     {
-        return 'generic.png';
+        return 'bundles/page/icons/generic.png';
     }
 
     /**
