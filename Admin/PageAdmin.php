@@ -36,7 +36,7 @@ class PageAdmin extends Admin
                 'text',
                 array('required' => true, 'help' => 'Это системное поле для разработчика.')
             )
-            ->add('title', 'text', array('required' => true))
+            ->add('title', 'i18n_tabs', array('required' => true))
             ->add(
                 'slug',
                 null,
@@ -47,10 +47,16 @@ class PageAdmin extends Admin
             )
             ->add(
                 'content',
-                'textarea',
+                'i18n_tabs',
                 array(
                     'required' => true,
-                    'attr' => array('class' => 'tinymce')
+                    'attr' => array('class' => 'tinymce'),
+                    'type' => 'textarea',
+                    'options' => array(
+                        'attr' => array(
+                            'class' => 'tinymce'
+                        )
+                    ) 
                 )
             )
             ->with(
@@ -59,10 +65,17 @@ class PageAdmin extends Admin
             )
             ->add(
                 'seo_keywords',
-                null,
+                'i18n_tabs',
                 array('help' => 'Перечисляются через запятую: <i>key1, key2, key3</i>')
             )
-            ->add('seo_description', null, array('label' => 'Описание'))
+            ->add('seo_description', 'i18n_tabs', array(
+                'label' => 'Описание',
+                'options' => array(
+                    'attr' => array(
+                        'class' => 'tinymce'
+                    )
+                )
+            ))
             ->end();
     }
 

@@ -6,10 +6,14 @@ use Doctrine\ORM\Mapping AS ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Gedmo\Mapping\Annotation as Gedmo;
+use Axioma\PageBundle\Entity\PageTranslation;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 /**
  * @ORM\Entity
  * @ORM\Table(name="pages")
+ * @Gedmo\TranslationEntity(class="Axioma\PageBundle\Entity\PageTranslation")
  * @UniqueEntity(fields = "keyword")
  */
 class Page
@@ -30,22 +34,26 @@ class Page
     /**
      * @ORM\Column(type="string", length=255, nullable=true)
      * @Assert\NotBlank()
+     * @Gedmo\Translatable
      */
     private $title;
 
     /**
      * @ORM\Column(type="text", nullable=true)
      * @Assert\NotBlank()
+     * @Gedmo\Translatable
      */
     private $content;
 
     /**
      * @ORM\Column(type="text", nullable=true)
+     * @Gedmo\Translatable
      */
     private $seo_keywords;
 
     /**
      * @ORM\Column(type="text", nullable=true)
+     * @Gedmo\Translatable
      */
     private $seo_description;
 
@@ -54,6 +62,12 @@ class Page
      * @Assert\NotBlank()
      */
     private $keyword;
+    
+    /**
+     * @ORM\OneToMany(targetEntity="PageTranslation", mappedBy="object", cascade={"persist", "remove"})
+     * @var Collection
+     */
+    protected $translations;
 
     /**
      * Get id
@@ -206,5 +220,49 @@ class Page
     public function __toString()
     {
         return $this->getTitle() ? $this->getTitle() : '';
+    }
+    
+    /**
+     * Add translations
+     * 
+     * @param \Axioma\PageBundle\Entity\PageTranslation $trans
+     * @return \Axioma\PageBundle\Entity\Page
+     */
+    public function addTranslation(PageTranslation $trans)
+    {
+        if (!$this->translations->contains($trans)) {
+            $trans->setObject($this);
+            $this->translations->add($trans);
+        }
+
+        return $this;
+    }
+    
+    /**
+     * Remove translations
+     * 
+     * @param \Axioma\PageBundle\Entity\PageTranslation $translations
+     */
+    public function removeTranslation(PageTranslation $translations)
+    {
+        $this->translations->removeElement($translations);
+    }
+    
+    /**
+     * Get translations
+     *
+     * @return \Doctrine\Common\Collections\Collection
+     */
+    public function getTranslations()
+    {
+        return $this->translations;
+    }
+    
+    /**
+     * Constructor
+     */
+    public function __construct()
+    {
+        $this->translations = new \Doctrine\Common\Collections\ArrayCollection();
     }
 }
