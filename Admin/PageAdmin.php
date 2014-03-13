@@ -55,14 +55,14 @@ class PageAdmin extends Admin
             )
             ->with(
                 'SEO информация',
-                array('description' => 'Данный раздел для <a href="http://en.wikipedia.org/wiki/SEO">SEO</a> оптимизации.')
+                array('description' => 'Данный раздел для <a href="http://en.wikipedia.org/wiki/SEO">SEO</a> оптимизации.', 'required' => false)
             )
             ->add(
                 'seo_keywords',
                 null,
                 array('help' => 'Перечисляются через запятую: <i>key1, key2, key3</i>')
             )
-            ->add('seo_description', null, array('label' => 'Описание'))
+            ->add('seo_description', null, array('label' => 'Описание', 'required' => false))
             ->end();
     }
 
