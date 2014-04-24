@@ -41,7 +41,7 @@ class PageAdmin extends Admin
                 'a2lix_translations_gedmo',
                 array(
                     'required' => true,
-                    'translatable_class' => 'Ride\CoreBundle\Entity\Page',
+                    'translatable_class' => 'Axioma\PageBundle\Entity\Page',
                     'fields' => array(
                         'title' => array(
                             'field_type' => 'text',
