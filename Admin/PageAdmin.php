@@ -36,47 +36,37 @@ class PageAdmin extends Admin
                 'text',
                 array('required' => true, 'help' => 'Это системное поле для разработчика.')
             )
-            ->add('title', 'i18n_tabs', array('required' => true))
             ->add(
-                'slug',
-                null,
-                array(
-                    'help' => 'Это поле представляет собой параметр URL: http://audar-info.ru/page/{slug}.
-                     <br> Если оставить пустым - сгенерируется автоматически'
-                )
-            )
-            ->add(
-                'content',
-                'i18n_tabs',
+                'translations',
+                'a2lix_translations_gedmo',
                 array(
                     'required' => true,
-                    'attr' => array('class' => 'tinymce'),
-                    'type' => 'textarea',
-                    'options' => array(
-                        'attr' => array(
-                            'class' => 'tinymce'
+                    'translatable_class' => 'Ride\CoreBundle\Entity\Page',
+                    'fields' => array(
+                        'title' => array(
+                            'field_type' => 'text',
+                        ),
+                        'slug' => array(
+                            'field_type' => 'text',
+                            'required' => false,
+                        ),
+                        'content' => array(
+                            'field_type' => 'textarea',
+                            'attr' => array('class' => 'tinymce')
+                        ),
+                        'seo_keywords' => array(
+                            'field_type' => 'text',
+                            'required' => false,
+                        ),
+                        'seo_description' => array(
+                            'field_type' => 'textarea',
+                            'attr' => array('class' => 'tinymce'),
+                            'required' => false,
                         )
-                    ) 
-                )
-            )
-            ->with(
-                'SEO информация',
-                array('description' => 'Данный раздел для <a href="http://en.wikipedia.org/wiki/SEO">SEO</a> оптимизации.')
-            )
-            ->add(
-                'seo_keywords',
-                'i18n_tabs',
-                array('help' => 'Перечисляются через запятую: <i>key1, key2, key3</i>')
-            )
-            ->add('seo_description', 'i18n_tabs', array(
-                'label' => 'Описание',
-                'options' => array(
-                    'attr' => array(
-                        'class' => 'tinymce'
                     )
                 )
-            ))
-            ->end();
+            )
+        ;
     }
 
     /**

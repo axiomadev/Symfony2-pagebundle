@@ -9,11 +9,14 @@ use Gedmo\Mapping\Annotation as Gedmo;
 use Axioma\PageBundle\Entity\PageTranslation;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Axioma\AdminBundle\Annotation\TranslatableFieldAnnotation;
+use Axioma\AdminBundle\Validator\Constraints as AxiomaAssert;
 
 /**
  * @ORM\Entity
  * @ORM\Table(name="pages")
  * @Gedmo\TranslationEntity(class="Axioma\PageBundle\Entity\PageTranslation")
+ * @AxiomaAssert\Translatable
  * @UniqueEntity(fields = "keyword")
  */
 class Page
@@ -26,48 +29,54 @@ class Page
     private $id;
 
     /**
+     * @TranslatableFieldAnnotation(uniqSlug=true)
      * @ORM\Column(type="string", unique=true, length=255, nullable=true)
      * @Gedmo\Slug(fields={"title"})
      */
-    private $slug;
+    protected $slug;
 
     /**
+     * @TranslatableFieldAnnotation(notNull=true)
      * @ORM\Column(type="string", length=255, nullable=true)
-     * @Assert\NotBlank()
      * @Gedmo\Translatable
      */
-    private $title;
+    protected $title;
 
     /**
-     * @ORM\Column(type="text", nullable=true)
-     * @Assert\NotBlank()
-     * @Gedmo\Translatable
-     */
-    private $content;
-
-    /**
+     * @TranslatableFieldAnnotation(notNull=true)
      * @ORM\Column(type="text", nullable=true)
      * @Gedmo\Translatable
      */
-    private $seo_keywords;
+    protected $content;
 
     /**
      * @ORM\Column(type="text", nullable=true)
      * @Gedmo\Translatable
      */
-    private $seo_description;
+    protected $seo_keywords;
+
+    /**
+     * @ORM\Column(type="text", nullable=true)
+     * @Gedmo\Translatable
+     */
+    protected $seo_description;
 
     /**
      * @ORM\Column(type="string", unique=true, length=255, nullable=true)
      * @Assert\NotBlank()
      */
-    private $keyword;
-    
+    protected $keyword;
+
     /**
      * @ORM\OneToMany(targetEntity="PageTranslation", mappedBy="object", cascade={"persist", "remove"})
      * @var Collection
      */
     protected $translations;
+
+    public function getObjectVars()
+    {
+        return get_object_vars($this);
+    }
 
     /**
      * Get id
