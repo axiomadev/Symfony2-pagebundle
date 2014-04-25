@@ -30,6 +30,7 @@ class Page
 
     /**
      * @TranslatableFieldAnnotation(uniqSlug=true)
+     * @Gedmo\Translatable
      * @ORM\Column(type="string", unique=true, length=255, nullable=true)
      * @Gedmo\Slug(fields={"title"})
      */
