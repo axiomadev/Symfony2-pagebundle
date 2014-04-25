@@ -60,7 +60,6 @@ class PageAdmin extends Admin
                         ),
                         'seo_description' => array(
                             'field_type' => 'textarea',
-                            'attr' => array('class' => 'tinymce'),
                             'required' => false,
                         )
                     )
