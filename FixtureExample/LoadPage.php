@@ -27,7 +27,9 @@ class LoadPage extends AbstractFixture
             $page = new Page();
 
             foreach ($locales as $locale) {
-                $page->setKeyword($faker[$locale]->word());
+                $page
+                    ->setKeyword($faker[$locale]->word())
+                    ->setIsActive((bool)rand(0, 1));
 
                 $trans = new PageTranslation();
                 $trans->setField('title');

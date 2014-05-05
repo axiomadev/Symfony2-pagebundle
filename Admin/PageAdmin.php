@@ -9,7 +9,6 @@ use Sonata\AdminBundle\Datagrid\ListMapper;
 
 class PageAdmin extends Admin
 {
-
     protected $baseRouteName = 'page';
     protected $baseRoutePattern = 'page';
 
@@ -65,6 +64,13 @@ class PageAdmin extends Admin
                     )
                 )
             )
+            ->add(
+                'isActive',
+                null,
+                array(
+                    'label' => 'Активно'
+                )
+            )
         ;
     }
 
@@ -79,6 +85,7 @@ class PageAdmin extends Admin
             ->add('keyword', null, array('label' => 'Ключевое слово'))
             ->add('title', null, array('label' => 'Название'))
             ->add('slug', null, array('label' => 'Алиас'))
+            ->add('isActive', null, array('label' => 'Активно', 'editable' => true))
             ->add(
                 '_action',
                 'actions',
@@ -100,6 +107,7 @@ class PageAdmin extends Admin
     {
         $datagridMapper
             ->add('slug')
-            ->add('title');
+            ->add('title')
+            ->add('isActive');
     }
 }

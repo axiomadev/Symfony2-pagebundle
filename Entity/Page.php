@@ -74,6 +74,24 @@ class Page
      */
     protected $translations;
 
+    /**
+     * @ORM\Column(type="boolean", nullable=true, name="is_active")
+     */
+    private $isActive = false;
+
+    /**
+     * Constructor
+     */
+    public function __construct()
+    {
+        $this->translations = new \Doctrine\Common\Collections\ArrayCollection();
+    }
+
+    /**
+     * Get object vars
+     *
+     * @return array
+     */
     public function getObjectVars()
     {
         return get_object_vars($this);
@@ -231,10 +249,10 @@ class Page
     {
         return $this->getTitle() ? $this->getTitle() : '';
     }
-    
+
     /**
      * Add translations
-     * 
+     *
      * @param \Axioma\PageBundle\Entity\PageTranslation $trans
      * @return \Axioma\PageBundle\Entity\Page
      */
@@ -247,17 +265,17 @@ class Page
 
         return $this;
     }
-    
+
     /**
      * Remove translations
-     * 
+     *
      * @param \Axioma\PageBundle\Entity\PageTranslation $translations
      */
     public function removeTranslation(PageTranslation $translations)
     {
         $this->translations->removeElement($translations);
     }
-    
+
     /**
      * Get translations
      *
@@ -267,12 +285,27 @@ class Page
     {
         return $this->translations;
     }
-    
+
     /**
-     * Constructor
+     * Set isActive
+     *
+     * @param boolean $isActive
+     * @return TickerGroup
      */
-    public function __construct()
+    public function setIsActive($isActive)
     {
-        $this->translations = new \Doctrine\Common\Collections\ArrayCollection();
+        $this->isActive = $isActive;
+
+        return $this;
+    }
+
+    /**
+     * Get isActive
+     *
+     * @return boolean
+     */
+    public function getIsActive()
+    {
+        return $this->isActive;
     }
 }
