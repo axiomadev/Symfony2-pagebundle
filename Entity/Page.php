@@ -245,9 +245,12 @@ class Page
         return $this->keyword;
     }
 
+    /**
+     * @return string
+     */
     public function __toString()
     {
-        return $this->getTitle() ? $this->getTitle() : '';
+        return (string)$this->getTitle();
     }
 
     /**
@@ -290,7 +293,7 @@ class Page
      * Set isActive
      *
      * @param boolean $isActive
-     * @return TickerGroup
+     * @return Page
      */
     public function setIsActive($isActive)
     {
