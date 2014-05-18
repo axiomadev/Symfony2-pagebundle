@@ -10,7 +10,7 @@ Features
 
 Preview
 -------------
-![Page Bundle](https://www.dropbox.com/s/jnmkyouka453k2b/Screenshot%202014-05-18%2020.57.30.png)
+![Page Bundle](http://i.imgur.com/b9ti9dy.png)
 
 Installation
 -------------
