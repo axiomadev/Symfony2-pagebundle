@@ -56,6 +56,18 @@ class Page
     private $keyword;
 
     /**
+     * @var boolean
+     *
+     * @ORM\Column(name="show_seo_info", type="boolean")
+     */
+    private $showSeoInfo;
+
+    public function __construct()
+    {
+        $this->showSeoInfo = false;
+    }
+
+    /**
      * Get id
      *
      * @return integer
@@ -206,5 +218,28 @@ class Page
     public function __toString()
     {
         return $this->getTitle() ? $this->getTitle() : '';
+    }
+
+    /**
+     * Set showSeoInfo
+     *
+     * @param boolean $showSeoInfo
+     * @return Page
+     */
+    public function setShowSeoInfo($showSeoInfo)
+    {
+        $this->showSeoInfo = $showSeoInfo;
+
+        return $this;
+    }
+
+    /**
+     * Get showSeoInfo
+     *
+     * @return boolean
+     */
+    public function getShowSeoInfo()
+    {
+        return $this->showSeoInfo;
     }
 }
