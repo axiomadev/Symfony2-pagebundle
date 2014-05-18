@@ -26,7 +26,7 @@ Installation
 #### 1. Add line to the block "require":
 
 ```yaml
-"axioma/page-bundle": "master"
+"axioma/page-bundle": "dev-master"
 ```
 
 #### 2. Add "repositories" block if not exists or add line to existing:
