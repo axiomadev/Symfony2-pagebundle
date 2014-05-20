@@ -20,6 +20,7 @@ Installation
 3. Download PageBundle via composer
 4. Enable the Bundle
 5. Install assets
+6. Update your database schema
 
 ***
 
@@ -58,4 +59,10 @@ new Axioma\PageBundle\PageBundle(),
 
 ```bash
 php app/console assets:publish web --symlink
+```
+
+#### 6.Update your database schema
+
+```bash
+php app/console doctrine:schema:update --force
 ```
