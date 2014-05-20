@@ -65,10 +65,8 @@ class PageAdmin extends Admin
                     'attr' => array('class' => 'tinymce')
                 )
             );
-        if ($this->isDebugMode()) {
-            $formMapper->add('showSeoInfo', null, array('required' => false));
-        }
-        if ($this->getSubject()->getShowSeoInfo()) {
+
+        if ($this->getConfigurationPool()->getContainer()->getParameter('axioma.page.admin.show_seo_fields') == true) {
             $formMapper
                 ->with(
                     'SEO информация',
