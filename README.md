@@ -21,6 +21,9 @@ Installation
 4. Enable the Bundle
 5. Install assets
 6. Update your database schema
+7. (Optionally) Remove Seo info tab from page edit form
+8. (Optionally) Change group for sonata dashboard
+9. (Optionally) Change label for sonata dashboard
 
 ***
 
@@ -65,4 +68,22 @@ php app/console assets:publish web --symlink
 
 ```bash
 php app/console doctrine:schema:update --force
+```
+
+#### 7. (Optionally) Add parameter to your services.yml
+
+```yaml
+axioma.page.admin.show_seo_fields: false
+```
+
+#### 8. (Optionally) Add parameter to your services.yml
+
+```yaml
+axioma.translation.admin.group: 'Services'
+```
+
+#### 9. (Optionally) Add parameter to your services.yml
+
+```yaml
+axioma.translation.admin.label: 'Translations'
 ```
