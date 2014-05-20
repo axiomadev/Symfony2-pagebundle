@@ -24,18 +24,6 @@ class PageAdmin extends Admin
     }
 
     /**
-     * Is debug mode enabled
-     *
-     * @return bool
-     */
-    protected function isDebugMode()
-    {
-        return $this->getConfigurationPool()
-            ->getContainer()
-            ->getParameter('kernel.debug');
-    }
-
-    /**
      * @param \Sonata\AdminBundle\Form\FormMapper $formMapper
      *
      * @return void
