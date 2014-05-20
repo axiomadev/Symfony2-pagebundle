@@ -29,6 +29,35 @@ class PageAdmin extends Admin
      */
     protected function configureFormFields(FormMapper $formMapper)
     {
+
+        $i18nFields = array(
+            'title' => array(
+                'field_type' => 'text',
+            ),
+            'slug' => array(
+                'field_type' => 'text',
+                'required' => false,
+            ),
+            'content' => array(
+                'field_type' => 'textarea',
+                'attr' => array('class' => 'tinymce')
+            ),
+            'seo_keywords' => array(
+                'field_type' => 'text',
+                'required' => false,
+            ),
+            'seo_description' => array(
+                'field_type' => 'textarea',
+                'required' => false,
+            )
+        );
+
+        if ($this->getConfigurationPool()->getContainer()->getParameter('axioma.page.admin.show_seo_fields') == false) {
+            $i18nFields['seo_keywords']['field_type'] = 'hidden';
+            $i18nFields['seo_description']['field_type'] = 'hidden';
+        }
+
+
         $formMapper
             ->add(
                 'keyword',
@@ -41,27 +70,7 @@ class PageAdmin extends Admin
                 array(
                     'required' => true,
                     'translatable_class' => 'Axioma\PageBundle\Entity\Page',
-                    'fields' => array(
-                        'title' => array(
-                            'field_type' => 'text',
-                        ),
-                        'slug' => array(
-                            'field_type' => 'text',
-                            'required' => false,
-                        ),
-                        'content' => array(
-                            'field_type' => 'textarea',
-                            'attr' => array('class' => 'tinymce')
-                        ),
-                        'seo_keywords' => array(
-                            'field_type' => 'text',
-                            'required' => false,
-                        ),
-                        'seo_description' => array(
-                            'field_type' => 'textarea',
-                            'required' => false,
-                        )
-                    )
+                    'fields' => $i18nFields
                 )
             )
             ->add(
