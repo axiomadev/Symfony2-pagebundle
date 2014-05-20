@@ -21,7 +21,7 @@ Installation
 4. Enable the Bundle
 5. Install assets
 6. Update your database schema
-7. (Optionally) Remove Seo info tab from page edit form
+7. (Optionally) Disable Seo info tab for page add/edit form
 8. (Optionally) Change group for sonata dashboard
 9. (Optionally) Change label for sonata dashboard
 
