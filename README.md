@@ -23,19 +23,12 @@ a2lix validation and sluggable
 -------------
     You can use validation (NotBlank, UniqSlug) and sluggable function for Page entity translatable fields, see below:
 
-    1. Your entity must have method getObjectVars():
-
-        public function getObjectVars()
-        {
-            return get_object_vars($this);
-        }
-
-    2. Use next namespaces in entity:
+    1. Use next namespaces in entity:
 
     use Axioma\AdminBundle\Annotation\TranslatableFieldAnnotation;
     use Axioma\AdminBundle\Validator\Constraints as AxiomaAssert;
 
-    3. Add @AxiomaAssert\Translatable annotation to your entity:
+    2. Add @AxiomaAssert\Translatable annotation to your entity:
 
     /**
      * @ORM\Entity()
@@ -45,7 +38,7 @@ a2lix validation and sluggable
      */
     class Page { ... }
 
-    4. For your entity field use next annotations:
+    3. For your entity field use next annotations:
       - @TranslatableFieldAnnotation(notNull=true) if you want to check field for emptiness (like doctrine NotBlank() validation)
 
         /**
@@ -70,3 +63,10 @@ How to load fixtures
 ---------
 
 File LoadPage.php, located in FixtureExample folder, is an example how to add new pages with translations
+
+---------
+Twig Extension
+---------
+
+You can use {{ textpage(%keyword%)|raw }} in twig templates to render content of page.
+Also, it's available to pass second boolean parameter (default=false) to get whole Page object ({{ textpage(%keyword%, true) }})
