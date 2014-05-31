@@ -37,11 +37,11 @@ class PageBundleExtension extends \Twig_Extension
 
     /**
      * @param $keyword
-     * @param bool $withTitle
+     * @param bool $wholeObject
      * @return mixed
      * @throws \Exception
      */
-    public function getTextPage($keyword, $withTitle = false)
+    public function getTextPage($keyword, $wholeObject = false)
     {
         $repo = $this->container->get('doctrine')->getRepository('PageBundle:Page');
         $page = $repo->findOneByKeyword($keyword);
@@ -50,7 +50,7 @@ class PageBundleExtension extends \Twig_Extension
             throw new \Exception("Unable to find text page by keyword '$keyword'");
         }
 
-        if ($withTitle) {
+        if ($wholeObject) {
             return $page;
         } else {
             return $page->getContent();
