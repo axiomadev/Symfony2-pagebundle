@@ -1,7 +1,7 @@
 parameters:
-    axioma.page.admin.group: 'Контент'
-    axioma.page.admin.label: 'Текстовые страницы'
-    axioma.page.admin.show_seo_fields: true
+      axioma.page.admin.group: 'Контент'
+      axioma.page.admin.label: 'Текстовые страницы'
+      axioma.page.admin.show_seo_fields: true
 
 services:
     axioma.admin.pages:
@@ -9,3 +9,9 @@ services:
         arguments: [null, Axioma\PageBundle\Entity\Page, SonataAdminBundle:CRUD]
         tags:
           - { name: sonata.admin, manager_type: orm, group: %axioma.page.admin.group%, label: %axioma.page.admin.label% }
+
+    axioma.twig.page_bundle_extension:
+        class: Axioma\PageBundle\Twig\PageBundleExtension
+        arguments: [ @service_container ]
+        tags:
+            - { name: twig.extension }
