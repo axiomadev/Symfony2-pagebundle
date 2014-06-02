@@ -22,8 +22,7 @@ Installation
 5. Install assets
 6. Update your database schema
 7. (Optionally) Disable Seo info tab for page add/edit form
-8. (Optionally) Change group for sonata dashboard
-9. (Optionally) Change label for sonata dashboard
+8. (Optionally) Change group,label for sonata dashboard
 
 ***
 
@@ -80,10 +79,5 @@ axioma.page.admin.show_seo_fields: false
 
 ```yaml
 axioma.translation.admin.group: 'Services'
-```
-
-#### 9. (Optionally) Add parameter to your services.yml
-
-```yaml
-axioma.translation.admin.label: 'Translations'
+axioma.translation.admin.label: 'Text Pages'
 ```
