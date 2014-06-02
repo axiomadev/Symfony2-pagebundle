@@ -1,5 +1,4 @@
 Axioma Page Bundle
-======================
 
 Add text pages for your project
 
@@ -81,3 +80,11 @@ axioma.page.admin.show_seo_fields: false
 axioma.translation.admin.group: 'Services'
 axioma.translation.admin.label: 'Text Pages'
 ```
+
+---------
+Twig Extension
+---------
+
+You can use {{ textpage(%keyword%)|raw }} in twig templates to render content of page.
+Also, it's available to pass second boolean parameter (default=false) to get whole Page object ({{ textpage(%keyword%, true) }})
+
