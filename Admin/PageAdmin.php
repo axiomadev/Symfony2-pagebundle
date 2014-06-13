@@ -115,8 +115,62 @@ class PageAdmin extends Admin
     protected function configureDatagridFilters(DatagridMapper $datagridMapper)
     {
         $datagridMapper
-            ->add('slug')
-            ->add('title')
-            ->add('isActive');
+            ->add(
+                'title',
+                'doctrine_orm_callback',
+                array(
+                    'label' => 'Название',
+                    'callback' => array($this, 'getTitleFilter')
+                )
+            )
+            ->add(
+                'slug',
+                'doctrine_orm_callback',
+                array(
+                    'label' => 'Алиас',
+                    'callback' => array($this, 'getSlugFilter')
+                )
+            )
+            ->add(
+                'isActive',
+                null,
+                array(
+                    'label' => 'Активно'
+                )
+            );
+    }
+
+    public function getTitleFilter($queryBuilder, $alias, $field, $value)
+    {
+        if (!$value['value']) {
+            return;
+        }
+
+        /**
+         * @var $queryBuilder QueryBuilder
+         */
+        $queryBuilder
+            ->leftJoin(sprintf('%s.translations', $alias),'t')
+            ->where('t.field = :titleField')
+            ->andWhere('t.content LIKE :value')
+            ->setParameters(array('titleField' => 'title', 'value' => '%'.$value['value'].'%'))
+        ;
+    }
+
+    public function getSlugFilter($queryBuilder, $alias, $field, $value)
+    {
+        if (!$value['value']) {
+            return;
+        }
+
+        /**
+         * @var $queryBuilder QueryBuilder
+         */
+        $queryBuilder
+            ->leftJoin(sprintf('%s.translations', $alias),'s')
+            ->where('s.field = :slugField')
+            ->andWhere('s.content LIKE :value')
+            ->setParameters(array('slugField' => 'slug', 'value' => '%'.$value['value'].'%'))
+        ;
     }
 }
