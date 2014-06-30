@@ -22,7 +22,59 @@ class PageExtension extends Extension
         $configuration = new Configuration();
         $config = $this->processConfiguration($configuration, $configs);
 
-        $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
+
+        $this->mapParameters($config, $container, array(
+            'class' => array(
+                'entity' => 'axioma_page.class.entity',
+                'admin'  => 'axioma_page.class.admin',
+            ),
+            'admin' => array(
+                'group' => 'axioma_page.admin.group',
+                'label' => 'axioma_page.admin.label',
+            )
+        ));
+
+        $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('services.yml');
+    }
+
+    /**
+     * Maps necessary config parameters to the global parameter scope ($container->setParameter()).
+     *
+     * @param array            $config Bundle config array
+     * @param ContainerBuilder $container
+     * @param array            $names Array of parameters to be mapped. Must consist of the following structure:
+     *                                  [
+     *                                      'config_key' => 'mapped_config_key',
+     *                                      'config_key2' => [
+     *                                          'config_key3' => 'mapped_config_key3',
+     *                                      ]
+     *                                  ]
+     */
+    protected function mapParameters(array $config, ContainerBuilder $container, array $names)
+    {
+        foreach ($config as $key => $value) {
+            if (!array_key_exists($key, $names)) {
+                continue;
+            }
+
+            $mappedElement = $names[$key];
+
+            if (is_array($value)) {
+                foreach ($value as $childKey => $childValue) {
+                    if (!array_key_exists($childKey, $mappedElement)) {
+                        continue;
+                    }
+
+                    if (is_array($childValue)) {
+                        $this->remapParameters($childValue, $container, $mappedElement);
+                    } else {
+                        $container->setParameter($mappedElement[$childKey], $childValue);
+                    }
+                }
+            } else {
+                $container->setParameter($mappedElement, $value);
+            }
+        }
     }
 }

@@ -88,3 +88,30 @@ Twig Extension
 
 You can use {{ textpage(%keyword%)|raw }} in twig templates to render content of page.
 Also, it's available to pass second boolean parameter (default=false) to get whole Page object ({{ textpage(%keyword%, true) }})
+
+---------
+Bundle extending and class override.
+---------
+
+As you can see in the %bundle-dir%/Resources/config/services.yml,
+the admin class and entity in the admin service definition are kept in parameters, as well as admin group/label.
+You can override these values in two ways:
+
+#### 1. Via global parameter scope:
+```yaml
+parameters:
+    # ... your parameters ...
+
+    axioma_page.class.entity: YourNamespace\YourBundle\Entity\Page
+    # Other %parameters% from bundle's services.yml.
+```
+#### 2. Via bundle configuration (preferable and more cleaner way):
+```yaml
+page:
+    class:
+        entity: YourNamespace\YourBundle\Entity\Page
+        admin: YourNamespace\YourBundle\Admin\PageAdmin
+        # Other options. For full list see link below.
+```
+
+If you go with the second choice (via bundle configuration), you should get familiar with [complete configuration options](http://lab.axioma.lv/symfony2/pagebundle/tree/master).

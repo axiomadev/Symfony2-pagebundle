@@ -18,11 +18,32 @@ class Configuration implements ConfigurationInterface
     public function getConfigTreeBuilder()
     {
         $treeBuilder = new TreeBuilder();
-        $rootNode = $treeBuilder->root('page');
 
-        // Here you should define the parameters that are allowed to
-        // configure your bundle. See the documentation linked above for
-        // more information on that topic.
+        $treeBuilder->root('axioma_page')
+            ->children()
+                ->arrayNode('admin')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->scalarNode('group')
+                            ->defaultValue('Контент')
+                        ->end()
+                        ->scalarNode('label')
+                            ->defaultValue('Текстовые страницы')
+                        ->end()
+                    ->end()
+                ->end()
+                ->arrayNode('class')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->scalarNode('entity')
+                            ->defaultValue('Axioma\PageBundle\Entity\Page')
+                        ->end()
+                        ->scalarNode('admin')
+                            ->defaultValue('Axioma\PageBundle\Admin\PageAdmin')
+                        ->end()
+                    ->end()
+                ->end()
+            ->end();
 
         return $treeBuilder;
     }
