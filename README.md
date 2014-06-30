@@ -89,7 +89,6 @@ Twig Extension
 You can use {{ textpage(%keyword%)|raw }} in twig templates to render content of page.
 Also, it's available to pass second boolean parameter (default=false) to get whole Page object ({{ textpage(%keyword%, true) }})
 
----------
 Bundle extending and class override.
 ---------
 
@@ -115,3 +114,7 @@ page:
 ```
 
 If you go with the second choice (via bundle configuration), you should get familiar with [complete configuration options](http://lab.axioma.lv/symfony2/pagebundle/tree/master).
+
+### Important note.
+If you override the entity and NOT override the admin class, it is highly recommended for you to implement PageInterface in your entity class,
+otherwise you can catch an exception because of bundle's native admin class may contain some of the fields, which are not presented in your entity class.
