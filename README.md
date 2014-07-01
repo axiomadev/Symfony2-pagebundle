@@ -130,3 +130,15 @@ page:
 ```
 
 Click here for [complete configuration options](http://lab.axioma.lv/symfony2/pagebundle/tree/master).
+
+I18N support
+---------
+
+The bundle support I18N functionality for entity and admin classes. By default it is turned off.
+To turn on, write this configuration:
+```yaml
+page:
+    i18n: true
+    admin:
+        translation_field_alias: a2lix_translations_gedmo # Default value. This option is used in admin class when adding fields with the FormMapper object. It is the alias of the translations form type.
+```
