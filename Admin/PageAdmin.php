@@ -51,24 +51,39 @@ class PageAdmin extends Admin
             ))
             ->add('title', 'text', array('required' => true))
             ->add('slug', null, array(
-                'help' => 'Это поле представляет собой параметр URL: http://audar-info.ru/page/{slug}.
+                'help' => 'Это поле представляет собой параметр URL: http://some-web-site.ru/page/{slug}.
                      <br> Если оставить пустым - сгенерируется автоматически'
+            ))
+            ->add('active', null, array(
+                'label'    => 'Активно',
+                'required' => false
             ))
             ->add('content', 'textarea', array(
                 'required' => true,
                 'attr'     => array('class' => 'tinymce')
+            ));
+
+        $showSeoFields = $this->getConfigurationPool()->getContainer()->getParameter('axioma_page.admin.show_seo_fields');
+
+        if ($showSeoFields) {
+            $formMapper->with('SEO информация', array(
+                'description' => 'Данный раздел для <a href="http://en.wikipedia.org/wiki/SEO">SEO</a> оптимизации.',
+                'required'    => false
             ))
-            ->with(
-                'SEO информация',
-                array(
-                    'description' => 'Данный раздел для <a href="http://en.wikipedia.org/wiki/SEO">SEO</a> оптимизации.',
-                    'required'    => false
+                ->add('seoTitle', null, array(
+                    'label' => 'Название (тег <title>)',
+                    'help'  => 'Перечисляются через запятую: <i>key1, key2, key3</i>'
                 ))
-            ->add('seo_keywords', null, array(
-                'help' => 'Перечисляются через запятую: <i>key1, key2, key3</i>'
-            ))
-            ->add('seo_description', null, array('label' => 'Описание', 'required' => false))
+                ->add('seoKeywords', null, array(
+                    'label' => 'Ключевые слова',
+                    'help'  => 'Перечисляются через запятую: <i>key1, key2, key3</i>'
+                ))
+                ->add('seoDescription', null, array(
+                    'label'    => 'Описание',
+                    'required' => false
+                ))
             ->end();
+        }
     }
 
     /**
@@ -80,6 +95,11 @@ class PageAdmin extends Admin
             ->add('keyword', null, array('label' => 'Ключевое слово'))
             ->add('title', null, array('label' => 'Название'))
             ->add('slug', null, array('label' => 'Алиас'))
+            ->add('active', null, array(
+                'label'    => 'Активно',
+                'sortable' => false,
+                'editable' => true
+            ))
             ->add(
                 '_action',
                 'actions',
@@ -98,7 +118,14 @@ class PageAdmin extends Admin
     protected function configureDatagridFilters(DatagridMapper $datagridMapper)
     {
         $datagridMapper
-            ->add('slug')
-            ->add('title');
+            ->add('slug', null, array(
+                'label' => 'Адрес в URL'
+            ))
+            ->add('title', null, array(
+                'label' => 'Название',
+            ))
+            ->add('active', null, array(
+                'label' => 'Активно',
+            ));
     }
 }

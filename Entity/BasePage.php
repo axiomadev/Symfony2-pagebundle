@@ -43,20 +43,36 @@ class BasePage
     protected $content;
 
     /**
-     * @ORM\Column(type="text", nullable=true)
+     * @var string
+     *
+     * @ORM\Column(name="seo_title", length=64, type="string", nullable=true)
+     * @Assert\Length(max=64)
      */
-    protected $seo_keywords;
+    protected $seoTitle;
 
     /**
-     * @ORM\Column(type="text", nullable=true)
+     * @ORM\Column(name="seo_keywords", type="text", nullable=true)
      */
-    protected $seo_description;
+    protected $seoKeywords;
+
+    /**
+     * @ORM\Column(name="seo_description", type="text", nullable=true)
+     */
+    protected $seoDescription;
 
     /**
      * @ORM\Column(type="string", unique=true, length=255, nullable=true)
      * @Assert\NotBlank()
+     * @Assert\Length(max=255)
      */
     protected $keyword;
+
+    /**
+     * @var boolean
+     *
+     * @ORM\Column(name="is_active", type="boolean", nullable=false)
+     */
+    protected $active = true;
 
     /**
      * @return string
@@ -149,6 +165,30 @@ class BasePage
     }
 
     /**
+     * Set seoTitle
+     *
+     * @param string $seoTitle
+     *
+     * @return Page
+     */
+    public function setSeoTitle($seoTitle)
+    {
+        $this->seoTitle = $seoTitle;
+
+        return $this;
+    }
+
+    /**
+     * Get seoTitle
+     *
+     * @return string
+     */
+    public function getSeoTitle()
+    {
+        return $this->seoTitle;
+    }
+
+    /**
      * Set seo_keywords
      *
      * @param string $seoKeywords
@@ -157,7 +197,7 @@ class BasePage
      */
     public function setSeoKeywords($seoKeywords)
     {
-        $this->seo_keywords = $seoKeywords;
+        $this->seoKeywords = $seoKeywords;
 
         return $this;
     }
@@ -169,7 +209,7 @@ class BasePage
      */
     public function getSeoKeywords()
     {
-        return $this->seo_keywords;
+        return $this->seoKeywords;
     }
 
     /**
@@ -181,7 +221,7 @@ class BasePage
      */
     public function setSeoDescription($seoDescription)
     {
-        $this->seo_description = $seoDescription;
+        $this->seoDescription = $seoDescription;
 
         return $this;
     }
@@ -193,7 +233,7 @@ class BasePage
      */
     public function getSeoDescription()
     {
-        return $this->seo_description;
+        return $this->seoDescription;
     }
 
     /**
@@ -218,5 +258,39 @@ class BasePage
     public function getKeyword()
     {
         return $this->keyword;
+    }
+
+    /**
+     * Is active?
+     *
+     * @return boolean
+     */
+    public function isActive()
+    {
+        return $this->active;
+    }
+
+    /**
+     * Sets active.
+     *
+     * @param bool $active
+     *
+     * @return static
+     */
+    public function setActive($active)
+    {
+        $this->active = $active;
+
+        return $this;
+    }
+
+    /**
+     * Alias for Page::isActive()
+     *
+     * @return boolean
+     */
+    public function getActive()
+    {
+        return $this->isActive();
     }
 } 

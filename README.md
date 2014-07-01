@@ -118,3 +118,15 @@ If you go with the second choice (via bundle configuration), you should get fami
 ### Important note.
 If you override the entity and NOT override the admin class, it is highly recommended for you to implement PageInterface in your entity class,
 otherwise you can catch an exception because of bundle's native admin class may contain some of the fields, which are not presented in your entity class.
+
+Toggle SEO fields display.
+---------
+
+If you want to enable/disable display of SEO fields in admin class, you can control it via config:
+```yaml
+page:
+    admin:
+        show_seo_fields: true/false
+```
+
+Click here for [complete configuration options](http://lab.axioma.lv/symfony2/pagebundle/tree/master).

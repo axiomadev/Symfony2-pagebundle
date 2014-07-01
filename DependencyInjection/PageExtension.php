@@ -29,8 +29,9 @@ class PageExtension extends Extension
                 'admin'  => 'axioma_page.class.admin',
             ),
             'admin' => array(
-                'group' => 'axioma_page.admin.group',
-                'label' => 'axioma_page.admin.label',
+                'show_seo_fields' => 'axioma_page.admin.show_seo_fields',
+                'group'           => 'axioma_page.admin.group',
+                'label'           => 'axioma_page.admin.label',
             )
         ));
 
