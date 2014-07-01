@@ -2,6 +2,7 @@
 
 namespace Axioma\PageBundle\Admin;
 
+use Doctrine\ORM\QueryBuilder;
 use Sonata\AdminBundle\Admin\Admin;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
@@ -24,6 +25,12 @@ class PageAdmin extends Admin
     protected $baseRoutePattern = 'page';
 
     /**
+     * @var bool
+     */
+    protected $i18nSupport = false;
+
+
+    /**
      * @return array
      */
     public function getExportFormats()
@@ -42,34 +49,44 @@ class PageAdmin extends Admin
     /**
      * {@inheritdoc}
      */
+    public function configure()
+    {
+        $container = $this->getConfigurationPool()->getContainer();
+
+        $this->i18nSupport = $container->getParameter('axioma.page.i18n');
+    }
+
+    /**
+     * {@inheritdoc}
+     */
     protected function configureFormFields(FormMapper $formMapper)
     {
-        $formMapper
-            ->add('keyword', 'text', array(
-                'required' => true,
-                'help'     => 'Это системное поле для разработчика.'
-            ))
-            ->add('title', 'text', array('required' => true))
-            ->add('slug', null, array(
-                'help' => 'Это поле представляет собой параметр URL: http://some-web-site.ru/page/{slug}.
-                     <br> Если оставить пустым - сгенерируется автоматически'
-            ))
-            ->add('active', null, array(
-                'label'    => 'Активно',
-                'required' => false
-            ))
-            ->add('content', 'textarea', array(
-                'required' => true,
-                'attr'     => array('class' => 'tinymce')
+        $showSeoFields = $this->getConfigurationPool()->getContainer()->getParameter('axioma.page.admin.show_seo_fields');
+        $transField = $this->getConfigurationPool()->getContainer()->getParameter('axioma.page.admin.translation_field_alias');
+
+        $formMapper->add('keyword', 'text', array(
+            'required' => true,
+            'help'     => 'Это системное поле для разработчика.'
+        ));
+
+        if ($this->i18nSupport) {
+            $formMapper->add('translations', $transField, array(
+                'required'           => true,
+                'translatable_class' => 'Axioma\PageBundle\Entity\Page',
+                'fields'             => $this->getI18nFields($showSeoFields),
+                'label'              => 'Переводимые значения'
             ));
-
-        $showSeoFields = $this->getConfigurationPool()->getContainer()->getParameter('axioma_page.admin.show_seo_fields');
-
-        if ($showSeoFields) {
-            $formMapper->with('SEO информация', array(
-                'description' => 'Данный раздел для <a href="http://en.wikipedia.org/wiki/SEO">SEO</a> оптимизации.',
-                'required'    => false
-            ))
+        } else {
+            $formMapper
+                ->add('title', null, array('required' => true))
+                ->add('content', 'textarea', array(
+                    'required' => true,
+                    'attr'     => array('class' => 'tinymce')
+                ))
+                ->with('SEO информация', array(
+                    'description' => 'Данный раздел для <a href="http://en.wikipedia.org/wiki/SEO">SEO</a> оптимизации.',
+                    'required'    => false
+                ))
                 ->add('seoTitle', null, array(
                     'label' => 'Название (тег <title>)',
                     'help'  => 'Перечисляются через запятую: <i>key1, key2, key3</i>'
@@ -82,8 +99,19 @@ class PageAdmin extends Admin
                     'label'    => 'Описание',
                     'required' => false
                 ))
-            ->end();
+                ->end();
         }
+
+        $formMapper
+            ->add('slug', null, array(
+                'help' =>
+                    'Это поле представляет собой параметр URL: http://some-web-site.ru/page/{slug}. ' .
+                    '<br> Если оставить пустым - сгенерируется автоматически.'
+            ))
+            ->add('active', null, array(
+                'label'    => 'Активно',
+                'required' => false
+            ));
     }
 
     /**
@@ -121,11 +149,79 @@ class PageAdmin extends Admin
             ->add('slug', null, array(
                 'label' => 'Адрес в URL'
             ))
-            ->add('title', null, array(
-                'label' => 'Название',
+            ->add('title', 'doctrine_orm_callback', array(
+                'label'    => 'Название',
+                'callback' => array($this, 'getTitleFilter')
             ))
             ->add('active', null, array(
                 'label' => 'Активно',
             ));
+    }
+
+    /**
+     * Gets I18N fields for FormMapper.
+     *
+     * @param bool $showSeoFields
+     *
+     * @return array
+     */
+    protected function getI18nFields($showSeoFields = false)
+    {
+        $i18nFields = array(
+            'title'   => array(
+                'field_type' => 'text',
+                'label'      => 'Название'
+            ),
+            'content' => array(
+                'field_type' => 'textarea',
+                'label'      => 'Текст',
+                'attr'       => array(
+                    'class'      => 'tinymce',
+                    'data-theme' => 'advanced'
+                )
+            )
+        );
+
+        if ($showSeoFields) {
+            $i18nFields = $i18nFields + array(
+                    'seoTitle'       => array(
+                        'label'    => 'SEO название, <title>',
+                        'required' => false,
+                    ),
+                    'seoKeywords'    => array(
+                        'label'    => 'SEO ключевые слова',
+                        'required' => false,
+                    ),
+                    'seoDescription' => array(
+                        'label'    => 'SEO описание',
+                        'required' => false,
+                    )
+                );
+        }
+
+        return $i18nFields;
+    }
+
+    /**
+     * Gets title filter.
+     *
+     * @param QueryBuilder $queryBuilder
+     * @param string       $alias
+     * @param string       $field
+     * @param array        $value
+     */
+    public function getTitleFilter($queryBuilder, $alias, $field, $value)
+    {
+        if (!$value['value']) {
+            return;
+        }
+
+        if ($this->i18nSupport) {
+            $queryBuilder
+                ->leftJoin(sprintf('%s.translations', $alias), 't')
+                ->where('t.field = :titleField')
+                ->andWhere('t.content LIKE :value')
+                ->setParameters(array('titleField' => 'title', 'value' => '%' . $value['value'] . '%'));
+        }
     }
 }

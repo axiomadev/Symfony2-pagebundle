@@ -2,10 +2,10 @@
 
 namespace Axioma\PageBundle\Entity;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping AS ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
-use Gedmo\Mapping\Annotation as Gedmo;
 
 /**
  * Class BasePage
@@ -14,10 +14,14 @@ use Gedmo\Mapping\Annotation as Gedmo;
  * @ORM\MappedSuperclass
  *
  * @UniqueEntity(fields="keyword")
+ *
+ * @Gedmo\Mapping\Annotation\TranslationEntity(class="Axioma\PageBundle\Entity\PageTranslation")
  */
 class BasePage
 {
     /**
+     * @var int
+     *
      * @ORM\Id
      * @ORM\Column(type="integer")
      * @ORM\GeneratedValue(strategy="AUTO")
@@ -25,20 +29,33 @@ class BasePage
     protected $id;
 
     /**
+     * @var string
+     *
      * @ORM\Column(type="string", unique=true, length=255, nullable=true)
-     * @Gedmo\Slug(fields={"title"})
+     *
+     * @Gedmo\Mapping\Annotation\Slug(fields={"title"})
      */
     protected $slug;
 
     /**
+     * @var string
+     *
      * @ORM\Column(type="string", length=255, nullable=true)
+     *
      * @Assert\NotBlank()
+     * @Assert\Length(max=255)
+     *
      */
     protected $title;
 
     /**
+     * @var string
+     *
      * @ORM\Column(type="text", nullable=true)
+     *
      * @Assert\NotBlank()
+     *
+     * @Gedmo\Mapping\Annotation\Translatable
      */
     protected $content;
 
@@ -46,22 +63,36 @@ class BasePage
      * @var string
      *
      * @ORM\Column(name="seo_title", length=64, type="string", nullable=true)
+     *
      * @Assert\Length(max=64)
+     *
+     * @Gedmo\Mapping\Annotation\Translatable
      */
     protected $seoTitle;
 
     /**
+     * @var string
+     *
      * @ORM\Column(name="seo_keywords", type="text", nullable=true)
+     *
+     * @Gedmo\Mapping\Annotation\Translatable
      */
     protected $seoKeywords;
 
     /**
+     * @var string
+     *
      * @ORM\Column(name="seo_description", type="text", nullable=true)
+     *
+     * @Gedmo\Mapping\Annotation\Translatable
      */
     protected $seoDescription;
 
     /**
+     * @var string
+     *
      * @ORM\Column(type="string", unique=true, length=255, nullable=true)
+     *
      * @Assert\NotBlank()
      * @Assert\Length(max=255)
      */
@@ -75,11 +106,30 @@ class BasePage
     protected $active = true;
 
     /**
+     * @var PageTranslation[]|ArrayCollection
+     *
+     * @ORM\OneToMany(
+     *      targetEntity="Axioma\PageBundle\Entity\PageTranslation",
+     *      mappedBy="object",
+     *      cascade={"persist", "remove"}
+     * )
+     */
+    protected $translations;
+
+    /**
      * @return string
      */
     public function __toString()
     {
         return $this->getTitle() ? $this->getTitle() : '';
+    }
+
+    /**
+     * Constructor
+     */
+    public function __construct()
+    {
+        $this->translations = new ArrayCollection();
     }
 
     /**
@@ -93,11 +143,7 @@ class BasePage
     }
 
     /**
-     * Set slug
-     *
-     * @param string $slug
-     *
-     * @return Page
+     * {@inheritdoc}
      */
     public function setSlug($slug)
     {
@@ -107,9 +153,7 @@ class BasePage
     }
 
     /**
-     * Get slug
-     *
-     * @return string
+     * {@inheritdoc}
      */
     public function getSlug()
     {
@@ -117,11 +161,7 @@ class BasePage
     }
 
     /**
-     * Set title
-     *
-     * @param string $title
-     *
-     * @return Page
+     * {@inheritdoc}
      */
     public function setTitle($title)
     {
@@ -131,9 +171,7 @@ class BasePage
     }
 
     /**
-     * Get title
-     *
-     * @return string
+     * {@inheritdoc}
      */
     public function getTitle()
     {
@@ -141,11 +179,7 @@ class BasePage
     }
 
     /**
-     * Set content
-     *
-     * @param string $content
-     *
-     * @return Page
+     * {@inheritdoc}
      */
     public function setContent($content)
     {
@@ -155,9 +189,7 @@ class BasePage
     }
 
     /**
-     * Get content
-     *
-     * @return string
+     * {@inheritdoc}
      */
     public function getContent()
     {
@@ -165,11 +197,7 @@ class BasePage
     }
 
     /**
-     * Set seoTitle
-     *
-     * @param string $seoTitle
-     *
-     * @return Page
+     * {@inheritdoc}
      */
     public function setSeoTitle($seoTitle)
     {
@@ -179,9 +207,7 @@ class BasePage
     }
 
     /**
-     * Get seoTitle
-     *
-     * @return string
+     * {@inheritdoc}
      */
     public function getSeoTitle()
     {
@@ -189,11 +215,7 @@ class BasePage
     }
 
     /**
-     * Set seo_keywords
-     *
-     * @param string $seoKeywords
-     *
-     * @return Page
+     * {@inheritdoc}
      */
     public function setSeoKeywords($seoKeywords)
     {
@@ -203,9 +225,7 @@ class BasePage
     }
 
     /**
-     * Get seo_keywords
-     *
-     * @return string
+     * {@inheritdoc}
      */
     public function getSeoKeywords()
     {
@@ -213,11 +233,7 @@ class BasePage
     }
 
     /**
-     * Set seo_description
-     *
-     * @param string $seoDescription
-     *
-     * @return Page
+     * {@inheritdoc}
      */
     public function setSeoDescription($seoDescription)
     {
@@ -227,9 +243,7 @@ class BasePage
     }
 
     /**
-     * Get seo_description
-     *
-     * @return string
+     * {@inheritdoc}
      */
     public function getSeoDescription()
     {
@@ -237,11 +251,7 @@ class BasePage
     }
 
     /**
-     * Set keyword
-     *
-     * @param string $keyword
-     *
-     * @return Page
+     * {@inheritdoc}
      */
     public function setKeyword($keyword)
     {
@@ -251,9 +261,7 @@ class BasePage
     }
 
     /**
-     * Get keyword
-     *
-     * @return string
+     * {@inheritdoc}
      */
     public function getKeyword()
     {
@@ -261,9 +269,7 @@ class BasePage
     }
 
     /**
-     * Is active?
-     *
-     * @return boolean
+     * {@inheritdoc}
      */
     public function isActive()
     {
@@ -271,11 +277,7 @@ class BasePage
     }
 
     /**
-     * Sets active.
-     *
-     * @param bool $active
-     *
-     * @return static
+     * {@inheritdoc}
      */
     public function setActive($active)
     {
@@ -285,12 +287,49 @@ class BasePage
     }
 
     /**
-     * Alias for Page::isActive()
-     *
-     * @return boolean
+     * {@inheritdoc}
      */
     public function getActive()
     {
         return $this->isActive();
+    }
+
+    /**
+     * Add translations
+     *
+     * @param PageTranslation $translation
+     *
+     * @return static
+     */
+    public function addTranslation(PageTranslation $translation)
+    {
+        $translation->setObject($this);
+        $this->translations[] = $translation;
+
+        return $this;
+    }
+
+    /**
+     * Remove translations
+     *
+     * @param PageTranslation $translation
+     *
+     * @return static
+     */
+    public function removeTranslation(PageTranslation $translation)
+    {
+        $this->translations->removeElement($translation);
+
+        return $this;
+    }
+
+    /**
+     * Get translations
+     *
+     * @return PageTranslation[]
+     */
+    public function getTranslations()
+    {
+        return $this->translations;
     }
 } 

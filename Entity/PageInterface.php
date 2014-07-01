@@ -73,6 +73,22 @@ interface PageInterface
     public function getContent();
 
     /**
+     * Sets SEO title.
+     *
+     * @param string $seoTitle
+     *
+     * @return mixed
+     */
+    public function setSeoTitle($seoTitle);
+
+    /**
+     * Gets SEO title.
+     *
+     * @return string
+     */
+    public function getSeoTitle();
+
+    /**
      * Sets SEO keywords.
      *
      * @param string $seoKeywords
@@ -103,4 +119,27 @@ interface PageInterface
      * @return string
      */
     public function getSeoDescription();
+
+    /**
+     * Is active?
+     *
+     * @return boolean
+     */
+    public function isActive();
+
+    /**
+     * Sets active.
+     *
+     * @param bool $active
+     *
+     * @return mixed
+     */
+    public function setActive($active);
+
+    /**
+     * Alias for PageInterface::isActive()
+     *
+     * @return boolean
+     */
+    public function getActive();
 } 

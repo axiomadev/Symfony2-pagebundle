@@ -2,6 +2,7 @@
 
 namespace Axioma\PageBundle\DependencyInjection;
 
+use Doctrine\Common\Annotations\AnnotationReader;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\HttpKernel\DependencyInjection\Extension;
@@ -19,19 +20,26 @@ class PageExtension extends Extension
      */
     public function load(array $configs, ContainerBuilder $container)
     {
+
         $configuration = new Configuration();
         $config = $this->processConfiguration($configuration, $configs);
 
+        // Ignoring exceptions of this annotations,
+        // because Gedmo\Translatable is required only when using i18n support.
+        AnnotationReader::addGlobalIgnoredName('Gedmo\Mapping\Annotation\TranslationEntity');
+        AnnotationReader::addGlobalIgnoredName('Gedmo\Mapping\Annotation\Translatable');
 
         $this->mapParameters($config, $container, array(
+            'i18n'  => 'axioma.page.i18n',
             'class' => array(
-                'entity' => 'axioma_page.class.entity',
-                'admin'  => 'axioma_page.class.admin',
+                'entity' => 'axioma.page.class.entity',
+                'admin'  => 'axioma.page.class.admin',
             ),
             'admin' => array(
-                'show_seo_fields' => 'axioma_page.admin.show_seo_fields',
-                'group'           => 'axioma_page.admin.group',
-                'label'           => 'axioma_page.admin.label',
+                'translation_field_alias' => 'axioma.page.admin.translation_field_alias',
+                'show_seo_fields'         => 'axioma.page.admin.show_seo_fields',
+                'group'                   => 'axioma.page.admin.group',
+                'label'                   => 'axioma.page.admin.label',
             )
         ));
 

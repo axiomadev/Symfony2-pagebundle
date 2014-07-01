@@ -21,9 +21,19 @@ class Configuration implements ConfigurationInterface
 
         $treeBuilder->root('axioma_page')
             ->children()
+                ->booleanNode('i18n')
+                    ->defaultFalse()
+                ->end()
                 ->arrayNode('admin')
                     ->addDefaultsIfNotSet()
                     ->children()
+                        ->scalarNode('translation_field_alias')
+                            ->defaultValue('a2lix_translations_gedmo')
+                            ->info(
+                                'Translation form type alias, which is used by FormMapper to map the translation fields. ' .
+                                'This property is ignored, if "i18n" is turned off.'
+                            )
+                        ->end()
                         ->booleanNode('show_seo_fields')
                             ->defaultTrue()
                         ->end()

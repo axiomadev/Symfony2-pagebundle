@@ -1,6 +1,6 @@
 services:
     axioma.admin.pages:
-        class: %axioma_page.class.admin%
-        arguments: [ null, %axioma_page.class.entity%, SonataAdminBundle:CRUD ]
+        class: %axioma.page.class.admin%
+        arguments: [ null, %axioma.page.class.entity%, SonataAdminBundle:CRUD ]
         tags:
-          - { name: sonata.admin, manager_type: orm, group: %axioma_page.admin.group%, label: %axioma_page.admin.label% }
+          - { name: sonata.admin, manager_type: orm, group: %axioma.page.admin.group%, label: %axioma.page.admin.label% }
