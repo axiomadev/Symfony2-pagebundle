@@ -306,8 +306,10 @@ class BasePage implements PageInterface
      */
     public function addTranslation(PageTranslationInterface $translation)
     {
-        $translation->setObject($this);
-        $this->translations[] = $translation;
+        if (!$this->translations->contains($translation)) {
+            $translation->setObject($this);
+            $this->translations[] = $translation;
+        }
 
         return $this;
     }
