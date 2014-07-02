@@ -1,0 +1,14 @@
+Keyword: Ключевое слово
+Translations: Переводимые значения
+Slug: Алиас для URL
+Active: Активно
+Title: Название
+Content: Текст
+SeoTitle: SEO название
+SeoKeywords: SEO ключевые слова
+SeoDescription: SEO описание
+
+keyword_help: 'Это системное поле, оно используется программистом.'
+slug_help: 'Это поле представляет собой параметр URL: http://some-web-site.ru/page/{slug}.<br>Если оставить пустым - сгенерируется автоматически.'
+
+seo_keywords_help: 'Перечисляются через запятую: <i>key1, key2, key3</i>'

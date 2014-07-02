@@ -1,0 +1,14 @@
+Keyword: Keyword
+Translations: Translatable values
+Slug: URL slug
+Active: Active
+Title: Title
+Content: Content
+SeoTitle: SEO title
+SeoKeywords: SEO keywords
+SeoDescription: SEO description
+
+keyword_help: 'This is system field and used by developer.'
+slug_help: 'This field stands for URL parameter: http://some-web-site.ru/page/{slug}.<br>The value of this field will be generated automatically, if you leave it empty.'
+
+seo_keywords_help: 'Separated with a comma: <i>key1, key2, key3</i>'

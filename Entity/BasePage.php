@@ -15,9 +15,11 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  *
  * @UniqueEntity(fields="keyword")
  *
+ * @Axioma\AdminBundle\Validator\Constraints\Translatable
+ *
  * @Gedmo\Mapping\Annotation\TranslationEntity(class="Axioma\PageBundle\Entity\PageTranslation")
  */
-class BasePage
+class BasePage implements PageInterface
 {
     /**
      * @var int
@@ -44,7 +46,7 @@ class BasePage
      *
      * @Assert\NotBlank()
      * @Assert\Length(max=255)
-     *
+     * @Axioma\AdminBundle\Annotation\TranslatableFieldAnnotation(notNull=true)
      */
     protected $title;
 
@@ -54,6 +56,7 @@ class BasePage
      * @ORM\Column(type="text", nullable=true)
      *
      * @Assert\NotBlank()
+     * @Axioma\AdminBundle\Annotation\TranslatableFieldAnnotation(notNull=true)
      *
      * @Gedmo\Mapping\Annotation\Translatable
      */
@@ -297,11 +300,11 @@ class BasePage
     /**
      * Add translations
      *
-     * @param PageTranslation $translation
+     * @param PageTranslationInterface $translation
      *
      * @return static
      */
-    public function addTranslation(PageTranslation $translation)
+    public function addTranslation(PageTranslationInterface $translation)
     {
         $translation->setObject($this);
         $this->translations[] = $translation;
@@ -312,11 +315,11 @@ class BasePage
     /**
      * Remove translations
      *
-     * @param PageTranslation $translation
+     * @param PageTranslationInterface $translation
      *
      * @return static
      */
-    public function removeTranslation(PageTranslation $translation)
+    public function removeTranslation(PageTranslationInterface $translation)
     {
         $this->translations->removeElement($translation);
 
@@ -326,7 +329,7 @@ class BasePage
     /**
      * Get translations
      *
-     * @return PageTranslation[]
+     * @return PageTranslationInterface[]
      */
     public function getTranslations()
     {

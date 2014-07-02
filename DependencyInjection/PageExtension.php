@@ -29,6 +29,10 @@ class PageExtension extends Extension
         AnnotationReader::addGlobalIgnoredName('Gedmo\Mapping\Annotation\TranslationEntity');
         AnnotationReader::addGlobalIgnoredName('Gedmo\Mapping\Annotation\Translatable');
 
+        // Ignoring these too, because Axioma AdminBundle is not a required dependency for this bundle.
+        AnnotationReader::addGlobalIgnoredName('Axioma\AdminBundle\Validator\Constraints\Translatable');
+        AnnotationReader::addGlobalIgnoredName('Axioma\AdminBundle\Annotation\TranslatableFieldAnnotation');
+
         $this->mapParameters($config, $container, array(
             'i18n'  => 'axioma.page.i18n',
             'class' => array(
@@ -69,20 +73,23 @@ class PageExtension extends Extension
 
             $mappedElement = $names[$key];
 
-            if (is_array($value)) {
-                foreach ($value as $childKey => $childValue) {
-                    if (!array_key_exists($childKey, $mappedElement)) {
-                        continue;
-                    }
-
-                    if (is_array($childValue)) {
-                        $this->remapParameters($childValue, $container, $mappedElement);
-                    } else {
-                        $container->setParameter($mappedElement[$childKey], $childValue);
-                    }
-                }
-            } else {
+            if (!is_array($value)) {
                 $container->setParameter($mappedElement, $value);
+
+                continue;
+            }
+
+            // Otherwise, it is an array.
+            foreach ($value as $childKey => $childValue) {
+                if (!array_key_exists($childKey, $mappedElement)) {
+                    continue;
+                }
+
+                if (is_array($childValue)) {
+                    $this->mapParameters($childValue, $container, $mappedElement);
+                } else {
+                    $container->setParameter($mappedElement[$childKey], $childValue);
+                }
             }
         }
     }

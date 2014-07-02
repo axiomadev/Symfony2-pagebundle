@@ -8,6 +8,10 @@ Features
 
 - Adds fully functional section to the SonataAdmin
 
+Complete configuration options
+-------------
+[http://lab.axioma.lv/symfony2/pagebundle/wikis/complete-configuration-options](Click here to go the WIKI page)
+
 Preview
 -------------
 ![Page Bundle](http://i.imgur.com/b9ti9dy.png)
@@ -129,16 +133,42 @@ page:
         show_seo_fields: true/false
 ```
 
-Click here for [complete configuration options](http://lab.axioma.lv/symfony2/pagebundle/tree/master).
-
 I18N support
 ---------
 
-The bundle support I18N functionality for entity and admin classes. By default it is turned off.
-To turn on, write this configuration:
+The bundle support I18N functionality for entity and admin classes. By default it is turned off. To turn on, write this configuration:
 ```yaml
 page:
     i18n: true
     admin:
         translation_field_alias: a2lix_translations_gedmo # Default value. This option is used in admin class when adding fields with the FormMapper object. It is the alias of the translations form type.
 ```
+
+If you are using a custom Page entity (which extends PageBundle\BasePage), it is required to implement the PageInterface.
+If you want to use a custom translation entity (PageTranslation), the following should do the work:
+
+Page entity:
+```
+/**
+ * ... PHPDoc ...
+ * @Gedmo\TranslationEntity(class="YourCustom\PageTranslation")
+ */
+class Page extends BasePage implements PageInterface
+{
+    ....
+
+    /**
+     * @ORM\OneToMany(
+     *      targetEntity="YourCustom\PageTranslation",
+     *      mappedBy="object",
+     *      cascade={"persist", "remove"}
+     * )
+     */
+    protected $translations;
+
+    ....
+}
+```
+
+Also, if your custom Page entity extends PageBundle\BasePage MappedSuperclass,
+it is required for your custom PageTranslation entity to implement the PageTranslationInterface.

@@ -13,7 +13,7 @@ use Gedmo\Translatable\Entity\MappedSuperclass\AbstractPersonalTranslation;
  *      })}
  * )
  */
-class PageTranslation extends AbstractPersonalTranslation
+class PageTranslation extends AbstractPersonalTranslation implements PageTranslationInterface
 {
     /**
      * @ORM\ManyToOne(targetEntity="Axioma\PageBundle\Entity\Page", inversedBy="translations")

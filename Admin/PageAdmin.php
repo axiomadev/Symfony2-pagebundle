@@ -61,20 +61,23 @@ class PageAdmin extends Admin
      */
     protected function configureFormFields(FormMapper $formMapper)
     {
-        $showSeoFields = $this->getConfigurationPool()->getContainer()->getParameter('axioma.page.admin.show_seo_fields');
-        $transField = $this->getConfigurationPool()->getContainer()->getParameter('axioma.page.admin.translation_field_alias');
+        $container = $this->getConfigurationPool()->getContainer();
+
+        $showSeoFields = $container->getParameter('axioma.page.admin.show_seo_fields');
 
         $formMapper->add('keyword', 'text', array(
             'required' => true,
-            'help'     => 'Это системное поле для разработчика.'
+            'help'     => 'keyword_help'
         ));
 
         if ($this->i18nSupport) {
+            $transField = $container->getParameter('axioma.page.admin.translation_field_alias');
+            $transClass = $container->getParameter('axioma.page.class.entity');
+
             $formMapper->add('translations', $transField, array(
                 'required'           => true,
-                'translatable_class' => 'Axioma\PageBundle\Entity\Page',
-                'fields'             => $this->getI18nFields($showSeoFields),
-                'label'              => 'Переводимые значения'
+                'translatable_class' => $transClass,
+                'fields'             => $this->getI18nFields($showSeoFields)
             ));
         } else {
             $formMapper
@@ -83,33 +86,25 @@ class PageAdmin extends Admin
                     'required' => true,
                     'attr'     => array('class' => 'tinymce')
                 ))
-                ->with('SEO информация', array(
-                    'description' => 'Данный раздел для <a href="http://en.wikipedia.org/wiki/SEO">SEO</a> оптимизации.',
+                ->with('SEO information', array(
+                    'description' => '<a href="http://en.wikipedia.org/wiki/SEO">SEO</a> optimization.',
                     'required'    => false
                 ))
-                ->add('seoTitle', null, array(
-                    'label' => 'Название (тег <title>)',
-                    'help'  => 'Перечисляются через запятую: <i>key1, key2, key3</i>'
-                ))
-                ->add('seoKeywords', null, array(
-                    'label' => 'Ключевые слова',
-                    'help'  => 'Перечисляются через запятую: <i>key1, key2, key3</i>'
-                ))
-                ->add('seoDescription', null, array(
-                    'label'    => 'Описание',
-                    'required' => false
-                ))
+                    ->add('seoTitle', null)
+                    ->add('seoKeywords', null, array(
+                        'help' => 'seo_keywords_help'
+                    ))
+                    ->add('seoDescription', null, array(
+                        'required' => false
+                    ))
                 ->end();
         }
 
         $formMapper
             ->add('slug', null, array(
-                'help' =>
-                    'Это поле представляет собой параметр URL: http://some-web-site.ru/page/{slug}. ' .
-                    '<br> Если оставить пустым - сгенерируется автоматически.'
+                'help' => 'slug_help'
             ))
             ->add('active', null, array(
-                'label'    => 'Активно',
                 'required' => false
             ));
     }
@@ -120,11 +115,10 @@ class PageAdmin extends Admin
     protected function configureListFields(ListMapper $listMapper)
     {
         $listMapper
-            ->add('keyword', null, array('label' => 'Ключевое слово'))
-            ->add('title', null, array('label' => 'Название'))
-            ->add('slug', null, array('label' => 'Алиас'))
+            ->add('keyword', null)
+            ->add('title', null)
+            ->add('slug', null)
             ->add('active', null, array(
-                'label'    => 'Активно',
                 'sortable' => false,
                 'editable' => true
             ))
@@ -146,16 +140,11 @@ class PageAdmin extends Admin
     protected function configureDatagridFilters(DatagridMapper $datagridMapper)
     {
         $datagridMapper
-            ->add('slug', null, array(
-                'label' => 'Адрес в URL'
-            ))
+            ->add('slug', null)
             ->add('title', 'doctrine_orm_callback', array(
-                'label'    => 'Название',
                 'callback' => array($this, 'getTitleFilter')
             ))
-            ->add('active', null, array(
-                'label' => 'Активно',
-            ));
+            ->add('active', null);
     }
 
     /**
@@ -170,11 +159,11 @@ class PageAdmin extends Admin
         $i18nFields = array(
             'title'   => array(
                 'field_type' => 'text',
-                'label'      => 'Название'
+                'label'      => 'Title'
             ),
             'content' => array(
                 'field_type' => 'textarea',
-                'label'      => 'Текст',
+                'label'      => 'Content',
                 'attr'       => array(
                     'class'      => 'tinymce',
                     'data-theme' => 'advanced'
@@ -185,16 +174,16 @@ class PageAdmin extends Admin
         if ($showSeoFields) {
             $i18nFields = $i18nFields + array(
                     'seoTitle'       => array(
-                        'label'    => 'SEO название, <title>',
                         'required' => false,
+                        'label'    => 'SeoTitle'
                     ),
                     'seoKeywords'    => array(
-                        'label'    => 'SEO ключевые слова',
                         'required' => false,
+                        'label'    => 'SeoKeywords'
                     ),
                     'seoDescription' => array(
-                        'label'    => 'SEO описание',
                         'required' => false,
+                        'label'    => 'SeoDescription'
                     )
                 );
         }
@@ -219,8 +208,8 @@ class PageAdmin extends Admin
         if ($this->i18nSupport) {
             $queryBuilder
                 ->leftJoin(sprintf('%s.translations', $alias), 't')
-                ->where('t.field = :titleField')
-                ->andWhere('t.content LIKE :value')
+                ->where(sprintf('%s.title LIKE :value', $alias))
+                ->orWhere('t.field = :titleField AND t.content LIKE :value')
                 ->setParameters(array('titleField' => 'title', 'value' => '%' . $value['value'] . '%'));
         }
     }
