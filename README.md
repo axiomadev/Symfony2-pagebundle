@@ -10,7 +10,7 @@ Features
 
 Complete configuration options
 -------------
-[http://lab.axioma.lv/symfony2/pagebundle/wikis/complete-configuration-options](Click here to go the WIKI page)
+[Click here to go the WIKI page](http://lab.axioma.lv/symfony2/pagebundle/wikis/complete-configuration-options)
 
 Preview
 -------------
@@ -117,7 +117,7 @@ page:
         # Other options. For full list see link below.
 ```
 
-If you go with the second choice (via bundle configuration), you should get familiar with [complete configuration options](http://lab.axioma.lv/symfony2/pagebundle/tree/master).
+If you go with the second choice (via bundle configuration), you should get familiar with [complete configuration options](http://lab.axioma.lv/symfony2/pagebundle/wikis/complete-configuration-options).
 
 ### Important note.
 If you override the entity and NOT override the admin class, it is highly recommended for you to implement PageInterface in your entity class,
