@@ -38,8 +38,7 @@
         "axioma/admin-bundle": "dev-master",
 
         "gedmo/doctrine-extensions": "2.3.*@dev",
-        "a2lix/translation-form-bundle": "1.*@dev",
-        "stfalcon/tinymce-bundle": "dev-master"
+        "a2lix/translation-form-bundle": "1.*@dev"
     },
     "autoload": {
         "psr-0": { "Axioma\\PageBundle": "" }
