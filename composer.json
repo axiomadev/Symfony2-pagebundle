@@ -39,7 +39,7 @@
 
         "gedmo/doctrine-extensions": "2.3.*@dev",
         "a2lix/translation-form-bundle": "1.*@dev",
-        "stfalcon/tinymce-bundle": "0.3.*@dev"
+        "stfalcon/tinymce-bundle": "dev-master"
     },
     "autoload": {
         "psr-0": { "Axioma\\PageBundle": "" }
