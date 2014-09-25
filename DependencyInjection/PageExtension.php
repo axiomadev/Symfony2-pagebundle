@@ -33,19 +33,23 @@ class PageExtension extends Extension
         AnnotationReader::addGlobalIgnoredName('Axioma\AdminBundle\Validator\Constraints\Translatable');
         AnnotationReader::addGlobalIgnoredName('Axioma\AdminBundle\Annotation\TranslatableFieldAnnotation');
 
-        $this->mapParameters($config, $container, array(
-            'i18n'  => 'axioma.page.i18n',
-            'class' => array(
-                'entity' => 'axioma.page.class.entity',
-                'admin'  => 'axioma.page.class.admin',
-            ),
-            'admin' => array(
-                'translation_field_alias' => 'axioma.page.admin.translation_field_alias',
-                'show_seo_fields'         => 'axioma.page.admin.show_seo_fields',
-                'group'                   => 'axioma.page.admin.group',
-                'label'                   => 'axioma.page.admin.label',
-            )
-        ));
+        $this->mapParameters(
+            $config,
+            $container,
+            [
+                'i18n'  => 'axioma.page.i18n',
+                'class' => [
+                    'entity' => 'axioma.page.class.entity',
+                    'admin'  => 'axioma.page.class.admin',
+                ],
+                'admin' => [
+                    'translation_field_alias' => 'axioma.page.admin.translation_field_alias',
+                    'show_seo_fields'         => 'axioma.page.admin.show_seo_fields',
+                    'group'                   => 'axioma.page.admin.group',
+                    'label'                   => 'axioma.page.admin.label',
+                ]
+            ]
+        );
 
         $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('services.yml');
@@ -54,15 +58,15 @@ class PageExtension extends Extension
     /**
      * Maps necessary config parameters to the global parameter scope ($container->setParameter()).
      *
-     * @param array            $config Bundle config array
-     * @param ContainerBuilder $container
-     * @param array            $names Array of parameters to be mapped. Must consist of the following structure:
-     *                                  [
-     *                                      'config_key' => 'mapped_config_key',
-     *                                      'config_key2' => [
+     * @param array            $config          Bundle config array
+     * @param ContainerBuilder $container       Service container
+     * @param array            $names           Array of parameters to be mapped. Must consist of the following structure:
+     *                                          [
+     *                                          'config_key' => 'mapped_config_key',
+     *                                          'config_key2' => [
      *                                          'config_key3' => 'mapped_config_key3',
-     *                                      ]
-     *                                  ]
+     *                                          ]
+     *                                          ]
      */
     protected function mapParameters(array $config, ContainerBuilder $container, array $names)
     {

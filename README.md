@@ -64,7 +64,7 @@ new Axioma\PageBundle\PageBundle(),
 #### 5. Install new assets
 
 ```bash
-php app/console assets:publish web --symlink
+php app/console assets:install web --symlink
 ```
 
 #### 6.Update your database schema

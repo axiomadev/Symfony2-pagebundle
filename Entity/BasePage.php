@@ -9,6 +9,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 /**
  * Class BasePage
+ *
  * @package Axioma\PageBundle\Entity
  *
  * @ORM\MappedSuperclass
@@ -337,4 +338,4 @@ class BasePage implements PageInterface
     {
         return $this->translations;
     }
-} 
+}

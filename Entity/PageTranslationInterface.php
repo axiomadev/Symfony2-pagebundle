@@ -4,6 +4,7 @@ namespace Axioma\PageBundle\Entity;
 
 /**
  * Interface PageTranslationInterface
+ *
  * @package Axioma\PageBundle\Entity
  */
 interface PageTranslationInterface
@@ -16,4 +17,4 @@ interface PageTranslationInterface
      * @return mixed
      */
     public function setObject($object);
-} 
+}

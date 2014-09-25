@@ -4,6 +4,7 @@ namespace Axioma\PageBundle\Entity;
 
 /**
  * Class PageInterface
+ *
  * @package Axioma\PageBundle\Entity
  */
 interface PageInterface
@@ -142,4 +143,4 @@ interface PageInterface
      * @return boolean
      */
     public function getActive();
-} 
+}
