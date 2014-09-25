@@ -6,6 +6,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Class PageBundleExtension
+ *
  * @package Axioma\PageBundle\Twig
  */
 class PageBundleExtension extends \Twig_Extension
@@ -30,14 +31,15 @@ class PageBundleExtension extends \Twig_Extension
      */
     public function getFunctions()
     {
-        return array(
-            new \Twig_SimpleFunction('textpage', array($this, 'getTextPage'))
-        );
+        return [
+            new \Twig_SimpleFunction('textpage', [$this, 'getTextPage'])
+        ];
     }
 
     /**
-     * @param $keyword
-     * @param bool $wholeObject
+     * @param string $keyword
+     * @param bool   $wholeObject
+     *
      * @return mixed
      * @throws \Exception
      */

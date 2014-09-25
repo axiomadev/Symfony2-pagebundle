@@ -15,16 +15,6 @@ use Sonata\AdminBundle\Datagrid\ListMapper;
 class PageAdmin extends Admin
 {
     /**
-     * @var string
-     */
-    protected $baseRouteName = 'page';
-
-    /**
-     * @var string
-     */
-    protected $baseRoutePattern = 'page';
-
-    /**
      * @var bool
      */
     protected $i18nSupport = false;

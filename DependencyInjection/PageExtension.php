@@ -58,14 +58,14 @@ class PageExtension extends Extension
     /**
      * Maps necessary config parameters to the global parameter scope ($container->setParameter()).
      *
-     * @param array            $config          Bundle config array
-     * @param ContainerBuilder $container       Service container
-     * @param array            $names           Array of parameters to be mapped. Must consist of the following structure:
+     * @param array            $config    Bundle config array
+     * @param ContainerBuilder $container Service container
+     * @param array            $names     Array of parameters to be mapped. Must consist of the following structure:
      *                                          [
-     *                                          'config_key' => 'mapped_config_key',
-     *                                          'config_key2' => [
-     *                                          'config_key3' => 'mapped_config_key3',
-     *                                          ]
+     *                                              'config_key' => 'mapped_config_key',
+     *                                              'config_key2' => [
+     *                                                  'config_key3' => 'mapped_config_key3',
+     *                                              ]
      *                                          ]
      */
     protected function mapParameters(array $config, ContainerBuilder $container, array $names)
