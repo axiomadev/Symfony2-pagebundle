@@ -35,7 +35,7 @@
         "sonata-project/easy-extends-bundle": "2.1.*@dev",
         "sonata-project/exporter": "1.3.*",
 
-        "axioma/admin-bundle": "dev-master",
+        "axioma/admin-bundle": "dev-master_stable",
 
         "gedmo/doctrine-extensions": "2.3.*@dev",
         "a2lix/translation-form-bundle": "1.*@dev"
