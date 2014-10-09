@@ -32,7 +32,7 @@ class PageExtension extends \Twig_Extension
     public function getFunctions()
     {
         return [
-            new \Twig_SimpleFunction('textpage', [$this, 'getTextPage'])
+            new \Twig_SimpleFunction('axioma_page', [$this, 'getPage'])
         ];
     }
 
@@ -43,7 +43,7 @@ class PageExtension extends \Twig_Extension
      * @return mixed
      * @throws \Exception
      */
-    public function getTextPage($keyword, $wholeObject = false)
+    public function getPage($keyword, $wholeObject = false)
     {
         $repo = $this->em->getRepository('AxiomaPageBundle:Page');
         $page = $repo->findOneByKeyword($keyword);
