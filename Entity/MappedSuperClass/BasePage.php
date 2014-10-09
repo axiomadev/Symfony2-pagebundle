@@ -1,7 +1,8 @@
 <?php
 
-namespace Axioma\PageBundle\Entity;
+namespace Axioma\PageBundle\Entity\MappedSuperclass;
 
+use Axioma\PageBundle\Entity\PageInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping AS ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -10,7 +11,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 /**
  * Class BasePage
  *
- * @package Axioma\PageBundle\Entity
+ * @package Axioma\PageBundle\Entity\SuperClass
  *
  * @ORM\MappedSuperclass
  *
