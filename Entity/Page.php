@@ -9,7 +9,7 @@ use Doctrine\ORM\Mapping AS ORM;
  * Page entity
  *
  * @ORM\Entity
- * @ORM\Table(name="axioma_pages")
+ * @ORM\Table(name="pages")
  *
  * @Gedmo\Mapping\Annotation\TranslationEntity(class="Axioma\PageBundle\Entity\PageTranslation")
  */

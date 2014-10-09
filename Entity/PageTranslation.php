@@ -6,8 +6,10 @@ use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Translatable\Entity\MappedSuperclass\AbstractPersonalTranslation;
 
 /**
+ * PageTranslation entity
+ *
  * @ORM\Entity
- * @ORM\Table(name="axioma_pages_translation",
+ * @ORM\Table(name="pages_translation",
  *      uniqueConstraints={@ORM\UniqueConstraint(name="translation_unique_idx", columns={
  *          "locale", "object_id", "field"
  *      })}
