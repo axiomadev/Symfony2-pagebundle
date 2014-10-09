@@ -9,7 +9,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *
  * @package Axioma\PageBundle\Twig
  */
-class PageBundleExtension extends \Twig_Extension
+class PageExtension extends \Twig_Extension
 {
     /**
      * @var ContainerInterface $container
@@ -45,7 +45,7 @@ class PageBundleExtension extends \Twig_Extension
      */
     public function getTextPage($keyword, $wholeObject = false)
     {
-        $repo = $this->container->get('doctrine')->getRepository('PageBundle:Page');
+        $repo = $this->container->get('doctrine')->getRepository('AxiomaPageBundle:Page');
         $page = $repo->findOneByKeyword($keyword);
 
         if (!$page) {
@@ -64,6 +64,6 @@ class PageBundleExtension extends \Twig_Extension
      */
     public function getName()
     {
-        return 'page_bundle_extension';
+        return 'axioma_page';
     }
 }
