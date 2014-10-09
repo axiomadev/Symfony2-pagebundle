@@ -49,6 +49,8 @@ class BasePage implements PageInterface
      * @Assert\NotBlank()
      * @Assert\Length(max=255)
      * @Axioma\AdminBundle\Annotation\TranslatableFieldAnnotation(notNull=true)
+     *
+     * @Gedmo\Mapping\Annotation\Translatable
      */
     protected $title;
 
