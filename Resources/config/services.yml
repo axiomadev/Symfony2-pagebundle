@@ -1,4 +1,11 @@
 services:
+
+    axioma.twig.extension.page:
+        class: Axioma\PageBundle\Twig\PageExtension
+        tags:
+          - { name: twig.extension, alias: axioma_pages }
+        arguments: ["@doctrine.orm.entity_manager"]
+
     axioma.admin.pages:
         class: %axioma.page.class.admin%
         arguments: [ null, %axioma.page.class.entity%, SonataAdminBundle:CRUD ]
