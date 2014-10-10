@@ -90,7 +90,7 @@ stof_doctrine_extensions:
 #### 8. (Optionally) Configure bundle,
 You can make it in two ways:
 
-#### a. Via global parameter scope (parameters.yml):
+##### a. Via global parameter scope (parameters.yml):
 
 ```yml
 axioma.page.i18n: false
@@ -102,7 +102,7 @@ axioma.page.admin.group: 'Services'
 axioma.page.admin.label: 'Text Pages'
 ```
 
-#### b. Via bundle configuration (config.yml). It is preferable and more cleaner way:
+##### b. Via bundle configuration (config.yml). It is preferable and more cleaner way:
 
 ```yml
 axioma_page:
@@ -150,7 +150,8 @@ Then clear cache and that's it.
 
 The bundle support I18N functionality for entity and admin classes. By default it is turned off.
 To turn on, you should do the following:
-At first you should enable translatable behaviour in config.yml (see Installation, step 7).
+
+At first you should enable translatable behaviour in config.yml (see [Installation, step 7](#7-enable-required-behaviours-in-config-yml)).
 Then you should change configuration parameter. You can do it in two ways:
 
 #### a. In parameters.yml set axioma.page.i18n to true:
@@ -172,57 +173,174 @@ Then clear cache and that's it.
 
 As you can see in the %bundle-dir%/Resources/config/services.yml,
 the admin class and entity in the admin service definition are kept in parameters, as well as admin group/label.
-You can override these values in two ways:
+You can easily override these classes. Required steps:
 
-#### 1. Via global parameter scope:
+#### 1. Configure bundle mapping to exclude unnecessary entities from table generation. In config.yml in doctrine section add mappings parameter:
+
 ```yaml
-parameters:
-    # ... your parameters ...
-
-    axioma_page.class.entity: YourNamespace\YourBundle\Entity\Page
-    # Other %parameters% from bundle's services.yml.
-```
-#### 2. Via bundle configuration (preferable and more cleaner way):
-```yaml
-page:
-    class:
-        entity: YourNamespace\YourBundle\Entity\Page
-        admin: YourNamespace\YourBundle\Admin\PageAdmin
-        # Other options. For full list see link below.
+doctrine:
+...........
+    orm:
+...........
+        mappings:
+            AxiomaPageBundle:
+                type: annotation
+                prefix: Axioma\PageBundle\Entity
+                dir: "Entity/MappedSuperClass"
 ```
 
-If you go with the second choice (via bundle configuration), you should get familiar with [complete configuration options](http://lab.axioma.lv/symfony2/pagebundle/wikis/complete-configuration-options).
+#### 2. You need to create Page entity (for i18n support also PageTranslation), here is an example code:
 
-### Important note.
-If you override the entity and NOT override the admin class, it is highly recommended for you to implement PageInterface in your entity class,
-otherwise you can catch an exception because of bundle's native admin class may contain some of the fields, which are not presented in your entity class.
+##### a. Without i18n support:
 
+```php
+#Page.php
 
-If you are using a custom Page entity (which extends PageBundle\BasePage), it is required to implement the PageInterface.
-If you want to use a custom translation entity (PageTranslation), the following should do the work:
+namespace YourNS\YourBundle\Entity;
 
-Page entity:
-```
+use Axioma\PageBundle\Entity\MappedSuperclass\BasePage as BasePage;
+use Axioma\PageBundle\Entity\PageInterface;
+use Doctrine\ORM\Mapping AS ORM;
+
 /**
- * ... PHPDoc ...
- * @Gedmo\TranslationEntity(class="YourCustom\PageTranslation")
+ * Page entity
+ *
+ * @ORM\Entity
+ * @ORM\Table(name="pages")
  */
+
 class Page extends BasePage implements PageInterface
 {
-    ....
+    /**
+     * @var string
+     *
+     * @ORM\Column(type="string", length=255, nullable=true)
+     */
+    protected $newField;
+
+    public function getNewField()
+    {
+        return $this->newField;
+    }
 
     /**
+     * @param $e
+     *
+     * @return $this
+     */
+    public function setNewField($e)
+    {
+        $this->newField = $e;
+
+        return $this;
+    }
+}
+```
+
+##### b. With i18n support
+
+```php
+#Page.php
+
+namespace YourNS\YourBundle\Entity;
+
+use Axioma\PageBundle\Entity\MappedSuperclass\BasePage as BasePage;
+use Axioma\PageBundle\Entity\PageInterface;
+use Doctrine\ORM\Mapping AS ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+
+/**
+ * Page entity
+ *
+ * @ORM\Entity
+ * @ORM\Table(name="pages")
+ * @Axioma\AdminBundle\Validator\Constraints\Translatable
+ * @Gedmo\Mapping\Annotation\TranslationEntity(class="YourNS\YourBundle\Entity\PageTranslation")
+ */
+
+class Page extends BasePage implements PageInterface
+{
+    /**
+     * @var PageTranslation[]|ArrayCollection
+     *
      * @ORM\OneToMany(
-     *      targetEntity="YourCustom\PageTranslation",
+     *      targetEntity="YourNS\YourBundle\Entity\PageTranslation",
      *      mappedBy="object",
      *      cascade={"persist", "remove"}
      * )
      */
     protected $translations;
 
-    ....
+    /**
+     * @var string
+     *
+     * @ORM\Column(type="string", length=255, nullable=true)
+     */
+    protected $newField;
+
+    public function getNewField()
+    {
+        return $this->newField;
+    }
+
+    /**
+     * @param $e
+     *
+     * @return $this
+     */
+    public function setNewField($e)
+    {
+        $this->newField = $e;
+
+        return $this;
+    }
 }
 ```
 
-Also, if your custom Page entity extends PageBundle\BasePage MappedSuperclass,
-it is required for your custom PageTranslation entity to implement the PageTranslationInterface.
+```php
+#PageTranslation.php
+
+namespace YourNS\YourBundle\Entity;
+
+use Axioma\PageBundle\Entity\PageTranslationInterface;
+use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Translatable\Entity\MappedSuperclass\AbstractPersonalTranslation;
+
+/**
+ * @ORM\Entity
+ * @ORM\Table(name="pages_translation",
+ *      uniqueConstraints={@ORM\UniqueConstraint(name="translation_unique_idx", columns={
+ *          "locale", "object_id", "field"
+ *      })}
+ * )
+ */
+class PageTranslation extends AbstractPersonalTranslation implements PageTranslationInterface
+{
+    /**
+     * @ORM\ManyToOne(targetEntity="YourNS\YourBundle\Entity\Page", inversedBy="translations")
+     * @ORM\JoinColumn(name="object_id", referencedColumnName="id", onDelete="CASCADE", nullable=false)
+     */
+    protected $object;
+}
+```
+
+#### 3. Change entity class in config. You can do it in two ways:
+
+##### a. Via global parameter scope:
+
+```yaml
+parameters:
+    # ... your parameters ...
+    axioma.page.class.entity: YourNS\YourBundle\Entity\Page
+    # Other %parameters% from bundle's services.yml.
+```
+
+##### b. Via bundle configuration (preferable and more cleaner way):
+
+```yaml
+axioma_page:
+    class:
+        entity: YourNamespace\YourBundle\Entity\Page
+```
+
+#### 4. Clear cache and make schema update.
