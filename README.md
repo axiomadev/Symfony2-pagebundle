@@ -5,16 +5,16 @@ Add text pages for your project.
 
 Contents
 -------------
-[Requirements](#requirements)
-[Features](#features)
-[Complete configuration options](#complete-configuration-options)
-[Preview](#preview)
-[Installation](#installation)
-[Usage](#usage)
-[Twig Extension](#twig-extension)
-[Toggle SEO fields display](#toggle-seo-fields-display)
-[I18N support](#i18n-support)
-[Bundle extending and class override](#bundle-extending-and-class-override)
+* [Requirements](#requirements)
+* [Features](#features)
+* [Complete configuration options](#complete-configuration-options)
+* [Preview](#preview)
+* [Installation](#installation)
+* [Usage](#usage)
+* [Twig Extension](#twig-extension)
+* [Toggle SEO fields display](#toggle-seo-fields-display)
+* [I18N support](#i18n-support)
+* [Bundle extending and class override](#bundle-extending-and-class-override)
 
 Requirements
 -------------
