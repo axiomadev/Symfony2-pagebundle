@@ -1,11 +1,57 @@
 Axioma Page Bundle
 ======================
 
-Add text pages for your project
+Add text pages for your project.
+
+Contents
+-------------
+[Requirements](#requirements)
+[Features](#features)
+[Complete configuration options](#complete-configuration-options)
+[Preview](#preview)
+[Installation](#installation)
+[Usage](#usage)
+[Twig Extension](#twig-extension)
+[Toggle SEO fields display](#toggle-seo-fields-display)
+[I18N support](#i18n-support)
+[Bundle extending and class override](#bundle-extending-and-class-override)
+
+Requirements
+-------------
+
+Bundle works correctly on symfony 2.3 and sonata 2.2. This is a list or requirements:
+#### for symfony:
+```yaml
+"php": ">=5.3.3",
+"symfony/symfony": ">=2.3",
+"doctrine/orm": "~2.2,>=2.2.3",
+"doctrine/doctrine-bundle": "~1.2",
+"twig/extensions": "~1.0",
+"symfony/assetic-bundle": "~2.3",
+"symfony/swiftmailer-bundle": "~2.3",
+"symfony/monolog-bundle": "~2.3",
+"sensio/distribution-bundle": "~2.3",
+"sensio/framework-extra-bundle": ">=2",
+"sensio/generator-bundle": "~2.3",
+"incenteev/composer-parameter-handler": "~2.0",
+```
+
+#### for sonata:
+```yaml
+"sonata-project/admin-bundle": "2.2.*@dev",
+"sonata-project/doctrine-orm-admin-bundle": "2.2.*@dev",
+"sonata-project/intl-bundle": "2.2.*@dev",
+"sonata-project/cache-bundle": "2.2.*@dev",
+"sonata-project/block-bundle": "2.2.*@dev",
+"sonata-project/jquery-bundle": "1.8.3",
+"sonata-project/doctrine-extensions": "1.0.0",
+"sonata-project/user-bundle": "2.2.*@dev",
+"sonata-project/easy-extends-bundle": "2.1.*@dev",
+"sonata-project/exporter": "1.3.*",
+```
 
 Features
 -------------
-
 - Adds fully functional section to the SonataAdmin
 
 Complete configuration options
@@ -18,7 +64,6 @@ Preview
 
 Installation
 -------------
-
 1. Add bundle into composer.json
 2. And add axioma repository for all our bundles
 3. Download PageBundle via composer
@@ -125,7 +170,7 @@ Usage
 You can use {{ axioma_get_page(%keyword%)|raw }} in twig templates to render content of page.
 Also, it's available to pass second boolean parameter (default=false) to get whole Page object ({{ axioma_get_page(%keyword%, true) }})
 
-### Toggle SEO fields display.
+### Toggle SEO fields display
 
 If you want to enable/disable display of SEO fields in admin class, you can control it via config.
 You can do it in two ways:
@@ -169,7 +214,7 @@ axioma_page:
 
 Then clear cache and that's it.
 
-### Bundle extending and class override.
+### Bundle extending and class override
 
 As you can see in the %bundle-dir%/Resources/config/services.yml,
 the admin class and entity in the admin service definition are kept in parameters, as well as admin group/label.
