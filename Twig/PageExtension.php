@@ -32,7 +32,7 @@ class PageExtension extends \Twig_Extension
     public function getFunctions()
     {
         return [
-            new \Twig_SimpleFunction('axioma_page', [$this, 'getPage'])
+            new \Twig_SimpleFunction('axioma_get_page', [$this, 'getPage'])
         ];
     }
 

@@ -11,15 +11,11 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 /**
  * Class BasePage
  *
- * @package Axioma\PageBundle\Entity\SuperClass
+ * @package Axioma\PageBundle\Entity\MappedSuperclass
  *
  * @ORM\MappedSuperclass
  *
  * @UniqueEntity(fields="keyword")
- *
- * @Axioma\AdminBundle\Validator\Constraints\Translatable
- *
- * @Gedmo\Mapping\Annotation\TranslationEntity(class="Axioma\PageBundle\Entity\PageTranslation")
  */
 class BasePage implements PageInterface
 {
@@ -35,16 +31,33 @@ class BasePage implements PageInterface
     /**
      * @var string
      *
-     * @ORM\Column(type="string", unique=true, length=255, nullable=true)
+     * @ORM\Column(type="string", unique=true, length=255, nullable=false)
+     *
+     * @Assert\NotBlank()
+     * @Assert\Length(max=255)
+     */
+    protected $keyword;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(type="string", unique=true, length=255, nullable=false)
      *
      * @Gedmo\Mapping\Annotation\Slug(fields={"title"})
      */
     protected $slug;
 
     /**
+     * @var boolean
+     *
+     * @ORM\Column(name="is_active", type="boolean", nullable=false)
+     */
+    protected $active = true;
+
+    /**
      * @var string
      *
-     * @ORM\Column(type="string", length=255, nullable=true)
+     * @ORM\Column(type="string", length=255, nullable=false)
      *
      * @Assert\NotBlank()
      * @Assert\Length(max=255)
@@ -57,7 +70,7 @@ class BasePage implements PageInterface
     /**
      * @var string
      *
-     * @ORM\Column(type="text", nullable=true)
+     * @ORM\Column(type="text", nullable=false)
      *
      * @Assert\NotBlank()
      * @Axioma\AdminBundle\Annotation\TranslatableFieldAnnotation(notNull=true)
@@ -96,23 +109,6 @@ class BasePage implements PageInterface
     protected $seoDescription;
 
     /**
-     * @var string
-     *
-     * @ORM\Column(type="string", unique=true, length=255, nullable=true)
-     *
-     * @Assert\NotBlank()
-     * @Assert\Length(max=255)
-     */
-    protected $keyword;
-
-    /**
-     * @var boolean
-     *
-     * @ORM\Column(name="is_active", type="boolean", nullable=false)
-     */
-    protected $active = true;
-
-    /**
      * @var PageTranslation[]|ArrayCollection
      *
      * @ORM\OneToMany(
@@ -128,7 +124,7 @@ class BasePage implements PageInterface
      */
     public function __toString()
     {
-        return $this->getTitle() ? $this->getTitle() : '';
+        return $this->getTitle() ?: '';
     }
 
     /**
@@ -304,11 +300,11 @@ class BasePage implements PageInterface
     /**
      * Add translations
      *
-     * @param PageTranslationInterface $translation
+     * @param $translation
      *
-     * @return static
+     * @return $this
      */
-    public function addTranslation(PageTranslationInterface $translation)
+    public function addTranslation($translation)
     {
         if (!$this->translations->contains($translation)) {
             $translation->setObject($this);
@@ -321,11 +317,11 @@ class BasePage implements PageInterface
     /**
      * Remove translations
      *
-     * @param PageTranslationInterface $translation
+     * @param $translation
      *
-     * @return static
+     * @return $this
      */
-    public function removeTranslation(PageTranslationInterface $translation)
+    public function removeTranslation($translation)
     {
         $this->translations->removeElement($translation);
 
@@ -335,7 +331,7 @@ class BasePage implements PageInterface
     /**
      * Get translations
      *
-     * @return PageTranslationInterface[]
+     * @return []
      */
     public function getTranslations()
     {

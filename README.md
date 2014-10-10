@@ -58,7 +58,7 @@ composer update axioma/page-bundle
 #### 4. Enable bundles in AppKernel.php
 
 ```php
-new Axioma\PageBundle\PageBundle(),
+new Axioma\PageBundle\AxiomaPageBundle(),
 ```
 
 #### 5. Install new assets

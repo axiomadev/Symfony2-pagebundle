@@ -20,18 +20,8 @@ class AxiomaPageExtension extends Extension
      */
     public function load(array $configs, ContainerBuilder $container)
     {
-
         $configuration = new Configuration();
         $config = $this->processConfiguration($configuration, $configs);
-
-        // Ignoring exceptions of this annotations,
-        // because Gedmo\Translatable is required only when using i18n support.
-        AnnotationReader::addGlobalIgnoredName('Gedmo\Mapping\Annotation\TranslationEntity');
-        AnnotationReader::addGlobalIgnoredName('Gedmo\Mapping\Annotation\Translatable');
-
-        // Ignoring these too, because Axioma AdminBundle is not a required dependency for this bundle.
-        AnnotationReader::addGlobalIgnoredName('Axioma\AdminBundle\Validator\Constraints\Translatable');
-        AnnotationReader::addGlobalIgnoredName('Axioma\AdminBundle\Annotation\TranslatableFieldAnnotation');
 
         $this->mapParameters(
             $config,

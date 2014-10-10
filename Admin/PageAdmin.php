@@ -73,7 +73,6 @@ class PageAdmin extends Admin
                 'translations',
                 $transField,
                 [
-                    'required'           => true,
                     'translatable_class' => $transClass,
                     'fields'             => $this->getI18nFields($showSeoFields)
                 ]
@@ -122,6 +121,7 @@ class PageAdmin extends Admin
                 'slug',
                 null,
                 [
+                    'required' => false,
                     'help' => 'slug_help'
                 ]
             )
@@ -191,10 +191,12 @@ class PageAdmin extends Admin
     {
         $i18nFields = [
             'title'   => [
+                'required'   => true,
                 'field_type' => 'text',
                 'label'      => 'Title'
             ],
             'content' => [
+                'required'   => true,
                 'field_type' => 'textarea',
                 'label'      => 'Content',
                 'attr'       => [
@@ -205,23 +207,38 @@ class PageAdmin extends Admin
         ];
 
         if ($showSeoFields) {
-            $i18nFields = $i18nFields + [
-                    'seoTitle'       => [
-                        'required' => false,
-                        'label'    => 'SeoTitle'
-                    ],
-                    'seoKeywords'    => [
-                        'required' => false,
-                        'label'    => 'SeoKeywords'
-                    ],
-                    'seoDescription' => [
-                        'required' => false,
-                        'label'    => 'SeoDescription'
-                    ]
-                ];
+            $seoFields = [
+                'seoTitle'       => [
+                    'required' => false,
+                    'label'    => 'SeoTitle'
+                ],
+                'seoKeywords'    => [
+                    'required' => false,
+                    'label'    => 'SeoKeywords'
+                ],
+                'seoDescription' => [
+                    'required' => false,
+                    'label'    => 'SeoDescription'
+                ]
+            ];
+        } else {
+            $seoFields = [
+                'seoTitle'       => [
+                    'field_type' => 'hidden',
+                    'required'   => false,
+                ],
+                'seoKeywords'    => [
+                    'field_type' => 'hidden',
+                    'required'   => false,
+                ],
+                'seoDescription' => [
+                    'field_type' => 'hidden',
+                    'required'   => false,
+                ]
+            ];
         }
 
-        return $i18nFields;
+        return $i18nFields + $seoFields;
     }
 
     /**
