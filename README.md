@@ -103,8 +103,8 @@ composer update axioma/page-bundle
 
 #### 4. Configure required AdminBundle
 
-To work correctly PageBundle requires [http://lab.axioma.lv/symfony2/adminbundle/tree/master](AdminBundle).
-Before you can proceed further, you need to configure AdminBundle. Required information is located [http://lab.axioma.lv/symfony2/adminbundle/tree/master#configuration](here). 
+To work correctly PageBundle requires [AdminBundle](http://lab.axioma.lv/symfony2/adminbundle/tree/master).
+Before you can proceed further, you need to configure AdminBundle. Required information is located [here](http://lab.axioma.lv/symfony2/adminbundle/tree/master#configuration). 
 
 #### 5. Enable bundle in AppKernel.php
 
@@ -144,7 +144,7 @@ a2lix_translation_form:
 ```
 
 It is minimal required configuration for a2lix translation bundle.
-For full configuration options see [http://a2lix.fr/bundles/translation-form/1.4.html#bundle-configuration](bundle's documentation).
+For full configuration options see [bundle's documentation](http://a2lix.fr/bundles/translation-form/1.4.html#bundle-configuration).
 
 #### 9. Add optional configuration
 You can make it in two ways:
