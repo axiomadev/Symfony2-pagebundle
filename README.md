@@ -67,11 +67,12 @@ Installation
 1. Add bundle into composer.json
 2. And add axioma repository for all our bundles
 3. Download PageBundle via composer
-4. Enable the Bundle
-5. Install assets
-6. Update your database schema
-7. Enable required behaviours
-8. (Optionally) Configure bundle
+4. Configure required AdminBundle
+5. Enable bundle
+6. Install assets
+7. Update your database schema
+8. Add required configuration
+9. Add optional configuration
 
 ***
 
@@ -100,26 +101,32 @@ Installation
 composer update axioma/page-bundle
 ```
 
-#### 4. Enable bundles in AppKernel.php
+#### 4. Configure required AdminBundle
+
+To work correctly PageBundle requires [http://lab.axioma.lv/symfony2/adminbundle/tree/master](AdminBundle).
+Before you can proceed further, you need to configure AdminBundle. Required information is located [http://lab.axioma.lv/symfony2/adminbundle/tree/master#configuration](here). 
+
+#### 5. Enable bundle in AppKernel.php
 
 ```php
 new Axioma\PageBundle\AxiomaPageBundle(),
 ```
 
-#### 5. Install new assets
+#### 6. Install new assets
 
 ```bash
 php app/console assets:install web --symlink
 ```
 
-#### 6. Update your database schema
+#### 7. Update your database schema
 
 ```bash
 php app/console doctrine:schema:update --force
 ```
 
-#### 7. Enable required behaviours in config.yml
-You need to enable sluggable behaviour. If you use i18n support, you need to enable also translatable behaviour.
+#### 8. Add required configuration in config.yml
+You need to enable gedmo sluggable behaviour.
+If you use i18n support, you need to enable gedmo translatable behaviour and add a2lix configuration.
 
 ```yml
 stof_doctrine_extensions:
@@ -130,9 +137,16 @@ stof_doctrine_extensions:
             sluggable:    true
 .........
             translatable: true # for i18n support only
+
+# for i18n support only
+a2lix_translation_form:
+    locales: [en, ru]
 ```
 
-#### 8. (Optionally) Configure bundle,
+It is minimal required configuration for a2lix translation bundle.
+For full configuration options see [http://a2lix.fr/bundles/translation-form/1.4.html#bundle-configuration](bundle's documentation).
+
+#### 9. Add optional configuration
 You can make it in two ways:
 
 ##### a. Via global parameter scope (parameters.yml):
