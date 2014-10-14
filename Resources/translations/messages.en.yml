@@ -1,15 +1,14 @@
-'Page List': List of text pages
-Keyword: Keyword
-Translations: Translatable values
-Slug: URL slug
-Active: Active
-Title: Title
-Content: Content
-SeoTitle: SEO title
-SeoKeywords: SEO keywords
-SeoDescription: SEO description
-
-keyword_help: 'This is system field and used by developer.'
-slug_help: 'This field stands for URL parameter: http://some-web-site.ru/page/{slug}.<br>The value of this field will be generated automatically, if you leave it empty.'
-
-seo_keywords_help: 'Separated with a comma: <i>key1, key2, key3</i>'
+'Page List': 'List of text pages'
+admin.Page.keyword: 'Keyword'
+admin.Page.translations: 'Translatable values'
+admin.Page.slug: 'URL slug'
+admin.Page.active: 'Active'
+admin.Page.title: 'Title'
+admin.Page.content: 'Content'
+admin.Page.seoTitle: 'SEO title'
+admin.Page.seoKeywords: 'SEO keywords'
+admin.Page.seoDescription: 'SEO description'
+admin.Page.keywordHelp: 'This is system field and used by developer.'
+admin.Page.slugHelp: 'This field stands for URL parameter: http://some-web-site.ru/page/{slug}.<br>The value of this field will be generated automatically, if you leave it empty.'
+admin.Page.seoKeywordsHelp: 'Separated with a comma: <i>key1, key2, key3</i>'
+admin.Page.actions: 'Actions'

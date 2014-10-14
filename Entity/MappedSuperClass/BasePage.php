@@ -331,7 +331,7 @@ class BasePage implements PageInterface
     /**
      * Get translations
      *
-     * @return []
+     * @return ArrayCollection
      */
     public function getTranslations()
     {

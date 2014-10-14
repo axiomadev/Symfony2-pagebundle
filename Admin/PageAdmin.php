@@ -61,7 +61,8 @@ class PageAdmin extends Admin
             'text',
             [
                 'required' => true,
-                'help'     => 'keyword_help'
+                'help'     => 'admin.Page.keywordHelp',
+                'label'    => 'admin.Page.keyword'
             ]
         );
 
@@ -74,18 +75,29 @@ class PageAdmin extends Admin
                 $transField,
                 [
                     'translatable_class' => $transClass,
-                    'fields'             => $this->getI18nFields($showSeoFields)
+                    'fields'             => $this->getI18nFields($showSeoFields),
+                    'label'              => 'admin.Page.translations'
                 ]
             );
         } else {
             $formMapper
-                ->add('title', null, ['required' => true])
+                ->add(
+                    'title',
+                    null,
+                    [
+                        'required' => true,
+                        'label'    => 'admin.Page.title'
+                    ]
+                )
                 ->add(
                     'content',
                     'textarea',
                     [
                         'required' => true,
-                        'attr'     => ['class' => 'tinymce']
+                        'attr'     => [
+                            'class' => 'tinymce'
+                        ],
+                        'label' => 'admin.Page.content'
                     ]
                 );
 
@@ -97,19 +109,21 @@ class PageAdmin extends Admin
                         'required'    => false
                     ]
                 )
-                    ->add('seoTitle', null)
+                    ->add('seoTitle', null, ['label' => 'admin.Page.seoTitle'])
                     ->add(
                         'seoKeywords',
                         null,
                         [
-                            'help' => 'seo_keywords_help'
+                            'help'  => 'admin.Page.seoKeywordsHelp',
+                            'label' => 'admin.Page.seoKeywords'
                         ]
                     )
                     ->add(
                         'seoDescription',
                         null,
                         [
-                            'required' => false
+                            'required' => false,
+                            'label'    => 'admin.Page.seoDescription'
                         ]
                     )
                     ->end();
@@ -122,14 +136,16 @@ class PageAdmin extends Admin
                 null,
                 [
                     'required' => false,
-                    'help' => 'slug_help'
+                    'help'     => 'admin.Page.slugHelp',
+                    'label'    => 'admin.Page.slug'
                 ]
             )
             ->add(
                 'active',
                 null,
                 [
-                    'required' => false
+                    'required' => false,
+                    'label'    => 'admin.Page.active'
                 ]
             );
     }
@@ -140,13 +156,14 @@ class PageAdmin extends Admin
     protected function configureListFields(ListMapper $listMapper)
     {
         $listMapper
-            ->add('keyword', null)
-            ->add('title', null)
-            ->add('slug', null)
+            ->add('keyword', null, ['label' => 'admin.Page.keyword'])
+            ->add('title', null, ['label' => 'admin.Page.title'])
+            ->add('slug', null, ['label' => 'admin.Page.slug'])
             ->add(
                 'active',
                 null,
                 [
+                    'label' => 'admin.Page.active',
                     'sortable' => false,
                     'editable' => true
                 ]
@@ -155,6 +172,7 @@ class PageAdmin extends Admin
                 '_action',
                 'actions',
                 [
+                    'label' => 'admin.Page.actions',
                     'actions' => [
                         'edit'   => [],
                         'delete' => [],
@@ -169,15 +187,16 @@ class PageAdmin extends Admin
     protected function configureDatagridFilters(DatagridMapper $datagridMapper)
     {
         $datagridMapper
-            ->add('slug', null)
+            ->add('slug', null, ['label' => 'admin.Page.slug'])
             ->add(
                 'title',
                 'doctrine_orm_callback',
                 [
-                    'callback' => [$this, 'getTitleFilter']
+                    'callback' => [$this, 'getTitleFilter'],
+                    'label' => 'admin.Page.title'
                 ]
             )
-            ->add('active', null);
+            ->add('active', null, ['label' => 'admin.Page.active']);
     }
 
     /**
@@ -193,12 +212,12 @@ class PageAdmin extends Admin
             'title'   => [
                 'required'   => true,
                 'field_type' => 'text',
-                'label'      => 'Title'
+                'label'      => 'admin.Page.title'
             ],
             'content' => [
                 'required'   => true,
                 'field_type' => 'textarea',
-                'label'      => 'Content',
+                'label'      => 'admin.Page.content',
                 'attr'       => [
                     'class'      => 'tinymce',
                     'data-theme' => 'advanced'
@@ -210,15 +229,15 @@ class PageAdmin extends Admin
             $seoFields = [
                 'seoTitle'       => [
                     'required' => false,
-                    'label'    => 'SeoTitle'
+                    'label'    => 'admin.Page.seoTitle'
                 ],
                 'seoKeywords'    => [
                     'required' => false,
-                    'label'    => 'SeoKeywords'
+                    'label'    => 'admin.Page.seoKeywords'
                 ],
                 'seoDescription' => [
                     'required' => false,
-                    'label'    => 'SeoDescription'
+                    'label'    => 'admin.Page.seoDescription'
                 ]
             ];
         } else {

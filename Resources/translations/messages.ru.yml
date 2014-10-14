@@ -1,15 +1,14 @@
-'Page List': Список текстовых страниц
-Keyword: Ключевое слово
-Translations: Переводимые значения
-Slug: Алиас для URL
-Active: Активно
-Title: Название
-Content: Текст
-SeoTitle: SEO название
-SeoKeywords: SEO ключевые слова
-SeoDescription: SEO описание
-
-keyword_help: 'Это системное поле, оно используется программистом.'
-slug_help: 'Это поле представляет собой параметр URL: http://some-web-site.ru/page/{slug}.<br>Если оставить пустым - сгенерируется автоматически.'
-
-seo_keywords_help: 'Перечисляются через запятую: <i>key1, key2, key3</i>'
+'Page List': 'Список текстовых страниц'
+admin.Page.keyword: 'Ключевое слово'
+admin.Page.translations: 'Переводимые значения'
+admin.Page.slug: 'Алиас для URL'
+admin.Page.active: 'Активно'
+admin.Page.title: 'Название'
+admin.Page.content: 'Текст'
+admin.Page.seoTitle: 'SEO название'
+admin.Page.seoKeywords: 'SEO ключевые слова'
+admin.Page.seoDescription: 'SEO описание'
+admin.Page.keywordHelp: 'Это системное поле, оно используется программистом.'
+admin.Page.slugHelp: 'Это поле представляет собой параметр URL: http://some-web-site.ru/page/{slug}.<br>Если оставить пустым - сгенерируется автоматически.'
+admin.Page.seoKeywordsHelp: 'Перечисляются через запятую: <i>key1, key2, key3</i>'
+admin.Page.actions: 'Действия'
