@@ -28,7 +28,7 @@
         "sensio/generator-bundle": "~2.3",
         "incenteev/composer-parameter-handler": "~2.0",
 
-        "axioma/admin-bundle": "dev-sonata2.3",
+        "axioma/admin-bundle": "dev-sonata2.3@dev",
 
         "stof/doctrine-extensions-bundle": "~1.1@dev",
         "a2lix/translation-form-bundle": "1.*@dev"
@@ -36,6 +36,5 @@
     "autoload": {
         "psr-0": { "Axioma\\PageBundle": "" }
     },
-    "minimum-stability": "stable",
     "target-dir": "Axioma/PageBundle"
 }
