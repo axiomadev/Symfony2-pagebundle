@@ -1,4 +1,7 @@
 'Page List': 'Список текстовых страниц'
+admin.page.tabGeneral: 'Общее'
+admin.page.tabSeo: 'SEO информация'
+admin.page.tabOptions: 'Настройки'
 admin.page.keyword: 'Ключевое слово'
 admin.page.translations: 'Переводимые значения'
 admin.page.slug: 'Алиас для URL'

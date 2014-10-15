@@ -1,4 +1,7 @@
 'Page List': 'List of text pages'
+admin.page.tabGeneral: 'General'
+admin.page.tabSeo: 'SEO information'
+admin.page.tabOptions: 'Options'
 admin.page.keyword: 'Keyword'
 admin.page.translations: 'Translatable values'
 admin.page.slug: 'URL slug'

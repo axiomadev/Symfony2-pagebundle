@@ -55,17 +55,89 @@ class PageAdmin extends Admin
         $container = $this->getConfigurationPool()->getContainer();
 
         $showSeoFields = $container->getParameter('axioma.page.admin.show_seo_fields');
+        $useTabs = $container->getParameter('axioma.page.admin.use_tabs');
 
-        $formMapper->with('Settings')
-            ->add(
-                'keyword',
-                'text',
+        if ($this->i18nSupport) {
+
+            $transField = $container->getParameter('axioma.page.admin.translation_field_alias');
+            $transClass = $container->getParameter('axioma.page.class.entity');
+
+            if ($useTabs) {
+                $formMapper
+                    ->with('admin.page.tabGeneral', ['tab' => true])
+                    ->with('');
+            } else {
+                $formMapper->with('admin.page.tabGeneral', ['class' => 'col-md-8']);
+            }
+
+            $formMapper->add(
+                'translations',
+                $transField,
+                [
+                    'translatable_class' => $transClass,
+                    'fields'             => $this->getI18nFields($showSeoFields),
+                    'label'              => 'admin.page.translations'
+                ]
+            );
+
+            if ($useTabs) {
+                $formMapper->end();
+            }
+            $formMapper->end();
+
+        } else {
+
+            if ($useTabs) {
+                $formMapper
+                    ->with('admin.page.tabGeneral', ['tab' => true])
+                    ->with('');
+            } else {
+                $formMapper->with('admin.page.tabGeneral', ['class' => 'col-md-8']);
+            }
+
+            $formMapper->add(
+                'title',
+                null,
                 [
                     'required' => true,
-                    'help'     => 'admin.page.keywordHelp',
-                    'label'    => 'admin.page.keyword'
+                    'label'    => 'admin.page.title'
                 ]
             )
+                ->add(
+                    'content',
+                    'textarea',
+                    [
+                        'required' => true,
+                        'attr'     => [
+                            'class' => 'tinymce'
+                        ],
+                        'label'    => 'admin.page.content'
+                    ]
+                );
+
+            if ($useTabs) {
+                $formMapper->end();
+            }
+            $formMapper->end();
+        }
+
+        if ($useTabs) {
+            $formMapper
+                ->with('admin.page.tabOptions', ['tab' => true])
+                ->with('');
+        } else {
+            $formMapper->with('admin.page.tabOptions', ['class' => 'col-md-4']);
+        }
+
+        $formMapper->add(
+            'keyword',
+            'text',
+            [
+                'required' => true,
+                'help'     => 'admin.page.keywordHelp',
+                'label'    => 'admin.page.keyword'
+            ]
+        )
             ->add(
                 'slug',
                 null,
@@ -82,59 +154,37 @@ class PageAdmin extends Admin
                     'required' => false,
                     'label'    => 'admin.page.active'
                 ]
-            )
-            ->end();
-
-        if ($this->i18nSupport) {
-
-            $transField = $container->getParameter('axioma.page.admin.translation_field_alias');
-            $transClass = $container->getParameter('axioma.page.class.entity');
-
-            $formMapper->add(
-                'translations',
-                $transField,
-                [
-                    'translatable_class' => $transClass,
-                    'fields'             => $this->getI18nFields($showSeoFields),
-                    'label'              => 'admin.page.translations'
-                ]
             );
 
-        } else {
-
-            $formMapper
-                ->with('Content')
-                ->add(
-                    'title',
-                    null,
-                    [
-                        'required' => true,
-                        'label'    => 'admin.page.title'
-                    ]
-                )
-                ->add(
-                    'content',
-                    'textarea',
-                    [
-                        'required' => true,
-                        'attr'     => [
-                            'class' => 'tinymce'
-                        ],
-                        'label' => 'admin.page.content'
-                    ]
-                )
-                ->end();
+        if ($useTabs) {
+            $formMapper->end();
         }
+        $formMapper->end();
 
-        if ($showSeoFields) {
-            $formMapper->with(
-                'SEO information',
-                [
-                    'description' => '<a href="http://en.wikipedia.org/wiki/SEO">SEO</a> optimization.',
-                    'required'    => false
-                ]
-            )
-                ->add('seoTitle', null, ['label' => 'admin.page.seoTitle'])
+        if ($showSeoFields && !$this->i18nSupport) {
+
+            if ($useTabs) {
+                $formMapper
+                    ->with('admin.page.tabSeo', ['tab' => true])
+                    ->with(
+                        '',
+                        [
+                            'description' => '<a href="http://en.wikipedia.org/wiki/SEO">SEO</a> optimization.',
+                            'required'    => false
+                        ]
+                    );
+            } else {
+                $formMapper->with(
+                    'admin.page.tabSeo',
+                    [
+                        'class'       => 'col-md-8',
+                        'description' => '<a href="http://en.wikipedia.org/wiki/SEO">SEO</a> optimization.',
+                        'required'    => false
+                    ]
+                );
+            }
+
+            $formMapper->add('seoTitle', null, ['label' => 'admin.page.seoTitle'])
                 ->add(
                     'seoKeywords',
                     null,
@@ -150,8 +200,13 @@ class PageAdmin extends Admin
                         'required' => false,
                         'label'    => 'admin.page.seoDescription'
                     ]
-                )
-                ->end();
+                );
+
+            if ($useTabs) {
+                $formMapper->end();
+            }
+            $formMapper->end();
+
         }
 
     }
@@ -169,7 +224,7 @@ class PageAdmin extends Admin
                 'active',
                 null,
                 [
-                    'label' => 'admin.page.active',
+                    'label'    => 'admin.page.active',
                     'sortable' => false,
                     'editable' => true
                 ]
@@ -178,7 +233,7 @@ class PageAdmin extends Admin
                 '_action',
                 'actions',
                 [
-                    'label' => 'admin.page.actions',
+                    'label'   => 'admin.page.actions',
                     'actions' => [
                         'edit'   => [],
                         'delete' => [],
@@ -199,7 +254,7 @@ class PageAdmin extends Admin
                 'doctrine_orm_callback',
                 [
                     'callback' => [$this, 'getTitleFilter'],
-                    'label' => 'admin.page.title'
+                    'label'    => 'admin.page.title'
                 ]
             )
             ->add('active', null, ['label' => 'admin.page.active']);

@@ -27,6 +27,9 @@ class Configuration implements ConfigurationInterface
                 ->arrayNode('admin')
                     ->addDefaultsIfNotSet()
                     ->children()
+                        ->booleanNode('use_tabs')
+                            ->defaultTrue()
+                        ->end()
                         ->scalarNode('translation_field_alias')
                             ->defaultValue('a2lix_translations_gedmo')
                             ->info(
