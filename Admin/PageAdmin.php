@@ -56,17 +56,37 @@ class PageAdmin extends Admin
 
         $showSeoFields = $container->getParameter('axioma.page.admin.show_seo_fields');
 
-        $formMapper->add(
-            'keyword',
-            'text',
-            [
-                'required' => true,
-                'help'     => 'admin.page.keywordHelp',
-                'label'    => 'admin.page.keyword'
-            ]
-        );
+        $formMapper->with('Settings')
+            ->add(
+                'keyword',
+                'text',
+                [
+                    'required' => true,
+                    'help'     => 'admin.page.keywordHelp',
+                    'label'    => 'admin.page.keyword'
+                ]
+            )
+            ->add(
+                'slug',
+                null,
+                [
+                    'required' => false,
+                    'help'     => 'admin.page.slugHelp',
+                    'label'    => 'admin.page.slug'
+                ]
+            )
+            ->add(
+                'active',
+                null,
+                [
+                    'required' => false,
+                    'label'    => 'admin.page.active'
+                ]
+            )
+            ->end();
 
         if ($this->i18nSupport) {
+
             $transField = $container->getParameter('axioma.page.admin.translation_field_alias');
             $transClass = $container->getParameter('axioma.page.class.entity');
 
@@ -79,8 +99,11 @@ class PageAdmin extends Admin
                     'label'              => 'admin.page.translations'
                 ]
             );
+
         } else {
+
             $formMapper
+                ->with('Content')
                 ->add(
                     'title',
                     null,
@@ -99,55 +122,38 @@ class PageAdmin extends Admin
                         ],
                         'label' => 'admin.page.content'
                     ]
-                );
-
-            if ($showSeoFields) {
-                $formMapper->with(
-                    'SEO information',
-                    [
-                        'description' => '<a href="http://en.wikipedia.org/wiki/SEO">SEO</a> optimization.',
-                        'required'    => false
-                    ]
                 )
-                    ->add('seoTitle', null, ['label' => 'admin.page.seoTitle'])
-                    ->add(
-                        'seoKeywords',
-                        null,
-                        [
-                            'help'  => 'admin.page.seoKeywordsHelp',
-                            'label' => 'admin.page.seoKeywords'
-                        ]
-                    )
-                    ->add(
-                        'seoDescription',
-                        null,
-                        [
-                            'required' => false,
-                            'label'    => 'admin.page.seoDescription'
-                        ]
-                    )
-                    ->end();
-            }
+                ->end();
         }
 
-        $formMapper
-            ->add(
-                'slug',
-                null,
+        if ($showSeoFields) {
+            $formMapper->with(
+                'SEO information',
                 [
-                    'required' => false,
-                    'help'     => 'admin.page.slugHelp',
-                    'label'    => 'admin.page.slug'
+                    'description' => '<a href="http://en.wikipedia.org/wiki/SEO">SEO</a> optimization.',
+                    'required'    => false
                 ]
             )
-            ->add(
-                'active',
-                null,
-                [
-                    'required' => false,
-                    'label'    => 'admin.page.active'
-                ]
-            );
+                ->add('seoTitle', null, ['label' => 'admin.page.seoTitle'])
+                ->add(
+                    'seoKeywords',
+                    null,
+                    [
+                        'help'  => 'admin.page.seoKeywordsHelp',
+                        'label' => 'admin.page.seoKeywords'
+                    ]
+                )
+                ->add(
+                    'seoDescription',
+                    null,
+                    [
+                        'required' => false,
+                        'label'    => 'admin.page.seoDescription'
+                    ]
+                )
+                ->end();
+        }
+
     }
 
     /**
