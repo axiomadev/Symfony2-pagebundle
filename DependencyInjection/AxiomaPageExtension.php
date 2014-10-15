@@ -33,7 +33,7 @@ class AxiomaPageExtension extends Extension
                     'admin'  => 'axioma.page.class.admin',
                 ],
                 'admin' => [
-                    'use_tabs'                => true,
+                    'use_tabs'                => 'axioma.page.admin.use_tabs',
                     'translation_field_alias' => 'axioma.page.admin.translation_field_alias',
                     'show_seo_fields'         => 'axioma.page.admin.show_seo_fields',
                     'group'                   => 'axioma.page.admin.group',
