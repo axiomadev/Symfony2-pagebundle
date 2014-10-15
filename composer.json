@@ -36,6 +36,6 @@
     "autoload": {
         "psr-0": { "Axioma\\PageBundle": "" }
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "target-dir": "Axioma/PageBundle"
 }
