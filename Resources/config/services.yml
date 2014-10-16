@@ -8,6 +8,6 @@ services:
 
     axioma.admin.pages:
         class: %axioma.page.class.admin%
-        arguments: [ null, %axioma.page.class.entity%, SonataAdminBundle:CRUD ]
+        arguments: [ null, %axioma.page.class.entity%, null ]
         tags:
           - { name: sonata.admin, manager_type: orm, group: %axioma.page.admin.group%, label: %axioma.page.admin.label% }
