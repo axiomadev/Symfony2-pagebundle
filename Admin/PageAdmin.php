@@ -247,17 +247,24 @@ class PageAdmin extends Admin
      */
     protected function configureDatagridFilters(DatagridMapper $datagridMapper)
     {
-        $datagridMapper
-            ->add('slug', null, ['label' => 'admin.page.slug'])
-            ->add(
+        $datagridMapper->add('slug', null, ['label' => 'admin.page.slug']);
+
+        if ($this->i18nSupport) {
+
+            $datagridMapper->add(
                 'title',
                 'doctrine_orm_callback',
                 [
                     'callback' => [$this, 'getTitleFilter'],
                     'label'    => 'admin.page.title'
                 ]
-            )
-            ->add('active', null, ['label' => 'admin.page.active']);
+            );
+
+        } else {
+            $datagridMapper->add('title', null, ['label' => 'admin.page.title']);
+        }
+
+        $datagridMapper->add('active', null, ['label' => 'admin.page.active']);
     }
 
     /**
