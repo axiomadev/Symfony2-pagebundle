@@ -19,8 +19,8 @@ Contents
 Requirements
 -------------
 
-Bundle works correctly on symfony 2.3 and sonata 2.2. This is a list or requirements:
-#### for symfony:
+Bundle works correctly on symfony 2.3 and sonata 2.3. This is a list or requirements:
+#### for symfony (use these requirements in composer for symfony installation):
 ```yaml
 "php": ">=5.3.3",
 "symfony/symfony": ">=2.3",
@@ -36,18 +36,15 @@ Bundle works correctly on symfony 2.3 and sonata 2.2. This is a list or requirem
 "incenteev/composer-parameter-handler": "~2.0",
 ```
 
-#### for sonata:
+#### for sonata (you don't need to use these requirements in composer, read installation chapter for details):
 ```yaml
-"sonata-project/admin-bundle": "2.2.*@dev",
-"sonata-project/doctrine-orm-admin-bundle": "2.2.*@dev",
-"sonata-project/intl-bundle": "2.2.*@dev",
-"sonata-project/cache-bundle": "2.2.*@dev",
-"sonata-project/block-bundle": "2.2.*@dev",
-"sonata-project/jquery-bundle": "1.8.3",
-"sonata-project/doctrine-extensions": "1.0.0",
-"sonata-project/user-bundle": "2.2.*@dev",
-"sonata-project/easy-extends-bundle": "2.1.*@dev",
-"sonata-project/exporter": "1.3.*",
+"sonata-project/admin-bundle": "2.3.*@dev",
+"sonata-project/user-bundle": "2.3.*@dev",
+"sonata-project/datagrid-bundle": "~2.2@dev",
+"sonata-project/doctrine-orm-admin-bundle": "2.3.0",
+"sonata-project/cache-bundle": "~2.2",
+"sonata-project/doctrine-extensions": "~1",
+"sonata-project/easy-extends-bundle": "~2.1",
 ```
 
 Features
@@ -68,7 +65,7 @@ Installation
 2. And add axioma repository for all our bundles
 3. Download PageBundle via composer
 4. Configure required AdminBundle
-5. Enable bundle
+5. Enable bundles in AppKernel.php
 6. Install assets
 7. Update your database schema
 8. Add required configuration
@@ -76,10 +73,14 @@ Installation
 
 ***
 
-#### 1. Add line to the block "require":
+#### 1. Add these lines to the block "require":
 
 ```yaml
-"axioma/page-bundle": "1.1.*"
+"sonata-project/admin-bundle": "2.3.*@dev",
+"sonata-project/user-bundle": "2.3.*@dev",
+"sonata-project/datagrid-bundle": "~2.2@dev",
+"axioma/admin-bundle": "dev-sonata2.3",
+"axioma/page-bundle": "dev-sonata2.3"
 ```
 
 #### 2. Add "repositories" block if not exists or add line to existing:
@@ -106,9 +107,31 @@ composer update axioma/page-bundle
 To work correctly PageBundle requires [AdminBundle](http://lab.axioma.lv/symfony2/adminbundle/tree/master).
 Before you can proceed further, you need to configure AdminBundle. Required information is located [here](http://lab.axioma.lv/symfony2/adminbundle/tree/master#configuration). 
 
-#### 5. Enable bundle in AppKernel.php
+#### 5. Enable bundles in AppKernel.php
+
+PageBundle relies on other bundles to implement some features. These bundles needed for PageBundle to work:
+* StofDoctrineExtensionsBundle
+* AxiomaAdminBundle
+* SonataAdminbundle and prerequisites
+
+These bundles are automatically downloaded by composer as a dependency of PageBundle.
+However, you have to enable them in your AppKernel.php, and configure them manually. Don’t forget to enable PageBundle too.
+If a dependency is already enabled somewhere in your AppKernel.php, you don’t need to enable it again.
 
 ```php
+new Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle(),
+new Sonata\CoreBundle\SonataCoreBundle(),
+new Sonata\BlockBundle\SonataBlockBundle(),
+new Knp\Bundle\MenuBundle\KnpMenuBundle(),
+new Sonata\EasyExtendsBundle\SonataEasyExtendsBundle(),
+new Sonata\DoctrineORMAdminBundle\SonataDoctrineORMAdminBundle(),
+new Sonata\AdminBundle\SonataAdminBundle(),
+new FOS\UserBundle\FOSUserBundle(),
+new Sonata\UserBundle\SonataUserBundle('FOSUserBundle'),
+new Stfalcon\Bundle\TinymceBundle\StfalconTinymceBundle(),
+new Genemu\Bundle\FormBundle\GenemuFormBundle(),
+new Axioma\AdminBundle\AdminBundle(),
+new A2lix\TranslationFormBundle\A2lixTranslationFormBundle(), # if you use i18n
 new Axioma\PageBundle\AxiomaPageBundle(),
 ```
 
@@ -155,6 +178,7 @@ You can make it in two ways:
 axioma.page.i18n: false
 axioma.page.class.entity: Axioma\PageBundle\Entity\Page
 axioma.page.class.admin: Axioma\PageBundle\Admin\PageAdmin
+axioma.page.admin.use_tabs: true
 axioma.page.admin.show_seo_fields: false
 axioma.page.admin.translation_field_alias: a2lix_translations_gedmo
 axioma.page.admin.group: 'Services'
@@ -170,6 +194,7 @@ axioma_page:
         entity: Axioma\PageBundle\Entity\Page # for entity overriding
         admin: Axioma\PageBundle\Admin\PageAdmin # for admin class overriding
     admin:
+        use_tabs: true # for displaying tabs in create/update form
         show_seo_fields: true # for displaying seo fields in admin form
         translation_field_alias: a2lix_translations_gedmo # Translation form type alias, which is used by FormMapper to map the translation fields. This property is ignored, if "i18n" is turned off.
         group: Контент # Sonata admin group title
@@ -201,6 +226,27 @@ axioma.page.admin.show_seo_fields: true/false
 axioma_page:
     admin:
         show_seo_fields: true/false
+```
+
+Then clear cache and that's it.
+
+### Toggle tabs display
+
+If you want to enable/disable display of tabs in create/update form, you can control it via config.
+You can do it in two ways:
+
+#### a. In parameters.yml set axioma.page.admin.use_tabs to true/false:
+
+```yaml
+axioma.page.admin.use_tabs: true/false
+```
+
+#### b. In config.yml set use_tabs to true/false:
+
+```yaml
+axioma_page:
+    admin:
+        use_tabs: true/false
 ```
 
 Then clear cache and that's it.
