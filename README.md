@@ -291,7 +291,7 @@ doctrine:
             AxiomaPageBundle:
                 type: annotation
                 prefix: Axioma\PageBundle\Entity
-                dir: "Entity/MappedSuperClass"
+                dir: "Entity/MappedSuperclass"
 ```
 
 #### 2. You need to create Page entity (for i18n support also PageTranslation), here is an example code:
