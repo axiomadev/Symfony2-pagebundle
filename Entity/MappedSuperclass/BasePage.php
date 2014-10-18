@@ -35,6 +35,10 @@ class BasePage implements PageInterface
      *
      * @Assert\NotBlank()
      * @Assert\Length(max=255)
+     * @Assert\Regex(
+     *      pattern="/^[a-z0-9-_]+$/",
+     *      message="admin.page.keywordError"
+     * )
      */
     protected $keyword;
 

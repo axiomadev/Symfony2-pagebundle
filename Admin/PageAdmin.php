@@ -129,15 +129,17 @@ class PageAdmin extends Admin
             $formMapper->with('admin.page.tabOptions', ['class' => 'col-md-4']);
         }
 
-        $formMapper->add(
-            'keyword',
-            'text',
-            [
-                'required' => true,
-                'help'     => 'admin.page.keywordHelp',
-                'label'    => 'admin.page.keyword'
-            ]
-        )
+        $isUpdate = $this->getSubject()->getId();
+        $formMapper
+            ->add(
+                'keyword',
+                $isUpdate ? 'genemu_plain' : 'text',
+                [
+                    'required' => true,
+                    'help'     => 'admin.page.keywordHelp',
+                    'label'    => 'admin.page.keyword'
+                ]
+            )
             ->add(
                 'slug',
                 null,

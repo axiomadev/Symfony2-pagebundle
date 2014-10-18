@@ -15,6 +15,7 @@ Contents
 * [Toggle SEO fields display](#toggle-seo-fields-display)
 * [I18N support](#i18n-support)
 * [Bundle extending and class override](#bundle-extending-and-class-override)
+* [List of translatable labels for overriding](#list-of-translatable-labels-for-overriding)
 
 Requirements
 -------------
@@ -449,3 +450,27 @@ axioma_page:
 ```
 
 #### 4. Clear cache and make schema update.
+
+### List of translatable labels for overriding
+
+#### Domain "messages" (messages.en.yml)
+* 'Page List': 'List of text pages'
+* admin.page.tabGeneral: 'General'
+* admin.page.tabSeo: 'SEO information'
+* admin.page.tabOptions: 'Options'
+* admin.page.keyword: 'Keyword'
+* admin.page.translations: 'Translatable values'
+* admin.page.slug: 'URL slug'
+* admin.page.active: 'Active'
+* admin.page.title: 'Title'
+* admin.page.content: 'Content'
+* admin.page.seoTitle: 'SEO title'
+* admin.page.seoKeywords: 'SEO keywords'
+* admin.page.seoDescription: 'SEO description'
+* admin.page.keywordHelp: 'This is system field and used by developer.'
+* admin.page.slugHelp: 'This field stands for URL parameter: http://some-web-site.ru/page/{slug}.<br>The value of this field will be generated automatically, if you leave it empty.'
+* admin.page.seoKeywordsHelp: 'Separated with a comma: <i>key1, key2, key3</i>'
+* admin.page.actions: 'Actions'
+
+#### Domain "validators" (validators.en.yml)
+* admin.page.keywordError: 'Keyword should contain only alphanumeric letters, digits, "_" or "-"'
