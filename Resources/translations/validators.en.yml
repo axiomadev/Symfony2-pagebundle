@@ -1,1 +1,1 @@
-admin.page.keywordError: 'Keyword should contain only alphanumeric letters, digits, "_" or "-"'
+admin.page.keywordError: 'Keyword should contain only lowercase alphanumeric characters, "_" or "-"'
