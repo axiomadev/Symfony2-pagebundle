@@ -171,7 +171,7 @@ class PageAdmin extends Admin
                     ->with(
                         '',
                         [
-                            'description' => '<a href="http://en.wikipedia.org/wiki/SEO">SEO</a> optimization.',
+                            'description' => $this->trans('admin.page.seoHelp'),
                             'required'    => false
                         ]
                     );
@@ -180,7 +180,7 @@ class PageAdmin extends Admin
                     'admin.page.tabSeo',
                     [
                         'class'       => 'col-md-8',
-                        'description' => '<a href="http://en.wikipedia.org/wiki/SEO">SEO</a> optimization.',
+                        'description' => $this->trans('admin.page.seoHelp'),
                         'required'    => false
                     ]
                 );

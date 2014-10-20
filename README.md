@@ -464,6 +464,7 @@ axioma_page:
 * admin.page.active: 'Active'
 * admin.page.title: 'Title'
 * admin.page.content: 'Content'
+* admin.page.seoHelp: '<a href="http://en.wikipedia.org/wiki/SEO">SEO</a> optimization.'
 * admin.page.seoTitle: 'SEO title'
 * admin.page.seoKeywords: 'SEO keywords'
 * admin.page.seoDescription: 'SEO description'
@@ -473,4 +474,4 @@ axioma_page:
 * admin.page.actions: 'Actions'
 
 #### Domain "validators" (validators.en.yml)
-* admin.page.keywordError: 'Keyword should contain only alphanumeric letters, digits, "_" or "-"'
+* admin.page.keywordError: 'Keyword should contain only lowercase alphanumeric characters, "_" or "-"'
