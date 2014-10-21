@@ -163,7 +163,8 @@ class PageAdmin extends Admin
             $formatter = new \IntlDateFormatter(
                 \Locale::getDefault(),
                 \IntlDateFormatter::MEDIUM,
-                \IntlDateFormatter::MEDIUM
+                \IntlDateFormatter::MEDIUM,
+                date_default_timezone_get()
             );
             $formatter->setLenient(false);
 
