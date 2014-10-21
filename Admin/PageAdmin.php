@@ -164,8 +164,8 @@ class PageAdmin extends Admin
                     'createdAt',
                     'genemu_plain',
                     [
-                        'required' => false,
-                        'label'    => 'admin.page.createdAt',
+                        'required'   => false,
+                        'label'      => 'admin.page.createdAt',
                         'data_class' => 'DateTime'
                     ]
                 )
@@ -173,8 +173,8 @@ class PageAdmin extends Admin
                     'updatedAt',
                     'genemu_plain',
                     [
-                        'required' => false,
-                        'label'    => 'admin.page.updatedAt',
+                        'required'   => false,
+                        'label'      => 'admin.page.updatedAt',
                         'data_class' => 'DateTime'
                     ]
                 );
@@ -252,16 +252,7 @@ class PageAdmin extends Admin
                     'editable' => true
                 ]
             )
-            ->add(
-                'updatedAt',
-                null,
-                [
-                    'label' => 'admin.page.updatedAt',
-                    'pattern' => 'd MMMM yyyy',
-//                    'pattern' => $this->getConfigurationPool()->getContainer()->getParameter('admin.date.format'),
-//                    'locale' => 'ru_RU',
-                ]
-            )
+            ->add('updatedAt', null, ['label' => 'admin.page.updatedAt'])
             ->add(
                 '_action',
                 'actions',
