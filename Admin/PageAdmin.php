@@ -159,23 +159,33 @@ class PageAdmin extends Admin
             );
 
         if ($isUpdate) {
+
+            $formatter = new \IntlDateFormatter(
+                \Locale::getDefault(),
+                \IntlDateFormatter::MEDIUM,
+                \IntlDateFormatter::MEDIUM
+            );
+            $formatter->setLenient(false);
+
             $formMapper
                 ->add(
                     'createdAt',
-                    'genemu_plain',
+                    'text',
                     [
-                        'required'   => false,
-                        'label'      => 'admin.page.createdAt',
-                        'data_class' => 'DateTime'
+                        'required' => false,
+                        'disabled' => true,
+                        'label'    => 'admin.page.createdAt',
+                        'data'     => $formatter->format($this->getSubject()->getCreatedAt())
                     ]
                 )
                 ->add(
                     'updatedAt',
-                    'genemu_plain',
+                    'text',
                     [
-                        'required'   => false,
-                        'label'      => 'admin.page.updatedAt',
-                        'data_class' => 'DateTime'
+                        'required' => false,
+                        'disabled' => true,
+                        'label'    => 'admin.page.updatedAt',
+                        'data'     => $formatter->format($this->getSubject()->getUpdatedAt())
                     ]
                 );
         }

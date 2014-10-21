@@ -180,7 +180,7 @@ axioma.page.i18n: false
 axioma.page.class.entity: Axioma\PageBundle\Entity\Page
 axioma.page.class.admin: Axioma\PageBundle\Admin\PageAdmin
 axioma.page.admin.use_tabs: true
-axioma.page.admin.show_seo_fields: false
+axioma.page.admin.show_seo_fields: true
 axioma.page.admin.translation_field_alias: a2lix_translations_gedmo
 axioma.page.admin.group: 'Services'
 axioma.page.admin.label: 'Text Pages'
