@@ -62,11 +62,11 @@ Preview
 
 Installation
 -------------
-1. Add bundle into composer.json
+1. Add bundle to your composer.json
 2. And add axioma repository for all our bundles
-3. Download PageBundle via composer
+3. Install the AxiomaPageBundle via composer
 4. Configure required AdminBundle
-5. Enable bundles in AppKernel.php
+5. Enable the bundles in AppKernel.php
 6. Install assets
 7. Update your database schema
 8. Add required configuration
@@ -97,7 +97,7 @@ Installation
 }
 ```
 
-#### 3. Run composer
+#### 3. Run composer update
 
 ```bash
 composer update axioma/page-bundle
@@ -108,15 +108,15 @@ composer update axioma/page-bundle
 To work correctly PageBundle requires [AdminBundle](http://lab.axioma.lv/symfony2/adminbundle/tree/master).
 Before you can proceed further, you need to configure AdminBundle. Required information is located [here](http://lab.axioma.lv/symfony2/adminbundle/tree/master#configuration). 
 
-#### 5. Enable bundles in AppKernel.php
+#### 5. Enable the bundles in AppKernel.php
 
-PageBundle relies on other bundles to implement some features. These bundles needed for PageBundle to work:
-* StofDoctrineExtensionsBundle
+PageBundle relies on other bundles to implement some features. These bundles needed for AxiomaPageBundle to work:
+* A2lixTranslationFormBundle
 * AxiomaAdminBundle
 * SonataAdminbundle and prerequisites
 
-These bundles are automatically downloaded by composer as a dependency of PageBundle.
-However, you have to enable them in your AppKernel.php, and configure them manually. Don’t forget to enable PageBundle too.
+These bundles are automatically downloaded by composer as a dependency of AxiomaPageBundle.
+However, you have to enable them in your AppKernel.php, and configure them manually. Don’t forget to enable AxiomaPageBundle too.
 If a dependency is already enabled somewhere in your AppKernel.php, you don’t need to enable it again.
 
 ```php
@@ -131,7 +131,7 @@ new FOS\UserBundle\FOSUserBundle(),
 new Sonata\UserBundle\SonataUserBundle('FOSUserBundle'),
 new Stfalcon\Bundle\TinymceBundle\StfalconTinymceBundle(),
 new Genemu\Bundle\FormBundle\GenemuFormBundle(),
-new Axioma\AdminBundle\AdminBundle(),
+new Axioma\AdminBundle\AxiomaAdminBundle(),
 new A2lix\TranslationFormBundle\A2lixTranslationFormBundle(), # if you use i18n
 new Axioma\PageBundle\AxiomaPageBundle(),
 ```

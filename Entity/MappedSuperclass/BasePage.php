@@ -3,6 +3,7 @@
 namespace Axioma\PageBundle\Entity\MappedSuperclass;
 
 use Axioma\PageBundle\Entity\PageInterface;
+use Axioma\PageBundle\Entity\PageTranslation;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping AS ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -14,6 +15,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  * @package Axioma\PageBundle\Entity\MappedSuperclass
  *
  * @ORM\MappedSuperclass
+ * @ORM\HasLifecycleCallbacks
  *
  * @UniqueEntity(fields="keyword")
  */
@@ -82,6 +84,20 @@ class BasePage implements PageInterface
      * @Gedmo\Mapping\Annotation\Translatable
      */
     protected $content;
+
+    /**
+     * @var \DateTime
+     *
+     * @ORM\Column(name="created_at", type="datetime", nullable=false)
+     */
+    protected $createdAt;
+
+    /**
+     * @var \DateTime
+     *
+     * @ORM\Column(name="updated_at", type="datetime", nullable=false)
+     */
+    protected $updatedAt;
 
     /**
      * @var string
@@ -201,6 +217,47 @@ class BasePage implements PageInterface
     public function getContent()
     {
         return $this->content;
+    }
+
+    /**
+     * @ORM\PrePersist
+     *
+     * @return $this
+     */
+    public function setCreatedAt()
+    {
+        $this->createdAt = new \Datetime();
+
+        return $this;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function getCreatedAt()
+    {
+        return $this->createdAt;
+    }
+
+    /**
+     * @ORM\PreUpdate
+     * @ORM\PrePersist
+     *
+     * @return $this
+     */
+    public function setUpdatedAt()
+    {
+        $this->updatedAt = new \Datetime();
+
+        return $this;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function getUpdatedAt()
+    {
+        return $this->updatedAt;
     }
 
     /**

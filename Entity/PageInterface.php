@@ -74,6 +74,34 @@ interface PageInterface
     public function getContent();
 
     /**
+     * Sets createdAt
+     *
+     * @return mixed
+     */
+    public function setCreatedAt();
+
+    /**
+     * Gets createdAt
+     *
+     * @return \DateTime
+     */
+    public function getCreatedAt();
+
+    /**
+     * Sets updatedAt
+     *
+     * @return mixed
+     */
+    public function setUpdatedAt();
+
+    /**
+     * Gets updatedAt
+     *
+     * @return \DateTime
+     */
+    public function getUpdatedAt();
+
+    /**
      * Sets SEO title.
      *
      * @param string $seoTitle
