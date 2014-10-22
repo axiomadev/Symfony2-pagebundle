@@ -20,33 +20,7 @@ Contents
 Requirements
 -------------
 
-Bundle works correctly on symfony 2.3 and sonata 2.3. This is a list or requirements:
-#### for symfony (use these requirements in composer for symfony installation):
-```yaml
-"php": ">=5.3.3",
-"symfony/symfony": ">=2.3",
-"doctrine/orm": "~2.2,>=2.2.3",
-"doctrine/doctrine-bundle": "~1.2",
-"twig/extensions": "~1.0",
-"symfony/assetic-bundle": "~2.3",
-"symfony/swiftmailer-bundle": "~2.3",
-"symfony/monolog-bundle": "~2.3",
-"sensio/distribution-bundle": "~2.3",
-"sensio/framework-extra-bundle": ">=2",
-"sensio/generator-bundle": "~2.3",
-"incenteev/composer-parameter-handler": "~2.0",
-```
-
-#### for sonata (you don't need to use these requirements in composer, read installation chapter for details):
-```yaml
-"sonata-project/admin-bundle": "2.3.*@dev",
-"sonata-project/user-bundle": "2.3.*@dev",
-"sonata-project/datagrid-bundle": "~2.2@dev",
-"sonata-project/doctrine-orm-admin-bundle": "2.3.0",
-"sonata-project/cache-bundle": "~2.2",
-"sonata-project/doctrine-extensions": "~1",
-"sonata-project/easy-extends-bundle": "~2.1",
-```
+The bundle works correctly on Symfony 2.3 and SonataAdminBundle 2.3.
 
 Features
 -------------
@@ -67,9 +41,9 @@ Installation
 3. Install the AxiomaPageBundle via composer
 4. Configure required AdminBundle
 5. Enable the bundles in AppKernel.php
-6. Install assets
-7. Update your database schema
-8. Add required configuration
+6. Add required configuration
+7. Install new assets
+8. Update your database schema
 9. Add optional configuration
 
 ***
@@ -87,14 +61,12 @@ Installation
 #### 2. Add "repositories" block if not exists or add line to existing:
 
 ```yaml
-{
-    "repositories": [
-        {
-            "type": "composer",
-            "url": "http://packages.axioma.lv"
-        }
-    ]
-}
+"repositories": [
+    {
+        "type": "composer",
+        "url": "http://packages.axioma.lv"
+    }
+]
 ```
 
 #### 3. Run composer update
@@ -106,7 +78,7 @@ composer update axioma/page-bundle
 #### 4. Configure required AdminBundle
 
 To work correctly PageBundle requires [AdminBundle](http://lab.axioma.lv/symfony2/adminbundle/tree/master).
-Before you can proceed further, you need to configure AdminBundle. Required information is located [here](http://lab.axioma.lv/symfony2/adminbundle/tree/master#configuration). 
+Before you can proceed further, you need to configure AdminBundle. Required information is located [here](http://lab.axioma.lv/symfony2/adminbundle/tree/master#installation). 
 
 #### 5. Enable the bundles in AppKernel.php
 
@@ -125,30 +97,19 @@ new Sonata\CoreBundle\SonataCoreBundle(),
 new Sonata\BlockBundle\SonataBlockBundle(),
 new Knp\Bundle\MenuBundle\KnpMenuBundle(),
 new Sonata\EasyExtendsBundle\SonataEasyExtendsBundle(),
-new Sonata\DoctrineORMAdminBundle\SonataDoctrineORMAdminBundle(),
-new Sonata\AdminBundle\SonataAdminBundle(),
 new FOS\UserBundle\FOSUserBundle(),
 new Sonata\UserBundle\SonataUserBundle('FOSUserBundle'),
+new Sonata\IntlBundle\SonataIntlBundle(),
 new Stfalcon\Bundle\TinymceBundle\StfalconTinymceBundle(),
 new Genemu\Bundle\FormBundle\GenemuFormBundle(),
+new Sonata\DoctrineORMAdminBundle\SonataDoctrineORMAdminBundle(),
+new Sonata\AdminBundle\SonataAdminBundle(),
 new Axioma\AdminBundle\AxiomaAdminBundle(),
 new A2lix\TranslationFormBundle\A2lixTranslationFormBundle(), # if you use i18n
 new Axioma\PageBundle\AxiomaPageBundle(),
 ```
 
-#### 6. Install new assets
-
-```bash
-php app/console assets:install web --symlink
-```
-
-#### 7. Update your database schema
-
-```bash
-php app/console doctrine:schema:update --force
-```
-
-#### 8. Add required configuration in config.yml
+#### 6. Add required configuration in config.yml
 You need to enable gedmo sluggable behaviour.
 If you use i18n support, you need to enable gedmo translatable behaviour and add a2lix configuration.
 
@@ -169,6 +130,18 @@ a2lix_translation_form:
 
 It is minimal required configuration for a2lix translation bundle.
 For full configuration options see [bundle's documentation](http://a2lix.fr/bundles/translation-form/1.4.html#bundle-configuration).
+
+#### 7. Install new assets
+
+```bash
+php app/console assets:install web --symlink
+```
+
+#### 8. Update your database schema
+
+```bash
+php app/console doctrine:schema:update --force
+```
 
 #### 9. Add optional configuration
 You can make it in two ways:
