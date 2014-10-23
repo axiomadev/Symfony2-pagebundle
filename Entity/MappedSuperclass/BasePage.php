@@ -17,7 +17,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  * @ORM\MappedSuperclass
  * @ORM\HasLifecycleCallbacks
  *
- * @UniqueEntity(fields="keyword")
+ * @UniqueEntity("keyword")
  */
 class BasePage implements PageInterface
 {
@@ -140,19 +140,19 @@ class BasePage implements PageInterface
     protected $translations;
 
     /**
-     * @return string
-     */
-    public function __toString()
-    {
-        return $this->getTitle() ?: '';
-    }
-
-    /**
      * Constructor
      */
     public function __construct()
     {
         $this->translations = new ArrayCollection();
+    }
+
+    /**
+     * @return string
+     */
+    public function __toString()
+    {
+        return $this->getTitle() ?: '';
     }
 
     /**
