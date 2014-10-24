@@ -263,7 +263,14 @@ class PageAdmin extends Admin
                     'editable' => true
                 ]
             )
-            ->add('updatedAt', null, ['label' => 'admin.page.updatedAt'])
+            ->add(
+                'updatedAt',
+                null,
+                [
+                    'label' => 'admin.page.updatedAt',
+                    'pattern' => 'd MMMM y HH:mm:ss'
+                ]
+            )
             ->add(
                 '_action',
                 'actions',
