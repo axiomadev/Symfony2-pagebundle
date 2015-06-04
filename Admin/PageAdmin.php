@@ -31,6 +31,7 @@ class PageAdmin extends Admin
     protected function configureFormFields(FormMapper $formMapper)
     {
         $formMapper
+            ->with('General')
             ->add(
                 'keyword',
                 'text',
@@ -53,6 +54,7 @@ class PageAdmin extends Admin
                     'attr' => array('class' => 'tinymce')
                 )
             )
+            ->end()
             ->with(
                 'SEO информация',
                 array('description' => 'Данный раздел для <a href="http://en.wikipedia.org/wiki/SEO">SEO</a> оптимизации.', 'required' => false)
