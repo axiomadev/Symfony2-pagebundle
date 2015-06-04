@@ -32,7 +32,8 @@ class PageAdmin extends Admin
     {
         $formMapper
             ->with('General')
-            ->add('keyword',
+            ->add(
+                'keyword',
                 'text',
                 array(
                     'required' => true,
