@@ -55,11 +55,6 @@ class Page
      */
     private $keyword;
 
-    public function __construct()
-    {
-        $this->showSeoInfo = false;
-    }
-
     /**
      * Get id
      *
