@@ -18,11 +18,48 @@ class Configuration implements ConfigurationInterface
     public function getConfigTreeBuilder()
     {
         $treeBuilder = new TreeBuilder();
-        $rootNode = $treeBuilder->root('page');
 
-        // Here you should define the parameters that are allowed to
-        // configure your bundle. See the documentation linked above for
-        // more information on that topic.
+        $treeBuilder->root('axioma_page')
+            ->children()
+                ->booleanNode('i18n')
+                    ->defaultFalse()
+                ->end()
+                ->arrayNode('admin')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->booleanNode('use_tabs')
+                            ->defaultTrue()
+                        ->end()
+                        ->scalarNode('translation_field_alias')
+                            ->defaultValue('a2lix_translations_gedmo')
+                            ->info(
+                                'Translation form type alias, which is used by FormMapper to map the translation fields. ' .
+                                'This property is ignored, if "i18n" is turned off.'
+                            )
+                        ->end()
+                        ->booleanNode('show_seo_fields')
+                            ->defaultTrue()
+                        ->end()
+                        ->scalarNode('group')
+                            ->defaultValue('Контент')
+                        ->end()
+                        ->scalarNode('label')
+                            ->defaultValue('Текстовые страницы')
+                        ->end()
+                    ->end()
+                ->end()
+                ->arrayNode('class')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->scalarNode('entity')
+                            ->defaultValue('Axioma\PageBundle\Entity\Page')
+                        ->end()
+                        ->scalarNode('admin')
+                            ->defaultValue('Axioma\PageBundle\Admin\PageAdmin')
+                        ->end()
+                    ->end()
+                ->end()
+            ->end();
 
         return $treeBuilder;
     }

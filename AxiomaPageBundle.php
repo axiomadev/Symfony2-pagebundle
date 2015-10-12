@@ -4,6 +4,6 @@ namespace Axioma\PageBundle;
 
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
-class PageBundle extends Bundle
+class AxiomaPageBundle extends Bundle
 {
 }

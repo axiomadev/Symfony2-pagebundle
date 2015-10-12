@@ -6,13 +6,18 @@
     "license": "MIT",
     "authors": [
         {
-            "name": "Sergey Kolpakov",
-            "email": "s.kolpakov@axioma.lv"
+            "name": "Valentin Karnauhov",
+            "email": "v.karnauhov@axioma.lv"
         }
     ],
-    "autoload": {
-        "psr-0": { "Axioma\\PageBundle": "" }
+    "require": {
+        "sonata-project/admin-bundle": "2.3.*",
+        "sonata-project/doctrine-orm-admin-bundle": "2.3.*",
+        "stof/doctrine-extensions-bundle": "^1.2",
+        "a2lix/translation-form-bundle": "1.3"
     },
-    "minimum-stability": "dev",
+    "autoload": {
+        "psr-4": { "Axioma\\PageBundle\\": "" }
+    },
     "target-dir": "Axioma/PageBundle"
 }

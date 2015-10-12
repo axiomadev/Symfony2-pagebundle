@@ -1,17 +1,13 @@
-parameters:
-      axioma.page.admin.group: 'Контент'
-      axioma.page.admin.label: 'Текстовые страницы'
-      axioma.page.admin.show_seo_fields: true
-
 services:
+
+    axioma.twig.extension.page:
+        class: Axioma\PageBundle\Twig\PageExtension
+        tags:
+          - { name: twig.extension, alias: axioma_pages }
+        arguments: ["@doctrine.orm.entity_manager"]
+
     axioma.admin.pages:
-        class: Axioma\PageBundle\Admin\PageAdmin
-        arguments: [null, Axioma\PageBundle\Entity\Page, SonataAdminBundle:CRUD]
+        class: %axioma.page.class.admin%
+        arguments: [ null, %axioma.page.class.entity%, null ]
         tags:
           - { name: sonata.admin, manager_type: orm, group: %axioma.page.admin.group%, label: %axioma.page.admin.label% }
-
-    axioma.twig.page_bundle_extension:
-        class: Axioma\PageBundle\Twig\PageBundleExtension
-        arguments: [ @service_container ]
-        tags:
-            - { name: twig.extension }

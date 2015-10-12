@@ -2,27 +2,28 @@
 
 namespace Axioma\PageBundle\Twig;
 
-use Symfony\Component\DependencyInjection\ContainerInterface;
+use Doctrine\ORM\EntityManager;
 
 /**
  * Class PageBundleExtension
+ *
  * @package Axioma\PageBundle\Twig
  */
-class PageBundleExtension extends \Twig_Extension
+class PageExtension extends \Twig_Extension
 {
     /**
-     * @var ContainerInterface $container
+     * @var EntityManager $em
      */
-    protected $container;
+    protected $em;
 
     /**
      * Construct
      *
-     * @param ContainerInterface $container
+     * @param EntityManager $em
      */
-    public function __construct(ContainerInterface $container)
+    public function __construct(EntityManager $em)
     {
-        $this->container = $container;
+        $this->em = $em;
     }
 
     /**
@@ -30,20 +31,21 @@ class PageBundleExtension extends \Twig_Extension
      */
     public function getFunctions()
     {
-        return array(
-            new \Twig_SimpleFunction('textpage', array($this, 'getTextPage'))
-        );
+        return [
+            new \Twig_SimpleFunction('axioma_get_page', [$this, 'getPage'])
+        ];
     }
 
     /**
-     * @param $keyword
-     * @param bool $wholeObject
+     * @param string $keyword
+     * @param bool   $wholeObject
+     *
      * @return mixed
      * @throws \Exception
      */
-    public function getTextPage($keyword, $wholeObject = false)
+    public function getPage($keyword, $wholeObject = false)
     {
-        $repo = $this->container->get('doctrine')->getRepository('PageBundle:Page');
+        $repo = $this->em->getRepository('AxiomaPageBundle:Page');
         $page = $repo->findOneByKeyword($keyword);
 
         if (!$page) {
@@ -62,6 +64,6 @@ class PageBundleExtension extends \Twig_Extension
      */
     public function getName()
     {
-        return 'page_bundle_extension';
+        return 'axioma_pages';
     }
 }
