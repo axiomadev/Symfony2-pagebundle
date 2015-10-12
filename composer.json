@@ -15,7 +15,7 @@
         }
     ],
     "require": {
-        "axioma/admin-bundle": "dev-sonata2.3",
+        "axioma/admin-bundle": "dev-symfony2.7",
         "a2lix/translation-form-bundle": "1.3"
     },
     "autoload": {
