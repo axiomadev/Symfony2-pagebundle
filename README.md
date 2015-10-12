@@ -51,10 +51,9 @@ Installation
 #### 1. Add these lines to the block "require":
 
 ```yaml
-"sonata-project/admin-bundle": "2.3.*@dev",
-"sonata-project/user-bundle": "2.3.*@dev",
+"sonata-project/user-bundle": "dev-master#0c566644c3b16e96979410b0c06aa6ea262b143b",
 "sonata-project/datagrid-bundle": "~2.2@dev",
-"axioma/admin-bundle": "dev-sonata2.3",
+"axioma/admin-bundle": "dev-symfony2.7",
 "axioma/page-bundle": "dev-sonata2.3"
 ```
 
