@@ -6,16 +6,11 @@
     "license": "MIT",
     "authors": [
         {
-            "name": "Sergey Kolpakov",
-            "email": "s.kolpakov@axioma.lv"
-        },
-        {
             "name": "Valentin Karnauhov",
             "email": "v.karnauhov@axioma.lv"
         }
     ],
     "require": {
-        "axioma/admin-bundle": "dev-sonata2.3",
         "a2lix/translation-form-bundle": "1.3"
     },
     "autoload": {
