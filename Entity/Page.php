@@ -11,7 +11,7 @@ use Doctrine\ORM\Mapping AS ORM;
  * @ORM\Entity
  * @ORM\Table(name="pages")
  *
- * @Axioma\AdminBundle\Validator\Constraints\Translatable
+ * @Axioma\PageBundle\Validator\Constraints\Translatable
  *
  * @Gedmo\Mapping\Annotation\TranslationEntity(class="Axioma\PageBundle\Entity\PageTranslation")
  */

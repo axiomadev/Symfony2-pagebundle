@@ -11,3 +11,15 @@ services:
         arguments: [ null, %axioma.page.class.entity%, null ]
         tags:
           - { name: sonata.admin, manager_type: orm, group: %axioma.page.admin.group%, label: %axioma.page.admin.label% }
+
+    generate_slug_for_translations.subscriber:
+        class: Axioma\PageBundle\EventListener\GenerateSlugForTranslations
+        arguments: ["%axioma.page.enable_slug_translations%"]
+        tags:
+            - { name: doctrine.event_subscriber, connection: default }
+
+    validator.unique.translatable:
+        class: Axioma\PageBundle\Validator\Constraints\TranslatableValidator
+        arguments: ["@doctrine.orm.entity_manager", "@translator"]
+        tags:
+            - { name: validator.constraint_validator, alias: validator.unique.page.translatable }

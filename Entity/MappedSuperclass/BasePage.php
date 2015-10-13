@@ -67,7 +67,7 @@ class BasePage implements PageInterface
      *
      * @Assert\NotBlank()
      * @Assert\Length(max=255)
-     * @Axioma\AdminBundle\Annotation\TranslatableFieldAnnotation(notNull=true)
+     * @Axioma\PageBundle\Annotation\TranslatableField(notNull=true)
      *
      * @Gedmo\Mapping\Annotation\Translatable
      */
@@ -79,7 +79,7 @@ class BasePage implements PageInterface
      * @ORM\Column(type="text", nullable=false)
      *
      * @Assert\NotBlank()
-     * @Axioma\AdminBundle\Annotation\TranslatableFieldAnnotation(notNull=true)
+     * @Axioma\PageBundle\Annotation\TranslatableField(notNull=true)
      *
      * @Gedmo\Mapping\Annotation\Translatable
      */
