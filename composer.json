@@ -15,7 +15,7 @@
         "sonata-project/doctrine-orm-admin-bundle": "2.3.*",
         "stof/doctrine-extensions-bundle": "1.2.*",
         "a2lix/translation-form-bundle": "1.3",
-        "stfalcon/tinymce-bundle": "^v0.3.8",
+        "stfalcon/tinymce-bundle": "~v0.3.0",
         "genemu/form-bundle": "~v2.2.0"
     },
     "suggest": {
