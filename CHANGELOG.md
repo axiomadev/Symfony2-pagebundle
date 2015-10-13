@@ -1,5 +1,16 @@
-CHANGELOG for 1.1.x
-===================
+CHANGELOG
+=========
+
+* 2.0.0 (13.10.2015):
+
+ * Supports symfony 2.3, 2.7
+ * Strict dependency on axioma/admin-bundle removed
+ * Added option for using tabs in create/update form
+ * All labels are now translatable for easy overriding
+ * Bundle renamed to one form with others ("Axioma" added)
+ * Validation for entities added
+ * Readme updated
+
 
 * 1.1.0 (2014-07-01):
 
