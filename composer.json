@@ -19,5 +19,9 @@
     "autoload": {
         "psr-4": { "Axioma\\PageBundle\\": "" }
     },
-    "target-dir": "Axioma/PageBundle"
+    "extra": {
+        "branch-alias": {
+            "dev-master": "2.x-dev"
+        }
+    }
 }
