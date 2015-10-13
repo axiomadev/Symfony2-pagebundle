@@ -20,11 +20,11 @@ Contents
 Requirements
 -------------
 
-The bundle works correctly on Symfony 2.3 and SonataAdminBundle 2.3.
+The bundle works correctly on Symfony 2.3/Symfony 2.7 and SonataAdminBundle 2.3. **You must have working SonataAdminBundle to use this bundle.**
 
 Features
 -------------
-- Adds fully functional section to the SonataAdmin
+- Adds fully functional section to the Sonata Admin dashboard
 
 Complete configuration options
 -------------
@@ -39,22 +39,18 @@ Installation
 1. Add bundle to your composer.json
 2. And add axioma repository for all our bundles
 3. Install the AxiomaPageBundle via composer
-4. Configure required AdminBundle
-5. Enable the bundles in AppKernel.php
-6. Add required configuration
-7. Install new assets
-8. Update your database schema
-9. Add optional configuration
+4. Enable the bundles in AppKernel.php
+5. Add required configuration
+6. Install new assets
+7. Update your database schema
+8. Add optional configuration
 
 ***
 
 #### 1. Add these lines to the block "require":
 
 ```yaml
-"sonata-project/user-bundle": "dev-master#0c566644c3b16e96979410b0c06aa6ea262b143b",
-"sonata-project/datagrid-bundle": "~2.2@dev",
-"axioma/admin-bundle": "dev-symfony2.7",
-"axioma/page-bundle": "dev-sonata2.3"
+"axioma/page-bundle": "^2.0.0"
 ```
 
 #### 2. Add "repositories" block if not exists or add line to existing:
@@ -74,16 +70,11 @@ Installation
 composer update axioma/page-bundle
 ```
 
-#### 4. Configure required AdminBundle
-
-To work correctly PageBundle requires [AdminBundle](http://lab.axioma.lv/symfony2/adminbundle/tree/master).
-Before you can proceed further, you need to configure AdminBundle. Required information is located [here](http://lab.axioma.lv/symfony2/adminbundle/tree/master#installation). 
-
-#### 5. Enable the bundles in AppKernel.php
+#### 4. Enable the bundles in AppKernel.php
 
 PageBundle relies on other bundles to implement some features. These bundles needed for AxiomaPageBundle to work:
 * A2lixTranslationFormBundle
-* AxiomaAdminBundle
+* StofDoctrineExtensionsBundle
 * SonataAdminbundle and prerequisites
 
 These bundles are automatically downloaded by composer as a dependency of AxiomaPageBundle.
@@ -92,23 +83,11 @@ If a dependency is already enabled somewhere in your AppKernel.php, you don’t 
 
 ```php
 new Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle(),
-new Sonata\CoreBundle\SonataCoreBundle(),
-new Sonata\BlockBundle\SonataBlockBundle(),
-new Knp\Bundle\MenuBundle\KnpMenuBundle(),
-new Sonata\EasyExtendsBundle\SonataEasyExtendsBundle(),
-new FOS\UserBundle\FOSUserBundle(),
-new Sonata\UserBundle\SonataUserBundle('FOSUserBundle'),
-new Sonata\IntlBundle\SonataIntlBundle(),
-new Stfalcon\Bundle\TinymceBundle\StfalconTinymceBundle(),
-new Genemu\Bundle\FormBundle\GenemuFormBundle(),
-new Sonata\DoctrineORMAdminBundle\SonataDoctrineORMAdminBundle(),
-new Sonata\AdminBundle\SonataAdminBundle(),
-new Axioma\AdminBundle\AxiomaAdminBundle(),
 new A2lix\TranslationFormBundle\A2lixTranslationFormBundle(), # if you use i18n
 new Axioma\PageBundle\AxiomaPageBundle(),
 ```
 
-#### 6. Add required configuration in config.yml
+#### 5. Add required configuration in config.yml
 You need to enable gedmo sluggable behaviour.
 If you use i18n support, you need to enable gedmo translatable behaviour and add a2lix configuration.
 
@@ -130,19 +109,19 @@ a2lix_translation_form:
 It is minimal required configuration for a2lix translation bundle.
 For full configuration options see [bundle's documentation](http://a2lix.fr/bundles/translation-form/1.4.html#bundle-configuration).
 
-#### 7. Install new assets
+#### 6. Install new assets
 
 ```bash
 php app/console assets:install web --symlink
 ```
 
-#### 8. Update your database schema
+#### 7. Update your database schema
 
 ```bash
 php app/console doctrine:schema:update --force
 ```
 
-#### 9. Add optional configuration
+#### 8. Add optional configuration
 You can make it in two ways:
 
 ##### a. Via global parameter scope (parameters.yml):
