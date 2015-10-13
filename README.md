@@ -75,6 +75,8 @@ composer update axioma/page-bundle
 PageBundle relies on other bundles to implement some features. These bundles needed for AxiomaPageBundle to work:
 * A2lixTranslationFormBundle
 * StofDoctrineExtensionsBundle
+* GenemuFormBundle
+* StfalconTinymceBundle
 * SonataAdminbundle and prerequisites
 
 These bundles are automatically downloaded by composer as a dependency of AxiomaPageBundle.
@@ -82,12 +84,15 @@ However, you have to enable them in your AppKernel.php, and configure them manua
 If a dependency is already enabled somewhere in your AppKernel.php, you don’t need to enable it again.
 
 ```php
-new Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle(),
 new A2lix\TranslationFormBundle\A2lixTranslationFormBundle(), # if you use i18n
+new Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle(),
+new Stfalcon\Bundle\TinymceBundle\StfalconTinymceBundle(),
+new Genemu\Bundle\FormBundle\GenemuFormBundle(),
 new Axioma\PageBundle\AxiomaPageBundle(),
 ```
 
 #### 5. Add required configuration in config.yml
+##### a. StofDoctrineExtensionsBundle configuration
 You need to enable gedmo sluggable behaviour.
 If you use i18n support, you need to enable gedmo translatable behaviour and add a2lix configuration.
 
@@ -100,14 +105,47 @@ stof_doctrine_extensions:
             sluggable:    true
 .........
             translatable: true # for i18n support only
+```
 
-# for i18n support only
+##### b. A2lixTranslationFormBundle configuration **for i18n support only**
+```yml
 a2lix_translation_form:
     locales: [en, ru]
 ```
 
 It is minimal required configuration for a2lix translation bundle.
 For full configuration options see [bundle's documentation](http://a2lix.fr/bundles/translation-form/1.4.html#bundle-configuration).
+
+##### c. StfalconTinymceBundle configuration
+Add this block to config.yml:
+
+```yml
+stfalcon_tinymce:
+   include_jquery: false
+   tinymce_jquery: true
+   selector: ".tinymce"
+   base_url: "/" # this parameter may be included if you need to override the assets_base_urls for your template engine (to override a CDN base url)
+   # Get current language from the parameters.ini
+   language: %locale%
+   # Custom buttons
+   tinymce_buttons:
+   theme:
+       # Advanced theme with almost all enabled plugins
+       simple:
+            width: 668
+            height: 330
+            plugins:
+                - "advlist autolink lists link image charmap print preview hr anchor pagebreak textcolor"
+                - "searchreplace wordcount visualblocks visualchars code fullscreen"
+                - "insertdatetime media nonbreaking save table contextmenu directionality emoticons template paste"
+            toolbar1: "insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image print preview media | forecolor backcolor | example textcolor"
+            image_advtab: true
+       # BBCode tag compatible theme (see http://www.bbcode.org/reference.php)
+       bbcode:
+            plugins: ["bbcode, code, link"]
+            menubar: false
+            toolbar1: "bold,italic,underline,undo,redo,link,unlink,removeformat,cleanup,code"
+```
 
 #### 6. Install new assets
 
