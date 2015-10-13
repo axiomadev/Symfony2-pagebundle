@@ -16,12 +16,15 @@
         "stof/doctrine-extensions-bundle": "1.2.*",
         "a2lix/translation-form-bundle": "1.3"
     },
+    "suggest": {
+        "axioma/admin-bundle": "to install and configure SonataAdminBundle for 10 minutes"
+    },
     "autoload": {
         "psr-4": { "Axioma\\PageBundle\\": "" }
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "2.x-dev"
+            "dev-master": "2.0.x-dev"
         }
     }
 }
