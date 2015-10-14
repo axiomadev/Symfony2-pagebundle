@@ -28,7 +28,6 @@ class AxiomaPageExtension extends Extension
             $container,
             [
                 'i18n'                     => 'axioma.page.i18n',
-                'enable_slug_translations' => 'axioma.page.enable_slug_translations',
                 'class'                    => [
                     'entity' => 'axioma.page.class.entity',
                     'admin'  => 'axioma.page.class.admin',

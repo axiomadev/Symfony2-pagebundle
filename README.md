@@ -50,7 +50,7 @@ Installation
 #### 1. Add these lines to the block "require":
 
 ```yaml
-"axioma/page-bundle": "^2.0.0"
+"axioma/page-bundle": "^2.0"
 ```
 
 #### 2. Add "repositories" block if not exists or add line to existing:
@@ -73,10 +73,10 @@ composer update axioma/page-bundle
 #### 4. Enable the bundles in AppKernel.php
 
 PageBundle relies on other bundles to implement some features. These bundles needed for AxiomaPageBundle to work:
-* A2lixTranslationFormBundle
 * StofDoctrineExtensionsBundle
 * GenemuFormBundle
 * StfalconTinymceBundle
+* A2lixTranslationFormBundle
 * SonataAdminbundle and prerequisites
 
 These bundles are automatically downloaded by composer as a dependency of AxiomaPageBundle.
@@ -84,10 +84,10 @@ However, you have to enable them in your AppKernel.php, and configure them manua
 If a dependency is already enabled somewhere in your AppKernel.php, you don’t need to enable it again.
 
 ```php
-new A2lix\TranslationFormBundle\A2lixTranslationFormBundle(), # if you use i18n
 new Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle(),
 new Stfalcon\Bundle\TinymceBundle\StfalconTinymceBundle(),
 new Genemu\Bundle\FormBundle\GenemuFormBundle(),
+new A2lix\TranslationFormBundle\A2lixTranslationFormBundle(), # if you use i18n
 new Axioma\PageBundle\AxiomaPageBundle(),
 ```
 
@@ -116,7 +116,7 @@ a2lix_translation_form:
 It is minimal required configuration for a2lix translation bundle.
 For full configuration options see [bundle's documentation](http://a2lix.fr/bundles/translation-form/1.4.html#bundle-configuration).
 
-##### c. StfalconTinymceBundle configuration
+##### c. StfalconTinymceBundle configuration. For full configuration options see [bundle's documentation](https://github.com/stfalcon/TinymceBundle).
 Add this block to config.yml:
 
 ```yml
@@ -145,6 +145,33 @@ stfalcon_tinymce:
             plugins: ["bbcode, code, link"]
             menubar: false
             toolbar1: "bold,italic,underline,undo,redo,link,unlink,removeformat,cleanup,code"
+```
+
+##### d. Sonata's layout customization for Genemu/Stfalcon bundles
+Find *sonata_admin* block in config.yml and add 2 lines with new template path:
+
+```yml
+sonata_admin:
+    templates:
+        layout: AxiomaPageBundle::sonata_layout.html.twig
+```
+
+If you already use custom layout for Sonata, then add this parts in respective blocks:
+
+```twig
+{% block stylesheets %}
+    {{ parent() }}
+    {% if form is defined %}
+        {{ form_stylesheet(form) }}
+    {% endif %}
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    {{ tinymce_init() }}
+    {% if form is defined %}
+        {{ form_javascript(form) }}
+    {% endif %}
+{% endblock %}
 ```
 
 #### 6. Install new assets
@@ -179,7 +206,7 @@ axioma.page.admin.label: 'Text Pages'
 
 ```yml
 axioma_page:
-    i18n: true # I18N support for entity/admin classes
+    i18n: false # I18N support for entity/admin classes
     class:
         entity: Axioma\PageBundle\Entity\Page # for entity overriding
         admin: Axioma\PageBundle\Admin\PageAdmin # for admin class overriding

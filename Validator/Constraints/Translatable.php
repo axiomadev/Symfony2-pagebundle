@@ -12,15 +12,15 @@ use Symfony\Component\Validator\Constraint;
  */
 class Translatable extends Constraint
 {
+    /** @var string */
     public $notNullMessage = 'Field "%transFieldName%" for "%locale%" locale should not be blank.';
-    public $uniqSlug = 'Slug "%slug%" for "%locale%" locale already exists.';
 
     /**
      * @return string
      */
     public function validatedBy()
     {
-        return 'validator.unique.page.translatable';
+        return 'validator.page.translatable';
     }
 
     /**

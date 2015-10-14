@@ -13,8 +13,5 @@ use Doctrine\Common\Annotations\Annotation;
 class TranslatableField extends Annotation
 {
     /** @var bool */
-    public $notNull = false;
-
-    /** @var bool */
-    public $uniqueSlug = false;
+    public $value = true;
 }

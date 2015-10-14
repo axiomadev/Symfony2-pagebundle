@@ -30,14 +30,6 @@ class PageAdmin extends Admin
     }
 
     /**
-     * @return string
-     */
-    public function getIcon()
-    {
-        return 'bundles/page/icons/generic.png';
-    }
-
-    /**
      * {@inheritdoc}
      */
     public function configure()
