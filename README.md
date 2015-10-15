@@ -376,7 +376,7 @@ use Doctrine\Common\Collections\ArrayCollection;
  *
  * @ORM\Entity
  * @ORM\Table(name="pages")
- * @Axioma\AdminBundle\Validator\Constraints\Translatable
+ * @Axioma\PageBundle\Validator\Constraints\Translatable
  * @Gedmo\Mapping\Annotation\TranslationEntity(class="YourNS\YourBundle\Entity\PageTranslation")
  */
 

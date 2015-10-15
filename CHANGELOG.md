@@ -1,6 +1,10 @@
 CHANGELOG
 =========
 
+* 2.0.1 (15.10.2015):
+
+ * README.md: fixed example of AXIOMA Translatable validator annotation in custom page entity
+
 * 2.0.0 (13.10.2015):
 
  * Supports symfony 2.3, 2.7
