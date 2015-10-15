@@ -295,9 +295,11 @@ Then clear cache and that's it.
 
 As you can see in the %bundle-dir%/Resources/config/services.yml,
 the admin class and entity in the admin service definition are kept in parameters, as well as admin group/label.
-You can easily override these classes. Required steps:
+You can easily override these classes.
 
-#### 1. Configure bundle mapping to exclude unnecessary entities from table generation. In config.yml in doctrine section add mappings parameter:
+#### Extending entity
+
+##### 1. Configure bundle mapping to exclude unnecessary entities from table generation. In config.yml in doctrine section add mappings parameter:
 
 ```yaml
 doctrine:
@@ -311,9 +313,9 @@ doctrine:
                 dir: "Entity/MappedSuperclass"
 ```
 
-#### 2. You need to create Page entity (for i18n support also PageTranslation), here is an example code:
+##### 2. You need to create Page entity (for i18n support also PageTranslation), here is an example code:
 
-##### a. Without i18n support:
+###### a. Without i18n support:
 
 ```php
 #Page.php
@@ -359,7 +361,7 @@ class Page extends BasePage implements PageInterface
 }
 ```
 
-##### b. With i18n support
+###### b. With i18n support
 
 ```php
 #Page.php
@@ -446,9 +448,9 @@ class PageTranslation extends AbstractPersonalTranslation implements PageTransla
 }
 ```
 
-#### 3. Change entity class in config. You can do it in two ways:
+##### 3. Change entity class in config. You can do it in two ways:
 
-##### a. Via global parameter scope:
+###### a. Via global parameter scope:
 
 ```yaml
 parameters:
@@ -457,7 +459,7 @@ parameters:
     # Other %parameters% from bundle's services.yml.
 ```
 
-##### b. Via bundle configuration (preferable and more cleaner way):
+###### b. Via bundle configuration (preferable and more cleaner way):
 
 ```yaml
 axioma_page:
@@ -465,7 +467,58 @@ axioma_page:
         entity: YourNamespace\YourBundle\Entity\Page
 ```
 
-#### 4. Clear cache and make schema update.
+##### 4. Clear cache and make schema update.
+
+#### Extending admin class
+
+##### 1. You need to create Admin class here is an example code:
+
+```php
+#PageAdmin.php
+
+namespace YourNS\YourBundle\Admin;
+
+use Sonata\AdminBundle\Form\FormMapper;
+
+/**
+ * Class PageAdmin
+ *
+ * @package YourNS\YourBundle\Admin
+ */
+class PageAdmin extends \Axioma\PageBundle\Admin\PageAdmin
+{
+    protected function configureFormFields(FormMapper $formMapper)
+    {
+        parent::configureFormFields($formMapper);
+
+        // Your customization goes here
+    }
+
+    // Other method may be overrided for customization
+}
+
+```
+
+##### 3. Change admin class in config. You can do it in two ways:
+
+###### a. Via global parameter scope:
+
+```yaml
+parameters:
+    # ... your parameters ...
+    axioma.page.class.admin: YourNS\YourBundle\Admin\PageAdmin
+    # Other %parameters% from bundle's services.yml.
+```
+
+###### b. Via bundle configuration (preferable and more cleaner way):
+
+```yaml
+axioma_page:
+    class:
+        admin: YourNamespace\YourBundle\Admin\PageAdmin
+```
+
+##### 4. Clear cache.
 
 ### List of translatable labels for overriding
 
