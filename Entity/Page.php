@@ -2,7 +2,7 @@
 
 namespace Axioma\PageBundle\Entity;
 
-use Axioma\PageBundle\Entity\MappedSuperclass\BasePage;
+use Axioma\PageBundle\Entity\MappedSuperclass\BaseTranslatablePage;
 use Doctrine\ORM\Mapping AS ORM;
 
 /**
@@ -15,6 +15,6 @@ use Doctrine\ORM\Mapping AS ORM;
  *
  * @Gedmo\Mapping\Annotation\TranslationEntity(class="Axioma\PageBundle\Entity\PageTranslation")
  */
-class Page extends BasePage implements PageInterface
+class Page extends BaseTranslatablePage implements PageInterface
 {
 }

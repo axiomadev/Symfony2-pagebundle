@@ -322,7 +322,7 @@ doctrine:
 
 namespace YourNS\YourBundle\Entity;
 
-use Axioma\PageBundle\Entity\MappedSuperclass\BasePage as BasePage;
+use Axioma\PageBundle\Entity\MappedSuperclass\BaseSimplePage;
 use Axioma\PageBundle\Entity\PageInterface;
 use Doctrine\ORM\Mapping AS ORM;
 
@@ -332,8 +332,7 @@ use Doctrine\ORM\Mapping AS ORM;
  * @ORM\Entity
  * @ORM\Table(name="pages")
  */
-
-class Page extends BasePage implements PageInterface
+class Page extends BaseSimplePage implements PageInterface
 {
     /**
      * @var string
@@ -361,6 +360,8 @@ class Page extends BasePage implements PageInterface
 }
 ```
 
+Note, that the entity must extend Axioma\PageBundle\Entity\MappedSuperclass\BaseSimplePage class.
+
 ###### b. With i18n support
 
 ```php
@@ -368,7 +369,7 @@ class Page extends BasePage implements PageInterface
 
 namespace YourNS\YourBundle\Entity;
 
-use Axioma\PageBundle\Entity\MappedSuperclass\BasePage as BasePage;
+use Axioma\PageBundle\Entity\MappedSuperclass\BaseTranslatablePage;
 use Axioma\PageBundle\Entity\PageInterface;
 use Doctrine\ORM\Mapping AS ORM;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -381,8 +382,7 @@ use Doctrine\Common\Collections\ArrayCollection;
  * @Axioma\PageBundle\Validator\Constraints\Translatable
  * @Gedmo\Mapping\Annotation\TranslationEntity(class="YourNS\YourBundle\Entity\PageTranslation")
  */
-
-class Page extends BasePage implements PageInterface
+class Page extends BaseTranslatablePage implements PageInterface
 {
     /**
      * @var PageTranslation[]|ArrayCollection
@@ -420,6 +420,8 @@ class Page extends BasePage implements PageInterface
     }
 }
 ```
+
+Note, that the entity must extend Axioma\PageBundle\Entity\MappedSuperclass\BaseTranslatablePage class.
 
 ```php
 #PageTranslation.php
