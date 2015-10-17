@@ -1,6 +1,9 @@
 CHANGELOG
 =========
 
+* 2.0.3 (17.10.2015):
+ * Fixed issue 8: separated base page classes into translatable and non-translatable.
+
 * 2.0.1 (15.10.2015):
 
  * README.md: fixed example of AXIOMA Translatable validator annotation in custom page entity
