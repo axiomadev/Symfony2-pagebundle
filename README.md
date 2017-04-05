@@ -20,7 +20,8 @@ Contents
 Requirements
 -------------
 
-The bundle works correctly on Symfony 2.3/Symfony 2.7 and SonataAdminBundle 2.3. **You must have working SonataAdminBundle to use this bundle.**
+The bundle works correctly on Symfony3 and SonataAdminBundle 3.1.  
+**You must have working SonataAdminBundle to use this bundle.**
 
 Features
 -------------
@@ -50,7 +51,7 @@ Installation
 #### 1. Add these lines to the block "require":
 
 ```yaml
-"axioma/page-bundle": "^2.0"
+"axioma/page-bundle": "^3.1"
 ```
 
 #### 2. Add "repositories" block if not exists or add line to existing:
@@ -177,13 +178,13 @@ If you already use custom layout for Sonata, then add this parts in respective b
 #### 6. Install new assets
 
 ```bash
-php app/console assets:install web --symlink
+php bin/console assets:install web --symlink
 ```
 
 #### 7. Update your database schema
 
 ```bash
-php app/console doctrine:schema:update --force
+php bin/console doctrine:schema:update --force
 ```
 
 #### 8. Add optional configuration
