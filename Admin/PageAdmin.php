@@ -3,17 +3,19 @@
 namespace Axioma\PageBundle\Admin;
 
 use Doctrine\ORM\QueryBuilder;
-use Sonata\AdminBundle\Admin\Admin;
+use FOS\CKEditorBundle\Form\Type\CKEditorType;
+use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 
 /**
  * Class PageAdmin
  *
  * @package Axioma\PageBundle\Admin
  */
-class PageAdmin extends Admin
+class PageAdmin extends AbstractAdmin
 {
     /**
      * @var bool
@@ -97,11 +99,11 @@ class PageAdmin extends Admin
             )
                 ->add(
                     'content',
-                    'textarea',
+                    CKEditorType::class,
                     [
                         'required' => true,
-                        'attr'     => [
-                            'class' => 'tinymce'
+                        'config'   => [
+                            'toolbar' => 'basic',
                         ],
                         'label'    => 'admin.page.content'
                     ]
@@ -125,7 +127,7 @@ class PageAdmin extends Admin
         $formMapper
             ->add(
                 'keyword',
-                $isUpdate ? 'genemu_plain' : 'text',
+                TextType::class,
                 [
                     'required' => true,
                     'help'     => 'admin.page.keywordHelp',
@@ -136,7 +138,6 @@ class PageAdmin extends Admin
                 'slug',
                 null,
                 [
-                    'required' => false,
                     'help'     => 'admin.page.slugHelp',
                     'label'    => 'admin.page.slug'
                 ]
@@ -163,7 +164,7 @@ class PageAdmin extends Admin
             $formMapper
                 ->add(
                     'createdAt',
-                    'text',
+                    TextType::class,
                     [
                         'required' => false,
                         'disabled' => true,
@@ -173,7 +174,7 @@ class PageAdmin extends Admin
                 )
                 ->add(
                     'updatedAt',
-                    'text',
+                    TextType::class,
                     [
                         'required' => false,
                         'disabled' => true,
@@ -313,17 +314,16 @@ class PageAdmin extends Admin
         $i18nFields = [
             'title'   => [
                 'required'   => true,
-                'field_type' => 'text',
+                'field_type' => TextType::class,
                 'label'      => 'admin.page.title'
             ],
             'content' => [
                 'required'   => true,
-                'field_type' => 'textarea',
+                'field_type' => CKEditorType::class,
                 'label'      => 'admin.page.content',
-                'attr'       => [
-                    'class'      => 'tinymce',
-                    'data-theme' => 'advanced'
-                ]
+                'config'     => [
+                    'toolbar' => 'basic',
+                ],
             ]
         ];
 
