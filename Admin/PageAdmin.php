@@ -51,69 +51,32 @@ class PageAdmin extends AbstractAdmin
         $showSeoFields = $container->getParameter('axioma.page.admin.show_seo_fields');
         $useTabs = $container->getParameter('axioma.page.admin.use_tabs');
 
-        if ($this->i18nSupport) {
-
-            $transField = $container->getParameter('axioma.page.admin.translation_field_alias');
-            $transClass = $container->getParameter('axioma.page.class.entity');
-
-            if ($useTabs) {
-                $formMapper
-                    ->with('admin.page.tabGeneral', ['tab' => true])
-                    ->with('');
-            } else {
-                $formMapper->with('admin.page.tabGeneral', ['class' => 'col-md-8']);
-            }
-
-            $formMapper->add(
-                'translations',
-                $transField,
-                [
-                    'translatable_class' => $transClass,
-                    'fields'             => $this->getI18nFields($showSeoFields),
-                    'label'              => 'admin.page.translations'
-                ]
-            );
-
-            if ($useTabs) {
-                $formMapper->end();
-            }
-            $formMapper->end();
-
+        if ($useTabs) {
+            $formMapper
+                ->with('admin.page.tabGeneral', ['tab' => true])
+                ->with('');
         } else {
+            $formMapper->with('admin.page.tabGeneral', ['class' => 'col-md-8']);
+        }
 
-            if ($useTabs) {
-                $formMapper
-                    ->with('admin.page.tabGeneral', ['tab' => true])
-                    ->with('');
-            } else {
-                $formMapper->with('admin.page.tabGeneral', ['class' => 'col-md-8']);
-            }
+        $formMapper
+            ->add('title', null, [
+                'required' => true,
+                'label' => 'admin.page.title',
+            ])
+            ->add('content', CKEditorType::class, [
+                'required' => true,
+                'config' => [
+                    'toolbar' => 'basic',
+                ],
+                'label' => 'admin.page.content',
+            ])
+        ;
 
-            $formMapper->add(
-                'title',
-                null,
-                [
-                    'required' => true,
-                    'label'    => 'admin.page.title'
-                ]
-            )
-                ->add(
-                    'content',
-                    CKEditorType::class,
-                    [
-                        'required' => true,
-                        'config'   => [
-                            'toolbar' => 'basic',
-                        ],
-                        'label'    => 'admin.page.content'
-                    ]
-                );
-
-            if ($useTabs) {
-                $formMapper->end();
-            }
+        if ($useTabs) {
             $formMapper->end();
         }
+        $formMapper->end();
 
         if ($useTabs) {
             $formMapper
@@ -125,34 +88,21 @@ class PageAdmin extends AbstractAdmin
 
         $isUpdate = $this->getSubject()->getId();
         $formMapper
-            ->add(
-                'keyword',
-                TextType::class,
-                [
-                    'required' => true,
-                    'help'     => 'admin.page.keywordHelp',
-                    'label'    => 'admin.page.keyword'
-                ]
-            )
-            ->add(
-                'slug',
-                null,
-                [
-                    'help'     => 'admin.page.slugHelp',
-                    'label'    => 'admin.page.slug'
-                ]
-            )
-            ->add(
-                'active',
-                null,
-                [
-                    'required' => false,
-                    'label'    => 'admin.page.active'
-                ]
-            );
+            ->add('keyword', TextType::class, [
+                'required' => true,
+                'help' => 'admin.page.keywordHelp',
+                'label' => 'admin.page.keyword',
+            ])
+            ->add('slug', null, [
+                'help' => 'admin.page.slugHelp',
+                'label' => 'admin.page.slug',
+            ])
+            ->add('active', null, [
+                'required' => false,
+                'label' => 'admin.page.active',
+            ]);
 
         if ($isUpdate) {
-
             $formatter = new \IntlDateFormatter(
                 \Locale::getDefault(),
                 \IntlDateFormatter::MEDIUM,
@@ -162,26 +112,18 @@ class PageAdmin extends AbstractAdmin
             $formatter->setLenient(false);
 
             $formMapper
-                ->add(
-                    'createdAt',
-                    TextType::class,
-                    [
-                        'required' => false,
-                        'disabled' => true,
-                        'label'    => 'admin.page.createdAt',
-                        'data'     => $formatter->format($this->getSubject()->getCreatedAt())
-                    ]
-                )
-                ->add(
-                    'updatedAt',
-                    TextType::class,
-                    [
-                        'required' => false,
-                        'disabled' => true,
-                        'label'    => 'admin.page.updatedAt',
-                        'data'     => $formatter->format($this->getSubject()->getUpdatedAt())
-                    ]
-                );
+                ->add('createdAt', TextType::class, [
+                    'required' => false,
+                    'disabled' => true,
+                    'label' => 'admin.page.createdAt',
+                    'data' => $formatter->format($this->getSubject()->getCreatedAt()),
+                ])
+                ->add('updatedAt', TextType::class, [
+                    'required' => false,
+                    'disabled' => true,
+                    'label' => 'admin.page.updatedAt',
+                    'data' => $formatter->format($this->getSubject()->getUpdatedAt()),
+                ]);
         }
 
         if ($useTabs) {
@@ -189,54 +131,40 @@ class PageAdmin extends AbstractAdmin
         }
         $formMapper->end();
 
-        if ($showSeoFields && !$this->i18nSupport) {
-
+        if ($showSeoFields) {
             if ($useTabs) {
                 $formMapper
                     ->with('admin.page.tabSeo', ['tab' => true])
-                    ->with(
-                        '',
-                        [
-                            'description' => $this->trans('admin.page.seoHelp'),
-                            'required'    => false
-                        ]
-                    );
-            } else {
-                $formMapper->with(
-                    'admin.page.tabSeo',
-                    [
-                        'class'       => 'col-md-8',
+                    ->with('', [
                         'description' => $this->trans('admin.page.seoHelp'),
-                        'required'    => false
-                    ]
-                );
+                        'required' => false,
+                    ]);
+            } else {
+                $formMapper->with('admin.page.tabSeo', [
+                    'class' => 'col-md-8',
+                    'description' => $this->trans('admin.page.seoHelp'),
+                    'required' => false,
+                ]);
             }
 
-            $formMapper->add('seoTitle', null, ['label' => 'admin.page.seoTitle'])
-                ->add(
-                    'seoKeywords',
-                    null,
-                    [
-                        'help'  => 'admin.page.seoKeywordsHelp',
-                        'label' => 'admin.page.seoKeywords'
-                    ]
-                )
-                ->add(
-                    'seoDescription',
-                    null,
-                    [
-                        'required' => false,
-                        'label'    => 'admin.page.seoDescription'
-                    ]
-                );
+            $formMapper
+                ->add('seoTitle', null, [
+                    'label' => 'admin.page.seoTitle',
+                ])
+                ->add('seoKeywords', null, [
+                    'help' => 'admin.page.seoKeywordsHelp',
+                    'label' => 'admin.page.seoKeywords',
+                ])
+                ->add('seoDescription', null, [
+                    'required' => false,
+                    'label' => 'admin.page.seoDescription',
+                ]);
 
             if ($useTabs) {
                 $formMapper->end();
             }
-            $formMapper->end();
-
         }
-
+        $formMapper->end();
     }
 
     /**
@@ -308,6 +236,7 @@ class PageAdmin extends AbstractAdmin
      * @param bool $showSeoFields
      *
      * @return array
+     * @deprecated not used while sonata-project/translation-bundle is used
      */
     protected function getI18nFields($showSeoFields = true)
     {

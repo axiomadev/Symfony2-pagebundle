@@ -7,6 +7,9 @@ use Axioma\PageBundle\Entity\PageTranslation;
 use Axioma\PageBundle\Entity\PageTranslationInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping AS ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
+use Sonata\TranslationBundle\Model\Gedmo\TranslatableInterface;
+use Sonata\TranslationBundle\Traits\Gedmo\PersonalTranslatableTrait;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
@@ -20,8 +23,10 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  *
  * @UniqueEntity("keyword")
  */
-class BaseTranslatablePage extends BasePage implements PageInterface
+class BaseTranslatablePage extends BasePage implements PageInterface, TranslatableInterface
 {
+    use PersonalTranslatableTrait;
+
     /**
      * @var int
      *
@@ -50,7 +55,7 @@ class BaseTranslatablePage extends BasePage implements PageInterface
      *
      * @ORM\Column(type="string", unique=true, length=255, nullable=false)
      *
-     * @Gedmo\Mapping\Annotation\Slug(fields={"title"})
+     * @Gedmo\Slug(fields={"title"})
      */
     protected $slug;
 
@@ -70,7 +75,7 @@ class BaseTranslatablePage extends BasePage implements PageInterface
      * @Assert\Length(max=255)
      * @Axioma\PageBundle\Annotation\TranslatableField
      *
-     * @Gedmo\Mapping\Annotation\Translatable
+     * @Gedmo\Translatable
      */
     protected $title;
 
@@ -82,7 +87,7 @@ class BaseTranslatablePage extends BasePage implements PageInterface
      * @Assert\NotBlank()
      * @Axioma\PageBundle\Annotation\TranslatableField
      *
-     * @Gedmo\Mapping\Annotation\Translatable
+     * @Gedmo\Translatable
      */
     protected $content;
 
@@ -107,7 +112,7 @@ class BaseTranslatablePage extends BasePage implements PageInterface
      *
      * @Assert\Length(max=64)
      *
-     * @Gedmo\Mapping\Annotation\Translatable
+     * @Gedmo\Translatable
      */
     protected $seoTitle;
 
@@ -116,7 +121,7 @@ class BaseTranslatablePage extends BasePage implements PageInterface
      *
      * @ORM\Column(name="seo_keywords", type="text", nullable=true)
      *
-     * @Gedmo\Mapping\Annotation\Translatable
+     * @Gedmo\Translatable
      */
     protected $seoKeywords;
 
@@ -125,7 +130,7 @@ class BaseTranslatablePage extends BasePage implements PageInterface
      *
      * @ORM\Column(name="seo_description", type="text", nullable=true)
      *
-     * @Gedmo\Mapping\Annotation\Translatable
+     * @Gedmo\Translatable
      */
     protected $seoDescription;
 
