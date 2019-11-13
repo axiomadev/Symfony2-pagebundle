@@ -1,19 +1,19 @@
 services:
 
     axioma.twig.extension.page:
-        class: Axioma\PageBundle\Twig\PageExtension
+        class: 'Axioma\PageBundle\Twig\PageExtension'
         tags:
-          - { name: twig.extension, alias: axioma_pages }
+          - { name: 'twig.extension', alias: 'axioma_pages' }
         arguments: ["@doctrine.orm.entity_manager"]
 
     axioma.admin.pages:
         class: '%axioma.page.class.admin%'
         arguments: [ null, '%axioma.page.class.entity%', null ]
         tags:
-          - { name: sonata.admin, manager_type: orm, group: '%axioma.page.admin.group%', label: '%axioma.page.admin.label%' }
+          - { name: 'sonata.admin', manager_type: 'orm', group: '%axioma.page.admin.group%', label: '%axioma.page.admin.label%' }
 
     translatable_validator:
-        class: Axioma\PageBundle\Validator\Constraints\TranslatableValidator
+        class: 'Axioma\PageBundle\Validator\Constraints\TranslatableValidator'
         arguments: ["@doctrine.orm.entity_manager", "@translator"]
         tags:
-            - { name: validator.constraint_validator, alias: validator.page.translatable }
+            - { name: 'validator.constraint_validator', alias: 'validator.page.translatable' }
