@@ -15,6 +15,8 @@ use Symfony\Component\DependencyInjection\Loader;
  */
 class AxiomaPageExtension extends Extension
 {
+    public const ALIAS = 'axioma_page';
+
     /**
      * {@inheritDoc}
      */
@@ -29,8 +31,9 @@ class AxiomaPageExtension extends Extension
             [
                 'i18n'                     => 'axioma.page.i18n',
                 'class'                    => [
-                    'entity' => 'axioma.page.class.entity',
-                    'admin'  => 'axioma.page.class.admin',
+                    'entity'        => 'axioma.page.class.entity',
+                    'repository'    => 'axioma.page.class.repository',
+                    'admin'         => 'axioma.page.class.admin',
                 ],
                 'admin'                    => [
                     'use_tabs'                => 'axioma.page.admin.use_tabs',
@@ -42,7 +45,7 @@ class AxiomaPageExtension extends Extension
             ]
         );
 
-        $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
+        $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
         $loader->load('services.yml');
     }
 

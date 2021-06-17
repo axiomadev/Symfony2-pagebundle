@@ -1,5 +1,4 @@
 services:
-
     axioma.twig.extension.page:
         class: 'Axioma\PageBundle\Twig\PageExtension'
         tags:
@@ -9,8 +8,21 @@ services:
     axioma.admin.pages:
         class: '%axioma.page.class.admin%'
         arguments: [ null, '%axioma.page.class.entity%', null ]
+        calls:
+            - [ setContainer, [ '@service_container' ] ]
         tags:
           - { name: 'sonata.admin', manager_type: 'orm', group: '%axioma.page.admin.group%', label: '%axioma.page.admin.label%' }
+
+    axioma.page.loader:
+        class: Axioma\PageBundle\Core\PageLoader
+        arguments: ['@axioma.page.repository']
+
+    Axioma\PageBundle\Core\PageLoader:
+        alias: axioma.page.loader
+
+    axioma.page.repository:
+        class: '%axioma.page.class.repository%'
+        arguments: ['@doctrine']
 
     translatable_validator:
         class: 'Axioma\PageBundle\Validator\Constraints\TranslatableValidator'

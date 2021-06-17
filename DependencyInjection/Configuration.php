@@ -17,9 +17,10 @@ class Configuration implements ConfigurationInterface
      */
     public function getConfigTreeBuilder()
     {
-        $treeBuilder = new TreeBuilder();
+        $treeBuilder = new TreeBuilder(AxiomaPageExtension::ALIAS);
+        $rootNode = $treeBuilder->getRootNode();
 
-        $treeBuilder->root('axioma_page')
+        $rootNode
             ->children()
                 ->booleanNode('i18n')
                     ->defaultFalse()
@@ -29,6 +30,9 @@ class Configuration implements ConfigurationInterface
                     ->children()
                         ->scalarNode('entity')
                             ->defaultValue('Axioma\PageBundle\Entity\Page')
+                        ->end()
+                        ->scalarNode('repository')
+                            ->defaultValue('Axioma\PageBundle\Core\PageRepository')
                         ->end()
                         ->scalarNode('admin')
                             ->defaultValue('Axioma\PageBundle\Admin\PageAdmin')

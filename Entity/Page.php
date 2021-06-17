@@ -9,7 +9,7 @@ use Gedmo\Mapping\Annotation as Gedmo;
 
 /**
  * @ORM\Entity
- * @ORM\Table(name="pages")
+ * @ORM\Table(name="page")
  * @UniqueEntity(fields = "keyword")
  */
 class Page

@@ -2,48 +2,27 @@
 
 namespace Axioma\PageBundle\Twig;
 
-use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\EntityManagerInterface;
+use Twig\Extension\AbstractExtension;
+use Twig\TwigFunction;
 
-/**
- * Class PageBundleExtension
- *
- * @package Axioma\PageBundle\Twig
- */
-class PageExtension extends \Twig_Extension
+class PageExtension extends AbstractExtension
 {
-    /**
-     * @var EntityManager $em
-     */
-    protected $em;
+    protected EntityManagerInterface $em;
 
-    /**
-     * Construct
-     *
-     * @param EntityManager $em
-     */
-    public function __construct(EntityManager $em)
+    public function __construct(EntityManagerInterface $em)
     {
         $this->em = $em;
     }
 
-    /**
-     * @return array
-     */
     public function getFunctions()
     {
         return [
-            new \Twig_SimpleFunction('axioma_get_page', [$this, 'getPage'])
+            new TwigFunction('axioma_get_page', [$this, 'getPage']),
         ];
     }
 
-    /**
-     * @param string $keyword
-     * @param bool   $wholeObject
-     *
-     * @return mixed
-     * @throws \Exception
-     */
-    public function getPage($keyword, $wholeObject = false)
+    public function getPage(string $keyword, bool $wholeObject = false)
     {
         $repo = $this->em->getRepository('AxiomaPageBundle:Page');
         $page = $repo->findOneByKeyword($keyword);
@@ -54,15 +33,12 @@ class PageExtension extends \Twig_Extension
 
         if ($wholeObject) {
             return $page;
-        } else {
-            return $page->getContent();
         }
+
+        return $page->getContent();
     }
 
-    /**
-     * @return string
-     */
-    public function getName()
+    public function getName(): string
     {
         return 'axioma_pages';
     }
