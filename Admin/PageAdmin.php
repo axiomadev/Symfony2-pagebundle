@@ -58,6 +58,7 @@ class PageAdmin extends AbstractAdmin
                 [
                     'help' => 'Это поле представляет собой параметр URL: http://audar-info.ru/page/{slug}.
                      <br> Если оставить пустым - сгенерируется автоматически',
+                    'help_html' => true,
                 ]
             )
             ->add(
