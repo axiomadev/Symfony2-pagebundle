@@ -6,6 +6,8 @@ use Sonata\AdminBundle\Admin\Admin;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 
 class PageAdmin extends Admin
 {
@@ -34,14 +36,14 @@ class PageAdmin extends Admin
             ->with('General')
             ->add(
                 'keyword',
-                'text',
+                TextType::class,
                 array(
                     'required' => true,
                     'help' => 'Это системное поле для разработчика.'
                 )
             )
             ->add('title',
-                'text',
+                TextType::class,
                 array(
                     'required' => true
                 )
@@ -54,7 +56,7 @@ class PageAdmin extends Admin
                 )
             )
             ->add('content',
-                'textarea',
+                TextareaType::class,
                 array(
                     'required' => true,
                     'attr' => array('class' => 'tinymce')
