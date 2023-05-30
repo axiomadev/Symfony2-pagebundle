@@ -12,7 +12,6 @@
     ],
     "require": {
         "a2lix/translation-form-bundle": ">=2.0",
-        "knplabs/doctrine-behaviors": "^1.6",
         "sonata-project/admin-bundle": "^3.44",
         "sonata-project/doctrine-orm-admin-bundle": "^3.4",
         "stof/doctrine-extensions-bundle": "^1.2",
