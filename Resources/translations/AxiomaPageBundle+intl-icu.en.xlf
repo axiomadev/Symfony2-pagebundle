@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <trans-unit id="admin.page.actions">
+                <source>admin.page.actions</source>
+                <target>Actions</target>
+            </trans-unit>
+            <trans-unit id="admin.page.tab.general">
+                <source>admin.page.tab.general</source>
+                <target>General</target>
+            </trans-unit>
+            <trans-unit id="admin.page.keyword">
+                <source>admin.page.keyword</source>
+                <target>Keyword</target>
+            </trans-unit>
+            <trans-unit id="admin.page.keyword.help">
+                <source>admin.page.keyword.help</source>
+                <target>The unique page identifier. System field for the developer. Don't change if unsure.</target>
+            </trans-unit>
+            <trans-unit id="admin.page.title">
+                <source>admin.page.title</source>
+                <target>Title</target>
+            </trans-unit>
+            <trans-unit id="admin.page.slug">
+                <source>admin.page.slug</source>
+                <target>Slug</target>
+            </trans-unit>
+            <trans-unit id="admin.page.slug.help">
+                <source>admin.page.slug.help</source>
+                <target>
+                    <![CDATA[
+                        This field is a URL parameter: https://example.com/page/{slug}
+                        <br> If left blank it will be generated automatically.
+                    ]]>
+                </target>
+            </trans-unit>
+            <trans-unit id="admin.page.content">
+                <source>admin.page.content</source>
+                <target>Content</target>
+            </trans-unit>
+            <trans-unit id="admin.page.tab.seo">
+                <source>admin.page.tab.seo</source>
+                <target>SEO information</target>
+            </trans-unit>
+            <trans-unit id="admin.page.tab.seo.description">
+                <source>admin.page.tab.seo.description</source>
+                <target>
+                    <![CDATA[
+                        This section is for <a href="http://en.wikipedia.org/wiki/SEO">SEO</a> optimization.
+                    ]]>
+                </target>
+            </trans-unit>
+            <trans-unit id="admin.page.seo_keywords">
+                <source>admin.page.seo_keywords</source>
+                <target>SEO keywords</target>
+            </trans-unit>
+            <trans-unit id="admin.page.seo_keywords.help">
+                <source>admin.page.seo_keywords.help</source>
+                <target><![CDATA[Separated with a comma: <i>key1, key2, key3</i>]]></target>
+            </trans-unit>
+            <trans-unit id="admin.page.seo_description">
+                <source>admin.page.seo_description</source>
+                <target>SEO description</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

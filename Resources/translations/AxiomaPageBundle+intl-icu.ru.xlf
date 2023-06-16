@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <trans-unit id="admin.page.actions">
+                <source>admin.page.actions</source>
+                <target>Действия</target>
+            </trans-unit>
+            <trans-unit id="admin.page.tab.general">
+                <source>admin.page.tab.general</source>
+                <target>Общее</target>
+            </trans-unit>
+            <trans-unit id="admin.page.keyword">
+                <source>admin.page.keyword</source>
+                <target>Ключевое слово</target>
+            </trans-unit>
+            <trans-unit id="admin.page.keyword.help">
+                <source>admin.page.keyword.help</source>
+                <target>Уникальный идентификатор страницы. Системное поле для разработчика. Не изменяйте, если не уверены.</target>
+            </trans-unit>
+            <trans-unit id="admin.page.title">
+                <source>admin.page.title</source>
+                <target>Заголовок</target>
+            </trans-unit>
+            <trans-unit id="admin.page.slug">
+                <source>admin.page.slug</source>
+                <target>Slug</target>
+            </trans-unit>
+            <trans-unit id="admin.page.slug.help">
+                <source>admin.page.slug.help</source>
+                <target>
+                    <![CDATA[
+                        Это поле представляет собой параметр URL: https://example.com/page/{slug}
+                        <br> Если оставить пустым - сгенерируется автоматически
+                    ]]>
+                </target>
+            </trans-unit>
+            <trans-unit id="admin.page.content">
+                <source>admin.page.content</source>
+                <target>Текст</target>
+            </trans-unit>
+            <trans-unit id="admin.page.tab.seo">
+                <source>admin.page.tab.seo</source>
+                <target>SEO информация</target>
+            </trans-unit>
+            <trans-unit id="admin.page.tab.seo.description">
+                <source>admin.page.tab.seo.description</source>
+                <target>
+                    <![CDATA[
+                        Данный раздел для <a href="http://en.wikipedia.org/wiki/SEO">SEO</a> оптимизации.
+                    ]]>
+                </target>
+            </trans-unit>
+            <trans-unit id="admin.page.seo_keywords">
+                <source>admin.page.seo_keywords</source>
+                <target>SEO ключевые слова</target>
+            </trans-unit>
+            <trans-unit id="admin.page.seo_keywords.help">
+                <source>admin.page.seo_keywords.help</source>
+                <target><![CDATA[Перечисляются через запятую: <i>key1, key2, key3</i>]]></target>
+            </trans-unit>
+            <trans-unit id="admin.page.seo_description">
+                <source>admin.page.seo_description</source>
+                <target>SEO описание</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -200,6 +200,7 @@ axioma.page.admin.show_seo_fields: true
 axioma.page.admin.translation_field_alias: a2lix_translations_gedmo
 axioma.page.admin.group: 'Services'
 axioma.page.admin.label: 'Text Pages'
+axioma.page.admin.translation_domain: 'AxiomaPageBundle'
 ```
 
 ##### b. Via bundle configuration (config.yml). It is preferable and more cleaner way:
@@ -216,6 +217,7 @@ axioma_page:
         translation_field_alias: a2lix_translations_gedmo # Translation form type alias, which is used by FormMapper to map the translation fields. This property is ignored, if "i18n" is turned off.
         group: Контент # Sonata admin group title
         label: Текстовые страницы # Sonata admin label title
+        translation_domain: AxiomaPageBundle # Sonata admin translation domain
 ```
 
 Usage
@@ -524,25 +526,5 @@ axioma_page:
 
 ### List of translatable labels for overriding
 
-#### Domain "messages" (messages.en.yml)
-* 'Page List': 'List of text pages'
-* admin.page.tabGeneral: 'General'
-* admin.page.tabSeo: 'SEO information'
-* admin.page.tabOptions: 'Options'
-* admin.page.keyword: 'Keyword'
-* admin.page.translations: 'Translatable values'
-* admin.page.slug: 'URL slug'
-* admin.page.active: 'Active'
-* admin.page.title: 'Title'
-* admin.page.content: 'Content'
-* admin.page.seoHelp: '<a href="http://en.wikipedia.org/wiki/SEO">SEO</a> optimization.'
-* admin.page.seoTitle: 'SEO title'
-* admin.page.seoKeywords: 'SEO keywords'
-* admin.page.seoDescription: 'SEO description'
-* admin.page.keywordHelp: 'This is system field and used by developer.'
-* admin.page.slugHelp: 'This field stands for URL parameter: http://some-web-site.ru/page/{slug}.<br>The value of this field will be generated automatically, if you leave it empty.'
-* admin.page.seoKeywordsHelp: 'Separated with a comma: <i>key1, key2, key3</i>'
-* admin.page.actions: 'Actions'
+#### Domain "AxiomaPageBundle" [AxiomaPageBundle+intl-icu.en.xlf](src/Axioma/PageBundle/Resources/translations/intl-icu.en.xlf)
 
-#### Domain "validators" (validators.en.yml)
-* admin.page.keywordError: 'Keyword should contain only lowercase alphanumeric characters, "_" or "-"'

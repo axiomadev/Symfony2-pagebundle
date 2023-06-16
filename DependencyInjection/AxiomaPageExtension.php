@@ -41,6 +41,7 @@ class AxiomaPageExtension extends Extension
                     'show_seo_fields'         => 'axioma.page.admin.show_seo_fields',
                     'group'                   => 'axioma.page.admin.group',
                     'label'                   => 'axioma.page.admin.label',
+                    'translation_domain'      => 'axioma.page.admin.translation_domain',
                 ],
             ]
         );

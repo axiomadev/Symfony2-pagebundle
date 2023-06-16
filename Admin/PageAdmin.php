@@ -36,19 +36,23 @@ class PageAdmin extends AbstractAdmin
         $showSeoFields = $this->container->getParameter('axioma.page.admin.show_seo_fields');
 
         $formMapper
-            ->with('General')
+            ->with('general', [
+                'label' => 'admin.page.tab.general'
+            ])
             ->add(
                 'keyword',
                 TextType::class,
                 [
+                    'label' => 'admin.page.keyword',
                     'required' => true,
-                    'help' => 'Это системное поле для разработчика.',
+                    'help' => 'admin.page.keyword.help',
                 ]
             )
             ->add(
                 'title',
                 TextType::class,
                 [
+                    'label' => 'admin.page.title',
                     'required' => true,
                 ]
             )
@@ -56,8 +60,8 @@ class PageAdmin extends AbstractAdmin
                 'slug',
                 null,
                 [
-                    'help' => 'Это поле представляет собой параметр URL: http://audar-info.ru/page/{slug}.
-                     <br> Если оставить пустым - сгенерируется автоматически',
+                    'label' => 'admin.page.slug',
+                    'help' => 'admin.page.slug.help',
                     'help_html' => true,
                 ]
             )
@@ -65,6 +69,7 @@ class PageAdmin extends AbstractAdmin
                 'content',
                 CKEditorType::class,
                 [
+                    'label' => 'admin.page.content',
                     'required' => true,
                 ]
             )
@@ -73,9 +78,10 @@ class PageAdmin extends AbstractAdmin
         if ($showSeoFields) {
             $formMapper
                 ->with(
-                    'SEO информация',
+                    'seo',
                     [
-                        'description' => 'Данный раздел для <a href="http://en.wikipedia.org/wiki/SEO">SEO</a> оптимизации.',
+                        'label' => 'admin.page.tab.seo',
+                        'description' => 'admin.page.tab.seo.description',
                         'required' => false,
                     ]
                 )
@@ -83,14 +89,16 @@ class PageAdmin extends AbstractAdmin
                     'seo_keywords',
                     null,
                     [
-                        'help' => 'Перечисляются через запятую: <i>key1, key2, key3</i>',
+                        'label' => 'admin.page.seo_keywords',
+                        'help' => 'admin.page.seo_keywords.help',
+                        'help_html' => true,
                     ]
                 )
                 ->add(
                     'seo_description',
                     null,
                     [
-                        'label' => 'Описание',
+                        'label' => 'admin.page.seo_description',
                         'required' => false,
                     ]
                 )
@@ -101,13 +109,14 @@ class PageAdmin extends AbstractAdmin
     protected function configureListFields(ListMapper $list): void
     {
         $list
-            ->add('keyword', null, array('label' => 'Ключевое слово'))
-            ->add('title', null, array('label' => 'Название'))
-            ->add('slug', null, array('label' => 'Алиас'))
+            ->add('keyword', null, array('label' => 'admin.page.keyword'))
+            ->add('title', null, array('label' => 'admin.page.title'))
+            ->add('slug', null, array('label' => 'admin.page.slug'))
             ->add(
                 '_action',
                 'actions',
                 [
+                    'label' => 'admin.page.actions',
                     'actions' => [
                         'edit' => [],
                         'delete' => [],
@@ -119,7 +128,11 @@ class PageAdmin extends AbstractAdmin
     protected function configureDatagridFilters(DatagridMapper $filter): void
     {
         $filter
-            ->add('slug')
-            ->add('title');
+            ->add('slug', null, [
+                'label' => 'admin.page.slug',
+            ])
+            ->add('title', null, [
+                'label' => 'admin.page.title',
+            ]);
     }
 }
