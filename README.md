@@ -20,7 +20,7 @@ Contents
 Requirements
 -------------
 
-The bundle works correctly on Symfony 2.3/Symfony 2.7 and SonataAdminBundle 2.3. **You must have working SonataAdminBundle to use this bundle.**
+The bundle works correctly on Symfony 5.1+ and SonataAdminBundle 4. **You must have working SonataAdminBundle to use this bundle.**
 
 Features
 -------------
@@ -28,7 +28,7 @@ Features
 
 Complete configuration options
 -------------
-[Click here to go the WIKI page](http://lab.axioma.lv/symfony2/pagebundle/wikis/complete-configuration-options)
+[Click here to go the WIKI page](https://lab.axioma.lv/symfony2/pagebundle/wikis/complete-configuration-options)
 
 Preview
 -------------
@@ -39,7 +39,7 @@ Installation
 1. Add bundle to your composer.json
 2. And add axioma repository for all our bundles
 3. Install the AxiomaPageBundle via composer
-4. Enable the bundles in AppKernel.php
+4. Enable the bundles
 5. Add required configuration
 6. Install new assets
 7. Update your database schema
@@ -50,7 +50,7 @@ Installation
 #### 1. Add these lines to the block "require":
 
 ```yaml
-"axioma/page-bundle": "^2.0"
+"axioma/page-bundle": "^5.0"
 ```
 
 #### 2. Add "repositories" block if not exists or add line to existing:
@@ -59,7 +59,7 @@ Installation
 "repositories": [
     {
         "type": "composer",
-        "url": "http://packages.axioma.lv"
+        "url": "https://packages.axioma.lv"
     }
 ]
 ```
@@ -70,40 +70,39 @@ Installation
 composer update axioma/page-bundle
 ```
 
-#### 4. Enable the bundles in AppKernel.php
+#### 4. Enable the bundles
 
 PageBundle relies on other bundles to implement some features. These bundles needed for AxiomaPageBundle to work:
 * StofDoctrineExtensionsBundle
-* GenemuFormBundle
-* StfalconTinymceBundle
+* FOSCKEditorBundle
 * A2lixTranslationFormBundle
 * SonataAdminbundle and prerequisites
 
 These bundles are automatically downloaded by composer as a dependency of AxiomaPageBundle.
-However, you have to enable them in your AppKernel.php, and configure them manually. Don’t forget to enable AxiomaPageBundle too.
-If a dependency is already enabled somewhere in your AppKernel.php, you don’t need to enable it again.
+However, you have to enable them in your project, and configure them manually. Don’t forget to enable AxiomaPageBundle too.
+Dependencies may be enabled automatically. If a dependency is already enabled, you don’t need to enable it again.
 
 ```php
-new Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle(),
-new Stfalcon\Bundle\TinymceBundle\StfalconTinymceBundle(),
-new Genemu\Bundle\FormBundle\GenemuFormBundle(),
-new A2lix\TranslationFormBundle\A2lixTranslationFormBundle(), # if you use i18n
-new Axioma\PageBundle\AxiomaPageBundle(),
+# config/bundles.php
+
+    Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle::class => ['all' => true],
+    FOS\CKEditorBundle\FOSCKEditorBundle::class => ['all' => true],
+    A2lix\TranslationFormBundle\A2lixTranslationFormBundle::class => ['all' => true], # if you use i18n
+    Axioma\PageBundle\AxiomaPageBundle::class => ['all' => true],
 ```
 
-#### 5. Add required configuration in config.yml
+#### 5. Add required configuration
 ##### a. StofDoctrineExtensionsBundle configuration
 You need to enable gedmo sluggable behaviour.
 If you use i18n support, you need to enable gedmo translatable behaviour and add a2lix configuration.
 
-```yml
+```yaml
+# config/packages/stof_doctrine_extensions.yaml
+
 stof_doctrine_extensions:
-.........
     orm:
         default:
-.........
             sluggable:    true
-.........
             translatable: true # for i18n support only
 ```
 
@@ -116,62 +115,28 @@ a2lix_translation_form:
 It is minimal required configuration for a2lix translation bundle.
 For full configuration options see [bundle's documentation](http://a2lix.fr/bundles/translation-form/1.4.html#bundle-configuration).
 
-##### c. StfalconTinymceBundle configuration. For full configuration options see [bundle's documentation](https://github.com/stfalcon/TinymceBundle).
-Add this block to config.yml:
+##### c. FOSCKEditorBundle configuration. For full configuration options see [bundle's documentation](https://symfony.com/bundles/FOSCKEditorBundle/2.x/usage/ckeditor.html)
 
-```yml
-stfalcon_tinymce:
-   include_jquery: false
-   tinymce_jquery: true
-   selector: ".tinymce"
-   base_url: "/" # this parameter may be included if you need to override the assets_base_urls for your template engine (to override a CDN base url)
-   # Get current language from the parameters.ini
-   language: %locale%
-   # Custom buttons
-   tinymce_buttons:
-   theme:
-       # Advanced theme with almost all enabled plugins
-       simple:
-            width: 668
-            height: 330
-            plugins:
-                - "advlist autolink lists link image charmap print preview hr anchor pagebreak textcolor"
-                - "searchreplace wordcount visualblocks visualchars code fullscreen"
-                - "insertdatetime media nonbreaking save table contextmenu directionality emoticons template paste"
-            toolbar1: "insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image print preview media | forecolor backcolor | example textcolor"
-            image_advtab: true
-       # BBCode tag compatible theme (see http://www.bbcode.org/reference.php)
-       bbcode:
-            plugins: ["bbcode, code, link"]
-            menubar: false
-            toolbar1: "bold,italic,underline,undo,redo,link,unlink,removeformat,cleanup,code"
+```yaml
+# config/packages/fos_ckeditor.yaml
+
+twig:
+    form_themes:
+        - "@FOSCKEditor/Form/ckeditor_widget.html.twig"
 ```
 
-##### d. Sonata's layout customization for Genemu/Stfalcon bundles
-Find *sonata_admin* block in config.yml and add 2 lines with new template path:
+You have to get CKEditor 4. See [bundle documentation](https://symfony.com/bundles/FOSCKEditorBundle/2.x/installation.html#download-ckeditor) for options.  
+Note: the version 4.22.1 is the last available package with the open source license.  
+Example of download with bundle's command in `composer.json`:
 
-```yml
-sonata_admin:
-    templates:
-        layout: AxiomaPageBundle::sonata_layout.html.twig
-```
-
-If you already use custom layout for Sonata, then add this parts in respective blocks:
-
-```twig
-{% block stylesheets %}
-    {{ parent() }}
-    {% if form is defined %}
-        {{ form_stylesheet(form) }}
-    {% endif %}
-{% endblock %}
-{% block javascripts %}
-    {{ parent() }}
-    {{ tinymce_init() }}
-    {% if form is defined %}
-        {{ form_javascript(form) }}
-    {% endif %}
-{% endblock %}
+```json
+{
+    "scripts": {
+        "auto-scripts": {
+            "ckeditor:install --tag=4.22.1": "symfony-cmd"
+        }
+    }
+}
 ```
 
 #### 6. Install new assets
@@ -218,6 +183,28 @@ axioma_page:
         group: Контент # Sonata admin group title
         label: Текстовые страницы # Sonata admin label title
         translation_domain: AxiomaPageBundle # Sonata admin translation domain
+```
+
+##### Use Detail plugin
+
+The Detail plugin adds support for details and summary HTML elements.
+
+```yaml
+# config/packages/fos_ckeditor.yaml
+
+# example usage in basic config
+fos_ck_editor:
+    configs:
+        basic:
+            toolbar: standard
+            extraPlugins: "detail"
+    toolbars:
+        items:
+            standard.insert: [ "Image", "Table", "HorizontalRule", "Detail", "SpecialChar" ]
+    plugins:
+        detail:
+            path: "/bundles/axiomapage/ckeditor/plugins/detail/"
+            filename: "plugin.js"
 ```
 
 Usage
