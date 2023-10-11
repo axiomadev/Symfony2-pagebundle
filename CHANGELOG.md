@@ -1,6 +1,16 @@
 CHANGELOG
 =========
 
+* 5.2.1
+  * Added Detail plugin for CKEditor 4
+  * README.md: Declared usage of CKEditor 4
+
+* 5.2.0
+  * Improved translation
+
+* 5.1.0
+  * Supports Symfony 5.1+, Sonata Admin 4
+
 * 2.0.3 (17.10.2015):
  * Fixed issue 8: separated base page classes into translatable and non-translatable.
 
