@@ -16,7 +16,7 @@ class PageAdmin extends AbstractAdmin
     protected $baseRoutePattern = 'page';
     private ContainerInterface $container;
 
-    public function setContainer(ContainerInterface $container)
+    public function setContainer(ContainerInterface $container): void
     {
         $this->container = $container;
     }
@@ -26,7 +26,7 @@ class PageAdmin extends AbstractAdmin
         return [];
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'bundles/page/icons/generic.png';
     }
@@ -109,9 +109,9 @@ class PageAdmin extends AbstractAdmin
     protected function configureListFields(ListMapper $list): void
     {
         $list
-            ->add('keyword', null, array('label' => 'admin.page.keyword'))
-            ->add('title', null, array('label' => 'admin.page.title'))
-            ->add('slug', null, array('label' => 'admin.page.slug'))
+            ->add('keyword', null, ['label' => 'admin.page.keyword'])
+            ->add('title', null, ['label' => 'admin.page.title'])
+            ->add('slug', null, ['label' => 'admin.page.slug'])
             ->add(
                 '_action',
                 'actions',

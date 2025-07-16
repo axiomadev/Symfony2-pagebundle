@@ -3,36 +3,28 @@
 namespace Axioma\PageBundle\Validator\Constraints;
 
 use Doctrine\ORM\EntityManager;
-use Symfony\Component\Translation\TranslatorInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Doctrine\Common\Annotations\AnnotationReader;
 use ReflectionProperty;
 use Axioma\PageBundle\Annotation\TranslatableField;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class TranslatableValidator extends ConstraintValidator
 {
-    /**
-     * @var EntityManager
-     */
-    private $em;
-
-    /**
-     * @var TranslatorInterface
-     */
-    private $translator;
+    private EntityManager $em;
+    private TranslatorInterface $translator;
 
     /**
      * Error Count
-     *
-     * @var int
      */
-    protected $error = 0;
+    protected int $error = 0;
 
     /**
      * @var array Error Fileds, locales
      */
-    protected $errorField = [];
+    protected array $errorField = [];
 
     /**
      * @param EntityManager       $em
@@ -47,8 +39,12 @@ class TranslatableValidator extends ConstraintValidator
     /**
      * {@inheritDoc}
      */
-    public function validate($entity, Constraint $constraint)
+    public function validate($entity, Constraint $constraint): void
     {
+        if (!$constraint instanceof Translatable) {
+            throw new UnexpectedTypeException($constraint, Translatable::class);
+        }
+
         //Define Annotation Reader
         $reader = new AnnotationReader();
         $properties = $this->em->getClassMetadata(get_class($entity))->getFieldNames();
@@ -60,13 +56,11 @@ class TranslatableValidator extends ConstraintValidator
 
             //Read Fetch Annotations, get TranslatableField if exists
             foreach ($reader->getPropertyAnnotations(new ReflectionProperty(get_class($entity), $property)) as $annotation) {
-                if ($annotation instanceof TranslatableField) {
-                    if ($annotation->value) {
-                        foreach ($entity->getTranslations() as $translations) {
-                            if ($translations->getField() === $property && !$translations->getContent()) {
-                                $this->error++;
-                                $this->errorField[] = ['locale' => $translations->getLocale(), 'field' => $property];
-                            }
+                if ($annotation instanceof TranslatableField && $annotation->value) {
+                    foreach ($entity->getTranslations() as $translations) {
+                        if ($translations->getField() === $property && !$translations->getContent()) {
+                            $this->error++;
+                            $this->errorField[] = ['locale' => $translations->getLocale(), 'field' => $property];
                         }
                     }
                 }
@@ -79,17 +73,15 @@ class TranslatableValidator extends ConstraintValidator
                 $toTrans = 'admin.' . lcfirst($className) . '.' . $value['field'];
                 $transFieldName = $this->translator->trans($toTrans);
 
-                $this->context->addViolationAt(
-                    $value['field'],
-                    $constraint->notNullMessage,
-                    [
+                $this->context->buildViolation($constraint->notNullMessage)
+                    ->atPath($value['field'])
+                    ->setParameters([
                         '%transFieldName%' => $transFieldName,
                         '%locale%'         => $value['locale'],
-                    ]
-                );
+                    ])
+                    ->addViolation();
             }
         }
 
     }
 }
-
