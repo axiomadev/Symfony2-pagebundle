@@ -5,9 +5,7 @@ namespace Axioma\PageBundle\Validator\Constraints;
 use Doctrine\ORM\EntityManager;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
-use Doctrine\Common\Annotations\AnnotationReader;
-use ReflectionProperty;
-use Axioma\PageBundle\Annotation\TranslatableField;
+use Axioma\PageBundle\Attribute\TranslatableField;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -26,37 +24,32 @@ class TranslatableValidator extends ConstraintValidator
      */
     protected array $errorField = [];
 
-    /**
-     * @param EntityManager       $em
-     * @param TranslatorInterface $translator
-     */
     public function __construct(EntityManager $em, TranslatorInterface $translator)
     {
         $this->em = $em;
         $this->translator = $translator;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public function validate($entity, Constraint $constraint): void
     {
         if (!$constraint instanceof Translatable) {
             throw new UnexpectedTypeException($constraint, Translatable::class);
         }
 
-        //Define Annotation Reader
-        $reader = new AnnotationReader();
-        $properties = $this->em->getClassMetadata(get_class($entity))->getFieldNames();
+        $reflectionClass = new \ReflectionClass($entity::class);
+        $properties = $this->em->getClassMetadata($entity::class)->getFieldNames();
 
-        $className = explode('\\', get_class($entity));
+        $className = explode('\\', $entity::class);
         $className = end($className);
 
         foreach ($properties as $property) {
+            $reflectionProperty = $reflectionClass->getProperty($property);
+            $attributes = $reflectionProperty->getAttributes(TranslatableField::class);
 
-            //Read Fetch Annotations, get TranslatableField if exists
-            foreach ($reader->getPropertyAnnotations(new ReflectionProperty(get_class($entity), $property)) as $annotation) {
-                if ($annotation instanceof TranslatableField && $annotation->value) {
+            foreach ($attributes as $attribute) {
+                $translatableField = $attribute->newInstance();
+
+                if ($translatableField->value) {
                     foreach ($entity->getTranslations() as $translations) {
                         if ($translations->getField() === $property && !$translations->getContent()) {
                             $this->error++;
@@ -82,6 +75,5 @@ class TranslatableValidator extends ConstraintValidator
                     ->addViolation();
             }
         }
-
     }
 }

@@ -18,7 +18,7 @@ class PageExtension extends AbstractExtension
     public function getFunctions()
     {
         return [
-            new TwigFunction('axioma_get_page', [$this, 'getPage']),
+            new TwigFunction('axioma_get_page', $this->getPage(...)),
         ];
     }
 

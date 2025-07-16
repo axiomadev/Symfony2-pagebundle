@@ -2,57 +2,42 @@
 
 namespace Axioma\PageBundle\Entity;
 
-use Doctrine\ORM\Mapping AS ORM;
-use Symfony\Component\Validator\Constraints as Assert;
-use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
-/**
- * @ORM\Entity
- * @ORM\Table(name="page")
- * @UniqueEntity(fields = "keyword")
- */
+#[ORM\Entity]
+#[ORM\Table(name: 'page')]
+#[UniqueEntity(fields: 'keyword')]
 class Page
 {
-    /**
-     * @ORM\Id
-     * @ORM\Column(type="integer")
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: Types::INTEGER)]
     private int $id;
 
-    /**
-     * @ORM\Column(type="string", unique=true, length=255, nullable=true)
-     * @Gedmo\Slug(fields={"title"})
-     */
+    #[ORM\Column(type: Types::STRING, length: 255, unique: true, nullable: true)]
+    #[Gedmo\Slug(fields: ['title'])]
     private ?string $slug = null;
 
-    /**
-     * @ORM\Column(type="string", length=255, nullable=true)
-     * @Assert\NotBlank()
-     */
+    #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
+    #[Assert\NotBlank]
     private ?string $title = null;
 
-    /**
-     * @ORM\Column(type="text", nullable=true)
-     * @Assert\NotBlank()
-     */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Assert\NotBlank]
     private ?string $content = null;
 
-    /**
-     * @ORM\Column(type="text", nullable=true)
-     */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $seo_keywords = null;
 
-    /**
-     * @ORM\Column(type="text", nullable=true)
-     */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $seo_description = null;
 
-    /**
-     * @ORM\Column(type="string", unique=true, length=255, nullable=true)
-     * @Assert\NotBlank()
-     */
+    #[ORM\Column(type: Types::STRING, length: 255, unique: true, nullable: true)]
+    #[Assert\NotBlank]
     private ?string $keyword = null;
 
     public function getId(): int
