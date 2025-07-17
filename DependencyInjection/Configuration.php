@@ -2,6 +2,9 @@
 
 namespace Axioma\PageBundle\DependencyInjection;
 
+use Axioma\PageBundle\Admin\PageAdmin;
+use Axioma\PageBundle\Core\PageRepository;
+use Axioma\PageBundle\Entity\Page;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 
@@ -29,13 +32,13 @@ class Configuration implements ConfigurationInterface
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->scalarNode('entity')
-                            ->defaultValue('Axioma\PageBundle\Entity\Page')
+                            ->defaultValue(Page::class)
                         ->end()
                         ->scalarNode('repository')
-                            ->defaultValue('Axioma\PageBundle\Core\PageRepository')
+                            ->defaultValue(PageRepository::class)
                         ->end()
                         ->scalarNode('admin')
-                            ->defaultValue('Axioma\PageBundle\Admin\PageAdmin')
+                            ->defaultValue(PageAdmin::class)
                         ->end()
                     ->end()
                 ->end()

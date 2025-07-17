@@ -11,10 +11,10 @@
         }
     ],
     "require": {
-        "a2lix/translation-form-bundle": ">=2.0",
-        "knplabs/doctrine-behaviors": "^1.6",
-        "sonata-project/admin-bundle": "^4@dev",
-        "sonata-project/doctrine-orm-admin-bundle": "^4@dev",
+        "php": "^7.4 || ^8",
+        "a2lix/translation-form-bundle": "^2 || ^3",
+        "sonata-project/admin-bundle": "^4.10",
+        "sonata-project/doctrine-orm-admin-bundle": "^4.2",
         "stof/doctrine-extensions-bundle": "^1.2",
         "friendsofsymfony/ckeditor-bundle": "^2.3.0"
     },
