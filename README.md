@@ -125,8 +125,8 @@ twig:
         - "@FOSCKEditor/Form/ckeditor_widget.html.twig"
 ```
 
-You have to get CKEditor 4. See [bundle documentation](https://symfony.com/bundles/FOSCKEditorBundle/2.x/installation.html#download-ckeditor) for options.  
-Note: the version 4.22.1 is the last available package with the open source license.  
+You have to get CKEditor 4. See [bundle documentation](https://symfony.com/bundles/FOSCKEditorBundle/2.x/installation.html#download-ckeditor) for options.
+Note: the version 4.22.1 is the last available package with the open source license.
 Example of download with bundle's command in `composer.json`:
 
 ```json
@@ -313,36 +313,24 @@ namespace YourNS\YourBundle\Entity;
 
 use Axioma\PageBundle\Entity\MappedSuperclass\BaseSimplePage;
 use Axioma\PageBundle\Entity\PageInterface;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping AS ORM;
 
-/**
- * Page entity
- *
- * @ORM\Entity
- * @ORM\Table(name="pages")
- */
+#[ORM\Entity]
+#[ORM\Table(name: 'page')]
 class Page extends BaseSimplePage implements PageInterface
 {
-    /**
-     * @var string
-     *
-     * @ORM\Column(type="string", length=255, nullable=true)
-     */
-    protected $newField;
+    #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
+    protected ?string $newField = null;
 
-    public function getNewField()
+    public function getNewField(): ?string
     {
         return $this->newField;
     }
 
-    /**
-     * @param $e
-     *
-     * @return $this
-     */
-    public function setNewField($e)
+    public function setNewField(?string $newField): static
     {
-        $this->newField = $e;
+        $this->newField = $newField;
 
         return $this;
     }
@@ -360,50 +348,41 @@ namespace YourNS\YourBundle\Entity;
 
 use Axioma\PageBundle\Entity\MappedSuperclass\BaseTranslatablePage;
 use Axioma\PageBundle\Entity\PageInterface;
-use Doctrine\ORM\Mapping AS ORM;
+use Axioma\PageBundle\Validator\Constraints\Translatable;
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping AS ORM;
+use Gedmo\Mapping\Annotation\TranslationEntity;
+use YourNS\YourBundle\Entity\PageTranslation;
 
-/**
- * Page entity
- *
- * @ORM\Entity
- * @ORM\Table(name="pages")
- * @Axioma\PageBundle\Validator\Constraints\Translatable
- * @Gedmo\Mapping\Annotation\TranslationEntity(class="YourNS\YourBundle\Entity\PageTranslation")
- */
+#[ORM\Entity]
+#[ORM\Table(name: 'page')]
+#[Translatable]
+#[TranslationEntity(class: PageTranslation::class)]
 class Page extends BaseTranslatablePage implements PageInterface
 {
     /**
-     * @var PageTranslation[]|ArrayCollection
-     *
-     * @ORM\OneToMany(
-     *      targetEntity="YourNS\YourBundle\Entity\PageTranslation",
-     *      mappedBy="object",
-     *      cascade={"persist", "remove"}
-     * )
+     * @var PageTranslation[]|Collection
      */
-    protected $translations;
+    #[ORM\OneToMany(
+        targetEntity: YourNS\YourBundle\Entity\PageTranslation::class,
+        mappedBy: "object",
+        cascade: ["persist", "remove"],
+    )]
+    protected Collection $translations;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(type="string", length=255, nullable=true)
-     */
-    protected $newField;
+    #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
+    protected ?string $newField = null;
 
-    public function getNewField()
+    public function getNewField(): ?string
     {
         return $this->newField;
     }
 
-    /**
-     * @param $e
-     *
-     * @return $this
-     */
-    public function setNewField($e)
+    public function setNewField(?string $newField): static
     {
-        $this->newField = $e;
+        $this->newField = $newField;
 
         return $this;
     }
@@ -420,22 +399,16 @@ namespace YourNS\YourBundle\Entity;
 use Axioma\PageBundle\Entity\PageTranslationInterface;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Translatable\Entity\MappedSuperclass\AbstractPersonalTranslation;
+use YourNS\YourBundle\Entity\Page;
 
-/**
- * @ORM\Entity
- * @ORM\Table(name="pages_translation",
- *      uniqueConstraints={@ORM\UniqueConstraint(name="translation_unique_idx", columns={
- *          "locale", "object_id", "field"
- *      })}
- * )
- */
+#[ORM\Entity]
+#[ORM\Table(name: 'page_translation')]
+#[ORM\UniqueConstraint(name: 'translation_unique_idx', columns: ['locale', 'object_id', 'field'])]
 class PageTranslation extends AbstractPersonalTranslation implements PageTranslationInterface
 {
-    /**
-     * @ORM\ManyToOne(targetEntity="YourNS\YourBundle\Entity\Page", inversedBy="translations")
-     * @ORM\JoinColumn(name="object_id", referencedColumnName="id", onDelete="CASCADE", nullable=false)
-     */
-    protected $object;
+    #[ORM\JoinColumn(name: 'object_id', referencedColumnName: 'id', onDelete: 'CASCADE', nullable: false)]
+    #[ORM\ManyToOne(targetEntity: Page::class, inversedBy: 'translations')]
+    protected Page $object;
 }
 ```
 
