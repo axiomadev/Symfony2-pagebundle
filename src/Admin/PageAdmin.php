@@ -37,7 +37,7 @@ class PageAdmin extends AbstractAdmin
 
         $formMapper
             ->with('general', [
-                'label' => 'admin.page.tab.general'
+                'label' => 'admin.page.tab.general',
             ])
             ->add(
                 'keyword',

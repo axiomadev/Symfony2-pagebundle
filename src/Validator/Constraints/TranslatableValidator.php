@@ -53,7 +53,6 @@ class TranslatableValidator extends ConstraintValidator
         $className = end($className);
 
         foreach ($properties as $property) {
-
             //Read Fetch Annotations, get TranslatableField if exists
             foreach ($reader->getPropertyAnnotations(new ReflectionProperty(get_class($entity), $property)) as $annotation) {
                 if ($annotation instanceof TranslatableField && $annotation->value) {
@@ -70,7 +69,7 @@ class TranslatableValidator extends ConstraintValidator
         // If got errors add message
         if ($this->error > 0) {
             foreach (($this->errorField) as $value) {
-                $toTrans = 'admin.' . lcfirst($className) . '.' . $value['field'];
+                $toTrans = 'admin.'.lcfirst($className).'.'.$value['field'];
                 $transFieldName = $this->translator->trans($toTrans);
 
                 $this->context->buildViolation($constraint->notNullMessage)
@@ -82,6 +81,5 @@ class TranslatableValidator extends ConstraintValidator
                     ->addViolation();
             }
         }
-
     }
 }

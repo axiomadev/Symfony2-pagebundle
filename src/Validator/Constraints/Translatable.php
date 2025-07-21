@@ -5,10 +5,7 @@ namespace Axioma\PageBundle\Validator\Constraints;
 use Symfony\Component\Validator\Constraint;
 
 /**
- * Class Translatable
- *
  * @Annotation
- * @package Axioma\PageBundle\Validator\Constraints
  */
 class Translatable extends Constraint
 {

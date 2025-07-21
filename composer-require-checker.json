@@ -1,0 +1,19 @@
+{
+    "symbol-whitelist" : [
+        "array",
+        "iterable",
+        "bool",
+        "false",
+        "true",
+        "int",
+        "float",
+        "string",
+        "void",
+        "self",
+        "parent",
+        "null",
+        "callable",
+        "object",
+        "static"
+    ]
+}
