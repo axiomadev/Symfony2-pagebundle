@@ -22,24 +22,14 @@
         "axioma/admin-bundle": "to install and configure SonataAdminBundle with ease"
     },
     "autoload": {
-        "psr-4": { "Axioma\\PageBundle\\": "" }
+        "psr-4": {
+            "Axioma\\PageBundle\\": "src/"
+        }
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "2.0.x-dev"
+            "dev-master": "2.0.x-dev",
+            "dev-5.x": "5.3.x-dev"
         }
-    },
-    "scripts": {
-        "auto-scripts": {
-            "cache:clear": "symfony-cmd",
-            "ckeditor:install --clear=drop": "symfony-cmd",
-            "assets:install --symlink --relative %PUBLIC_DIR%": "symfony-cmd"
-        },
-        "post-install-cmd": [
-            "@auto-scripts"
-        ],
-        "post-update-cmd": [
-            "@auto-scripts"
-        ]
     }
 }
