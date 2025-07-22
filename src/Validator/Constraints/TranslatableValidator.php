@@ -2,10 +2,10 @@
 
 namespace Axioma\PageBundle\Validator\Constraints;
 
+use Axioma\PageBundle\Attribute\TranslatableField;
 use Doctrine\ORM\EntityManager;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
-use Axioma\PageBundle\Attribute\TranslatableField;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -63,7 +63,7 @@ class TranslatableValidator extends ConstraintValidator
         // If got errors add message
         if ($this->error > 0) {
             foreach (($this->errorField) as $value) {
-                $toTrans = 'admin.' . lcfirst($className) . '.' . $value['field'];
+                $toTrans = 'admin.'.lcfirst($className).'.'.$value['field'];
                 $transFieldName = $this->translator->trans($toTrans);
 
                 $this->context->buildViolation($constraint->notNullMessage)

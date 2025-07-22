@@ -16,9 +16,6 @@ class AxiomaPageExtension extends Extension
 {
     public const ALIAS = 'axioma_page';
 
-    /**
-     * {@inheritDoc}
-     */
     public function load(array $configs, ContainerBuilder $container): void
     {
         $configuration = new Configuration();
@@ -28,39 +25,39 @@ class AxiomaPageExtension extends Extension
             $config,
             $container,
             [
-                'i18n'                     => 'axioma.page.i18n',
-                'class'                    => [
-                    'entity'        => 'axioma.page.class.entity',
-                    'repository'    => 'axioma.page.class.repository',
-                    'admin'         => 'axioma.page.class.admin',
+                'i18n' => 'axioma.page.i18n',
+                'class' => [
+                    'entity' => 'axioma.page.class.entity',
+                    'repository' => 'axioma.page.class.repository',
+                    'admin' => 'axioma.page.class.admin',
                 ],
-                'admin'                    => [
-                    'use_tabs'                => 'axioma.page.admin.use_tabs',
+                'admin' => [
+                    'use_tabs' => 'axioma.page.admin.use_tabs',
                     'translation_field_alias' => 'axioma.page.admin.translation_field_alias',
-                    'show_seo_fields'         => 'axioma.page.admin.show_seo_fields',
-                    'group'                   => 'axioma.page.admin.group',
-                    'label'                   => 'axioma.page.admin.label',
-                    'translation_domain'      => 'axioma.page.admin.translation_domain',
+                    'show_seo_fields' => 'axioma.page.admin.show_seo_fields',
+                    'group' => 'axioma.page.admin.group',
+                    'label' => 'axioma.page.admin.label',
+                    'translation_domain' => 'axioma.page.admin.translation_domain',
                 ],
             ]
         );
 
-        $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
+        $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__.'/../../config'));
         $loader->load('services.yml');
     }
 
     /**
      * Maps necessary config parameters to the global parameter scope ($container->setParameter()).
      *
-     * @param array            $config                  Bundle config array
-     * @param ContainerBuilder $container               Service container
-     * @param array            $names                   Array of parameters to be mapped. Must consist of the following structure:
-     *                                                  [
-     *                                                  'config_key' => 'mapped_config_key',
-     *                                                  'config_key2' => [
-     *                                                  'config_key3' => 'mapped_config_key3',
-     *                                                  ]
-     *                                                  ]
+     * @param array            $config    Bundle config array
+     * @param ContainerBuilder $container Service container
+     * @param array            $names     Array of parameters to be mapped. Must consist of the following structure:
+     *                                    [
+     *                                    'config_key' => 'mapped_config_key',
+     *                                    'config_key2' => [
+     *                                    'config_key3' => 'mapped_config_key3',
+     *                                    ],
+     *                                    ]
      */
     protected function mapParameters(array $config, ContainerBuilder $container, array $names)
     {
