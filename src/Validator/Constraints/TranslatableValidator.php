@@ -2,10 +2,10 @@
 
 namespace Axioma\PageBundle\Validator\Constraints;
 
+use Axioma\PageBundle\Attribute\TranslatableField;
 use Doctrine\ORM\EntityManager;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
-use Axioma\PageBundle\Attribute\TranslatableField;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 

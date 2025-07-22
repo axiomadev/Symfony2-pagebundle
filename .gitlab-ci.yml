@@ -1,5 +1,5 @@
 variables:
-    CRYPTOPSP_TAG: 5-12-x
+    CRYPTOPSP_TAG: 5-13-x
 
 image: registry.axioma.lv/cryptopsp/skeleton/php.tests:${CRYPTOPSP_TAG}
 
@@ -12,4 +12,4 @@ test:style:
 
 test:dependencies:
     script:
-        - composer-require-checker check composer.json --config-file=${PWD}/composer-require-checker.json --ignore-parse-errors
+        - composer-require-checker check --ignore-parse-errors
