@@ -54,7 +54,7 @@ class Configuration implements ConfigurationInterface
                         ->scalarNode('translation_field_alias')
                             ->defaultValue('a2lix_translations_gedmo')
                             ->info(
-                                'Translation form type alias, which is used by FormMapper to map the translation fields. ' .
+                                'Translation form type alias, which is used by FormMapper to map the translation fields. '.
                                 'This property is ignored, if "i18n" is turned off.'
                             )
                         ->end()
