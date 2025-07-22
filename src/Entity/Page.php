@@ -30,11 +30,11 @@ class Page
     #[Assert\NotBlank]
     private ?string $content = null;
 
-    #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private ?string $seo_keywords = null;
+    #[ORM\Column(name: 'seo_keywords', type: Types::TEXT, nullable: true)]
+    private ?string $seoKeywords = null;
 
-    #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private ?string $seo_description = null;
+    #[ORM\Column(name: 'seo_description', type: Types::TEXT, nullable: true)]
+    private ?string $seoDescription = null;
 
     #[ORM\Column(type: Types::STRING, length: 255, unique: true, nullable: true)]
     #[Assert\NotBlank]
@@ -83,26 +83,26 @@ class Page
 
     public function setSeoKeywords(?string $seoKeywords): self
     {
-        $this->seo_keywords = $seoKeywords;
+        $this->seoKeywords = $seoKeywords;
 
         return $this;
     }
 
     public function getSeoKeywords(): ?string
     {
-        return $this->seo_keywords;
+        return $this->seoKeywords;
     }
 
     public function setSeoDescription(?string $seoDescription): self
     {
-        $this->seo_description = $seoDescription;
+        $this->seoDescription = $seoDescription;
 
         return $this;
     }
 
     public function getSeoDescription(): ?string
     {
-        return $this->seo_description;
+        return $this->seoDescription;
     }
 
     public function setKeyword(?string $keyword): self

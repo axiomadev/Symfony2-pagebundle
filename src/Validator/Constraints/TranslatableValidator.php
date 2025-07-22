@@ -63,7 +63,7 @@ class TranslatableValidator extends ConstraintValidator
         // If got errors add message
         if ($this->error > 0) {
             foreach (($this->errorField) as $value) {
-                $toTrans = 'admin.' . lcfirst($className) . '.' . $value['field'];
+                $toTrans = 'admin.'.lcfirst($className).'.'.$value['field'];
                 $transFieldName = $this->translator->trans($toTrans);
 
                 $this->context->buildViolation($constraint->notNullMessage)
