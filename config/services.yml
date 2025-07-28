@@ -7,12 +7,13 @@ services:
 
     axioma.admin.pages:
         class: '%axioma.page.class.admin%'
-        arguments: [ null, '%axioma.page.class.entity%', null ]
-        calls:
-            - [ setContainer, [ '@service_container' ] ]
-            - [ setTranslationDomain, [ '%axioma.page.admin.translation_domain%' ] ]
         tags:
-          - { name: 'sonata.admin', manager_type: 'orm', group: '%axioma.page.admin.group%', label: '%axioma.page.admin.label%' }
+          - name: 'sonata.admin'
+            manager_type: 'orm'
+            group: '%axioma.page.admin.group%'
+            label: '%axioma.page.admin.label%'
+            translation_domain: '%axioma.page.admin.translation_domain%'
+            model_class: '%axioma.page.class.entity%'
 
     axioma.page.loader:
         class: Axioma\PageBundle\Core\PageLoader
