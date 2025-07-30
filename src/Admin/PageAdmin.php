@@ -3,7 +3,6 @@
 namespace Axioma\PageBundle\Admin;
 
 use FOS\CKEditorBundle\Form\Type\CKEditorType;
-use Psr\Container\ContainerInterface;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
@@ -12,13 +11,12 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 
 class PageAdmin extends AbstractAdmin
 {
-    protected $baseRouteName = 'page';
-    protected $baseRoutePattern = 'page';
-    private ContainerInterface $container;
+    protected bool $showSeoFields;
 
-    public function setContainer(ContainerInterface $container): void
+    public function __construct(bool $showSeoFields = false)
     {
-        $this->container = $container;
+        $this->showSeoFields = $showSeoFields;
+        parent::__construct();
     }
 
     public function getExportFormats(): array
@@ -31,11 +29,19 @@ class PageAdmin extends AbstractAdmin
         return 'bundles/page/icons/generic.png';
     }
 
-    protected function configureFormFields(FormMapper $formMapper): void
+    protected function generateBaseRoutePattern(bool $isChildAdmin = false): string
     {
-        $showSeoFields = $this->container->getParameter('axioma.page.admin.show_seo_fields');
+        return 'page';
+    }
 
-        $formMapper
+    protected function generateBaseRouteName(bool $isChildAdmin = false): string
+    {
+        return 'page';
+    }
+
+    protected function configureFormFields(FormMapper $form): void
+    {
+        $form
             ->with('general', [
                 'label' => 'admin.page.tab.general',
             ])
@@ -75,8 +81,8 @@ class PageAdmin extends AbstractAdmin
             )
             ->end();
 
-        if ($showSeoFields) {
-            $formMapper
+        if ($this->showSeoFields) {
+            $form
                 ->with(
                     'seo',
                     [
